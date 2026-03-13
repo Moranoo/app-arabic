@@ -977,6 +977,20 @@ export const VOCABULARY_CATEGORY_EXPLANATIONS = {
       ar: "ركز أولاً على أكثر 50 جذراً تكراراً في القرآن."
     }
   },
+  'quranic-words': {
+    whyLearn: {
+      fr: "Le vocabulaire coranique regroupe des mots clés qui reviennent dans de très nombreux versets.",
+      ar: "المفردات القرآنية تجمع كلمات أساسية تتكرر في آيات كثيرة جداً."
+    },
+    details: {
+      fr: "En apprenant ces mots par thèmes (foi, connaissance, création, etc.), vous comprenez mieux le message global du Coran.",
+      ar: "بتعلم هذه الكلمات حسب المحاور (الإيمان، العلم، الخلق، وغيرها) تفهم الرسالة العامة للقرآن بشكل أعمق."
+    },
+    tips: {
+      fr: "Repérez ces mots dans votre lecture quotidienne du Coran et essayez de les retrouver dans différents contextes.",
+      ar: "حاول أن تلاحظ هذه الكلمات في قراءتك اليومية للقرآن، وابحث عنها في سياقات مختلفة." 
+    }
+  },
   'frequency-markers': {
     whyLearn: {
       fr: "Les marqueurs de fréquence vous aident à prioriser votre apprentissage des mots.",
