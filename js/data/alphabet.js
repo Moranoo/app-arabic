@@ -199,3 +199,115 @@ export const CONFUSION_SETS = [
   { ids: [18, 19], description: 'Ayn / Ghayn — avec ou sans point' },
   { ids: [20, 21], description: 'Fa / Qaf — position du point' },
 ];
+
+// Alphabet level explanation
+export const ALPHABET_LEVEL_EXPLANATION = {
+  whyLearn: {
+    fr: "L'alphabet arabe est le fondement de toute la langue. Ces 28 lettres forment la base pour lire, écrire et comprendre l'arabe.",
+    ar: "الحروف العربية الثمانية والعشرون هي أساس اللغة العربية. تشكل هذه الحروف القاعدة الأساسية لقراءة وكتابة وفهم العربية."
+  },
+  details: {
+    fr: "Chaque lettre arabe peut prendre jusqu'à 4 formes différentes selon sa position dans le mot (isolée, initiale, médiale, finale). Certaines lettres ne se connectent pas aux lettres suivantes.",
+    ar: "كل حرف عربي يمكن أن يأخذ حتى 4 أشكال مختلفة حسب موضعه في الكلمة (منفصل، أول، وسط، آخر). بعض الحروف لا تتصل بالحروف التالية."
+  },
+  context: {
+    fr: "L'alphabet arabe dérive de l'alphabet phénicien, comme l'hébreu et d'autres alphabets sémitiques. Il s'est développé au cours des siècles en prenant sa forme actuelle.",
+    ar: "الحروف العربية مشتقة من الأبجدية الفينيقية، مثل العبرية والأبجديات السامية الأخرى. تطورت عبر القرون لتأخذ شكلها الحالي."
+  },
+  tips: {
+    fr: "Commencez par le Groupe 1 pour maîtriser les bases. Apprenez les lettres qui ne se connectent pas d'abord (Alif, Dal, Ra, Waw) car elles sont plus faciles.",
+    ar: "ابدأ بالمجموعة الأولى لإتقان الأساسيات. تعلم الحروف التي لا تتصل أولاً (ألف، دال، راء، واو) لأنها أسهل."
+  }
+};
+
+// Per-group explanations
+export const LETTER_GROUP_EXPLANATIONS = {
+  1: {
+    whyLearn: {
+      fr: "Le Groupe 1 contient les lettres les plus essentielles et les plus fréquemment utilisées en arabe.",
+      ar: "تحتوي المجموعة الأولى على الحروف الأساسية والمستخدمة بكثرة في اللغة العربية."
+    },
+    tips: {
+      fr: "Attention: Ba (ب) et Ta (ت) se ressemblent beaucoup - la différence est le nombre de points.",
+      ar: "انتبه: الباء (ب) والتاء (ت) متشابهة جداً - الفرق في عدد النقاط."
+    }
+  },
+  2: {
+    whyLearn: {
+      fr: "Ces trois lettres ont des sons gutturaux caractéristiques de l'arabe.",
+      ar: "هذه الثلاثة أحرف لها أصوات حلقية مميزة للغة العربية."
+    },
+    tips: {
+      fr: "Kha (خ) a un son similaire au 'j' espagnol. Ha (ح) est plus faible que Kha (خ).",
+      ar: "الخاء (خ) لها صوت مشابه للـ 'خ' الإسبانية. الحاء (ح) أضعف من الخاء (خ)."
+    }
+  },
+  3: {
+    whyLearn: {
+      fr: "Ce groupe contient les lettres dentales et alvéolaires non-connectées.",
+      ar: "تحتوي هذه المجموعة على الحروف السنية والسنخية غير المتصلة."
+    },
+    tips: {
+      fr: "Dal et Dhal ne se connectent pas aux lettres suivantes. Ra est la seule lettre l'alphabet qui n'a pas de forme initiale spéciale.",
+      ar: "الدال والذال لا يتصلان بالحروف التالية. الراء هي الحرف الوحيد في الأبجدية التي ليس لها شكل أولي خاص."
+    }
+  },
+  4: {
+    whyLearn: {
+      fr: "Sin et Shin sont des sons sifflants importants. Shin (ش) est comme 'ch' en français.",
+      ar: "السين والشين أصوات صفيرية مهمة. الشين (ش) مثل 'تش' في الفرنسية."
+    }
+  },
+  5: {
+    whyLearn: {
+      fr: "Ce groupe contient les lettres emphatiques (pharyngales). Ces sons n'ont pas d'équivalent en français.",
+      ar: "تحتوي هذه المجموعة على الحروف المفخمة (الحلقية). هذه الأصوات ليس لها معادل في الفرنسية."
+    },
+    tips: {
+      fr: "Les lettres emphatiques (Sad, Dad, Ta emp., Dha) sont prononcées plus profondément dans la gorge.",
+      ar: "تُنطق الحروف المفخمة (صاد، ضاد، طاء، ظاء) بعمق أكثر في الحلق."
+    }
+  },
+  6: {
+    whyLearn: {
+      fr: "Ayn et Ghayn ont des sons gutturaux forts sans équivalent exact en français.",
+      ar: "العين والغين لهما أصوات حلقية قوية بدون معادل دقيق في الفرنسية."
+    },
+    tips: {
+      fr: "Ayn (ع) est un son plus dur. Ghayn (غ) est comme 'r' grasseyé français.",
+      ar: "العين (ع) صوت أقوى. الغين (غ) مثل الراء الفرنسية المرققة."
+    }
+  },
+  7: {
+    whyLearn: {
+      fr: "Fa est une lettre labiale courante, Qaf est un son guttural important.",
+      ar: "الفاء حرف شفوي شائع، والقاف صوت حلقي مهم."
+    }
+  },
+  8: {
+    whyLearn: {
+      fr: "Ce groupe contient deux des lettres les plus fréquentes de l'alphabet arabe (Lam et Mim).",
+      ar: "تحتوي هذه المجموعة على حرفين من أكثر الحروف تكراراً في الأبجدية العربية (لام وميم)."
+    },
+    tips: {
+      fr: "Lam (ل) s'utilise même dans l'article défini 'ال' (al-).",
+      ar: "اللام (ل) تستخدم حتى في أداة التعريف 'ال' (ال)."
+    }
+  },
+  9: {
+    whyLearn: {
+      fr: "Nun est indispensable pour former le féminin et le pluriel. Ha est la lettre la plus légère.",
+      ar: "النون ضروري لتشكيل المؤنث والجمع. الهاء هي أخف حرف."
+    }
+  },
+  10: {
+    whyLearn: {
+      fr: "Waw et Ya sont les lettres semi-voyelles essentielles. Elles jouent un rôle double de consonne et voyelle.",
+      ar: "الواو والياء حروف نصف علة أساسية. تلعب دوراً مزدوجاً للحرف الساكن والحرف العلة."
+    },
+    tips: {
+      fr: "Waw (و) peut signifier 'et' comme conjonction ou peut être une lettre régulière.",
+      ar: "الواو (و) يمكن أن تعني 'و' كأداة عطف أو قد تكون حرفاً عادياً."
+    }
+  }
+};

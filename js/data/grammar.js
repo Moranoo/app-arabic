@@ -486,3 +486,61 @@ export const CLASSIFY_WORDS = [
   { arabic: 'وَ', category: 'harf', meaning: 'et' },
   { arabic: 'ثُمَّ', category: 'harf', meaning: 'ensuite / puis' },
 ];
+
+// Grammar level explanation
+export const GRAMMAR_LEVEL_EXPLANATION = {
+  whyLearn: {
+    fr: "Comprendre les trois catégories de mots (nom, verbe, particule) est essentiel pour analyser toute phrase arabe.",
+    ar: "فهم الأقسام الثلاثة للكلمات (اسم، فعل، حرف) ضروري لتحليل أي جملة عربية."
+  },
+  details: {
+    fr: "Chaque mot arabe appartient à l'une de ces trois catégories. Identifier correctement la catégorie aide à comprendre le rôle du mot dans la phrase.",
+    ar: "كل كلمة عربية تنتمي إلى إحدى هذه الفئات الثلاث. تحديد الفئة بشكل صحيح يساعد على فهم دور الكلمة في الجملة."
+  },
+  context: {
+    fr: "Cette classification remonte aux plus anciens grammairiens arabes et reste le fondement de la grammaire arabe moderne.",
+    ar: "تعود هذه التصنيفات إلى أقدم النحاة العرب وتظل أساس النحو العربي الحديث."
+  },
+  tips: {
+    fr: "Commencez par identifier les verbes (ils changent) et les particules (courtes et fixes). Les noms sont tout ce qui ne tombe pas dans ces deux catégories.",
+    ar: "ابدأ بتحديد الأفعال (تتغير) والحروف (قصيرة وثابتة). الأسماء هي كل ما لا يقع في تلك الفئتين."
+  }
+};
+
+// Detailed explanations for each word category
+export const WORD_CATEGORY_EXPLANATIONS = {
+  'ism': {
+    whyLearn: {
+      fr: "Les noms constituent la majorité des mots en arabe. Ils servent de base à la plupart des phrases.",
+      ar: "الأسماء تشكل أكثرية الكلمات في العربية. تشكل أساس معظم الجمل."
+    },
+    tips: {
+      fr: "Un truc pratique: les noms peuvent être 'définis' (avec ال) ou 'indéfinis' (avec tanwin).",
+      ar: "نصيحة عملية: الأسماء يمكن أن تكون 'معرّفة' (مع ال) أو 'نكّرة' (مع التنوين)."
+    }
+  },
+  'fil': {
+    whyLearn: {
+      fr: "Les verbes indiquent l'action. Ils se conjuguent pour indiquer le temps (passé/présent/futur) et la personne.",
+      ar: "الأفعال تشير إلى الفعل. تتصرف لتشير إلى الزمن (ماضي/حاضر/مستقبل) والشخص."
+    },
+    details: {
+      fr: "Trois temps: الْمَاضِي (passé), الْمُضَارِعُ (présent/futur), الْأَمْرُ (impératif).",
+      ar: "ثلاثة أزمنة: الماضي، المضارع، الأمر."
+    },
+    tips: {
+      fr: "Les verbes fréquents du Coran: كَانَ (être), قَالَ (dire), فَعَلَ (faire), عَلِمَ (savoir).",
+      ar: "الأفعال الشائعة في القرآن: كان (يكون)، قال (قول)، فعل (فعل)، علم (علم)."
+    }
+  },
+  'harf': {
+    whyLearn: {
+      fr: "Les particules sont l'équivalent des prépositions et conjonctions français. Elles connectent les mots et indiquent les relations.",
+      ar: "الحروف هي ما يعادل حروف الجر والعطف الفرنسية. تربط الكلمات وتشير إلى العلاقات."
+    },
+    tips: {
+      fr: "Les particules sont courtes, ne changent pas, et don't acceptent ال. Ex: في، من، على، و، إلى.",
+      ar: "الحروف قصيرة، لا تتغير، ولا تقبل ال. مثال: في، من، على، و، إلى."
+    }
+  }
+};

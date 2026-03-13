@@ -920,3 +920,67 @@ export const ROOT_FAMILIES = [
     ]
   }
 ];
+
+// Vocabulary level explanation
+export const VOCABULARY_LEVEL_EXPLANATION = {
+  whyLearn: {
+    fr: "Le vocabulaire coranique contient les mots les plus fréquents et les plus importants de la langue arabe.",
+    ar: "المفردات القرآنية تحتوي على الكلمات الأكثر تكراراً والأكثر أهمية في اللغة العربية."
+  },
+  details: {
+    fr: "Apprendre les racines (جَذْر) vous permet de comprendre de nombreuses dérivations d'une même racine.",
+    ar: "تعلم الجذور تسمح لك بفهم العديد من الاشتقاقات من نفس الجذر."
+  },
+  context: {
+    fr: "Les racines ternaires (3 lettres) sont la base de la morphologie arabe. Chaque racine génère plusieurs mots.",
+    ar: "الجذور الثلاثية (3 حروف) هي أساس صرف اللغة العربية. كل جذر ينتج عدة كلمات."
+  },
+  tips: {
+    fr: "Mémoriser les racines est plus efficace que mémoriser des mots individuels car cela vous aide à deduire de nouveaux mots.",
+    ar: "حفظ الجذور أكثر كفاءة من حفظ الكلمات الفردية لأنه يساعدك على استنتاج كلمات جديدة."
+  }
+};
+
+// Category explanations
+export const VOCABULARY_CATEGORY_EXPLANATIONS = {
+  'particles': {
+    whyLearn: {
+      fr: "Les particules sont les mots les plus fréquents et forment la base de chaque phrase.",
+      ar: "الجزيئات هي الكلمات الأكثر تكراراً وتشكل أساس كل جملة."
+    },
+    tips: {
+      fr: "Ces petits mots تغيير complètement le sens. Concentrez-vous sur les fonctions grammaticales.",
+      ar: "هذه الكلمات الصغيرة تغير المعنى كلياً. ركز على الوظائف النحوية."
+    }
+  },
+  'pronouns': {
+    whyLearn: {
+      fr: "Les pronoms sont essentiels pour comprendre qui fait l'action dans une phrase.",
+      ar: "الضمائر ضرورية لفهم من يقوم بالفعل في الجملة."
+    },
+    tips: {
+      fr: "Maîtrisez les suffixes de pronom (ي، ك، ه، ها، نا، كم، ن، هم، هن) car ils se fixent aux verbes et noms.",
+      ar: "أتقن لواحق الضمائر لأنها تلتصق بالأفعال والأسماء."
+    }
+  },
+  'roots': {
+    whyLearn: {
+      fr: "Les racines coraniques fréquentes vous permettront de reconnaître la majorité des mots du Coran.",
+      ar: "الجذور القرآنية الشائعة تسمح لك بالتعرف على أغلب كلمات القرآن."
+    },
+    details: {
+      fr: "Chaque racine peut avoir plusieurs dérivations selon les modèles (صيغ) appliqués.",
+      ar: "كل جذر يمكن أن يكون له عدة اشتقاقات حسب الصيغ المطبقة."
+    },
+    tips: {
+      fr: "Concentrez-vous d'abord sur les 50 racines les plus fréquentes du Coran.",
+      ar: "ركز أولاً على أكثر 50 جذراً تكراراً في القرآن."
+    }
+  },
+  'frequency-markers': {
+    whyLearn: {
+      fr: "Les marqueurs de fréquence vous aident à prioriser votre apprentissage des mots.",
+      ar: "علامات التكرار تساعدك على ترتيب أولويات تعلم الكلمات."
+    }
+  }
+};

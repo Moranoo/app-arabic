@@ -85,3 +85,55 @@ export const AL_WORDS = [
   { word: '\u0627\u0644\u0652\u0639\u064E\u064A\u0652\u0646', type: 'lunar', meaning: "l'oeil", pronunciation: 'al-ayn' },
   { word: '\u0627\u0644\u0652\u0641\u064E\u0645', type: 'lunar', meaning: 'la bouche', pronunciation: 'al-fam' },
 ];
+
+// Solar-Lunar level explanation
+export const SOLAR_LUNAR_LEVEL_EXPLANATION = {
+  whyLearn: {
+    fr: "Cette règle est essentielle pour prononcer correctement les mots avec l'article défini 'al-'.",
+    ar: "هذه القاعدة ضرورية لنطق الكلمات بشكل صحيح مع أداة التعريف 'ال'."
+  },
+  details: {
+    fr: "Il y a 14 lettres solaires et 14 lettres lunaires. Les lettres solaires assimilent le 'lam' de l'article, tandis que les lettres lunaires le conservent.",
+    ar: "هناك 14 حرفاً شمسياً و 14 حرفاً قمرياً. الحروف الشمسية تدمج 'لام' أداة التعريف، بينما تحافظ الحروف القمرية عليها."
+  },
+  context: {
+    fr: "Cette classification remonte à la linguistique arabe classique et est fondamentale pour la récitation du Coran correcte.",
+    ar: "يعود هذا التصنيف إلى علم اللغة العربي الكلاسيكي وهو أساسي للقراءة الصحيحة للقرآن."
+  },
+  tips: {
+    fr: "Les lettres solaires assimilent la lam et reçoivent une shadda (ّ). Truc mnémotechnique: 'Le soleil absorbe la lune'.",
+    ar: "الحروف الشمسية تدمج اللام وتأخذ شدة. حيلة تذكر: 'الشمس تمتص القمر'."
+  }
+};
+
+// Detailed explanations for solar and lunar letters
+export const SOLAR_LUNAR_EXPLANATIONS = {
+  'solar': {
+    whyLearn: {
+      fr: "Les lettres solaires changent la prononciation de l'article défini. C'est un phénomène d'assimilation.",
+      ar: "الحروف الشمسية تغير نطق أداة التعريف. إنها ظاهرة من ظواهر المماثلة."
+    },
+    details: {
+      fr: "Quand 'al-' précède une lettre solaire, le 'lam' ne se prononce pas et la lettre solaire obtient une shadda (ّ).",
+      ar: "عندما تسبق 'ال' حرفاً شمسياً، لا تُنطق 'لام' ويحصل الحرف الشمسي على شدة."
+    },
+    tips: {
+      fr: "Les 14 lettres solaires: ت، ث، د، ذ، ر، ز، س، ش، ص، ض، ط، ظ، ل، ن",
+      ar: "الـ 14 حرفاً شمسياً: ت، ث، د، ذ، ر، ز، س، ش، ص، ض، ط، ظ، ل، ن"
+    }
+  },
+  'lunar': {
+    whyLearn: {
+      fr: "Les lettres lunaires conservent la prononciation de l'article 'al-'. C'est plus simple que les lettres solaires.",
+      ar: "الحروف القمرية تحافظ على نطق أداة التعريف 'ال'. إنها أبسط من الحروف الشمسية."
+    },
+    details: {
+      fr: "Quand 'al-' précède une lettre lunaire, le 'lam' se prononce clairement: 'al-'.",
+      ar: "عندما تسبق 'ال' حرفاً قمرياً، تُنطق 'لام' بوضوح: 'ال'."
+    },
+    tips: {
+      fr: "Les 14 lettres lunaires: ا، ب، ج، ح، خ، ع، غ، ف، ق، ك، م، ه، و، ي",
+      ar: "الـ 14 حرفاً قمرياً: ا، ب، ج، ح، خ، ع، غ، ف، ق، ك، م، ه، و، ي"
+    }
+  }
+};
