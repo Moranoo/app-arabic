@@ -1,5 +1,6 @@
 import { el, render, createTopBar } from '../ui/renderer.js';
-import { SOLAR_LETTERS, LUNAR_LETTERS, AL_RULES, AL_WORDS } from '../data/solar-lunar.js';
+import { SOLAR_LETTERS, LUNAR_LETTERS, AL_RULES, AL_WORDS, SOLAR_LUNAR_LEVEL_EXPLANATION, SOLAR_LUNAR_EXPLANATIONS } from '../data/solar-lunar.js';
+import { createExplanationCard } from '../ui/explanation.js';
 import { ExerciseEngine, shuffle, pickRandom, buildChoices } from '../engine/exercise-engine.js';
 import { renderQuiz } from '../engine/quiz.js';
 
@@ -13,6 +14,10 @@ export function renderSolarLunarLevel(container, level, mode, router) {
 
 function renderLesson(container, level) {
   const topBar = createTopBar(level.title, () => { window.location.hash = '#/'; });
+
+  const levelExplanationCard = createExplanationCard(SOLAR_LUNAR_LEVEL_EXPLANATION);
+  const solarExplanationCard = createExplanationCard(SOLAR_LUNAR_EXPLANATIONS['solar']);
+  const lunarExplanationCard = createExplanationCard(SOLAR_LUNAR_EXPLANATIONS['lunar']);
 
   // Solar letters list
   const solarList = el('div', { style: { display: 'flex', flexWrap: 'wrap', gap: 'var(--space-xs)', justifyContent: 'center' } },
@@ -37,6 +42,7 @@ function renderLesson(container, level) {
   const view = el('div', {},
     topBar,
     el('div', { className: 'content' },
+      levelExplanationCard,
       // Solar
       el('div', { className: 'card', style: { padding: 'var(--space-lg)', marginBottom: 'var(--space-md)' } },
         el('div', { style: { display: 'flex', alignItems: 'center', gap: 'var(--space-sm)', marginBottom: 'var(--space-sm)' } },
@@ -50,7 +56,8 @@ function renderLesson(container, level) {
         el('div', { style: { marginTop: 'var(--space-md)', padding: 'var(--space-sm)', background: '#FFF3E0', borderRadius: 'var(--radius-sm)' } },
           el('span', { className: 'arabic', style: { fontSize: 'var(--arabic-exercise-size)' } }, AL_RULES.solar.example.word),
           ` = ${AL_RULES.solar.example.pronunciation} (${AL_RULES.solar.example.meaning})`
-        )
+        ),
+        solarExplanationCard
       ),
       // Lunar
       el('div', { className: 'card', style: { padding: 'var(--space-lg)', marginBottom: 'var(--space-md)' } },
@@ -65,7 +72,8 @@ function renderLesson(container, level) {
         el('div', { style: { marginTop: 'var(--space-md)', padding: 'var(--space-sm)', background: '#E8EAF6', borderRadius: 'var(--radius-sm)' } },
           el('span', { className: 'arabic', style: { fontSize: 'var(--arabic-exercise-size)' } }, AL_RULES.lunar.example.word),
           ` = ${AL_RULES.lunar.example.pronunciation} (${AL_RULES.lunar.example.meaning})`
-        )
+        ),
+        lunarExplanationCard
       ),
       el('div', { style: { padding: 'var(--space-md) 0 var(--space-xl)' } },
         el('button', {
