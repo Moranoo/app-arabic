@@ -1,0 +1,922 @@
+// Vocabulaire coranique - Particules, pronoms, mots fréquents et familles de racines
+// Données avec tashkeel complet et significations en français
+
+// ─── PARTICULES / MOTS-OUTILS ────────────────────────────────────────────────
+
+export const PARTICLES = [
+  {
+    id: "part-wa",
+    arabic: "وَ",
+    phonetic: "wa",
+    meaning: "et",
+    category: "conjonction",
+    frequency: "very-high",
+    example: { text: "وَالسَّمَاءِ وَالطَّارِقِ", meaning: "Par le ciel et l'astre nocturne" }
+  },
+  {
+    id: "part-fi",
+    arabic: "فِي",
+    phonetic: "fī",
+    meaning: "dans, en",
+    category: "préposition",
+    frequency: "very-high",
+    example: { text: "فِي الْأَرْضِ", meaning: "sur la terre" }
+  },
+  {
+    id: "part-min",
+    arabic: "مِنْ",
+    phonetic: "min",
+    meaning: "de, parmi, depuis",
+    category: "préposition",
+    frequency: "very-high",
+    example: { text: "مِنَ السَّمَاءِ", meaning: "du ciel" }
+  },
+  {
+    id: "part-ila",
+    arabic: "إِلَى",
+    phonetic: "ilā",
+    meaning: "vers, à, jusqu'à",
+    category: "préposition",
+    frequency: "very-high",
+    example: { text: "إِلَى اللَّهِ", meaning: "vers Allah" }
+  },
+  {
+    id: "part-ala",
+    arabic: "عَلَى",
+    phonetic: "'alā",
+    meaning: "sur, contre",
+    category: "préposition",
+    frequency: "very-high",
+    example: { text: "عَلَى كُلِّ شَيْءٍ قَدِيرٌ", meaning: "capable de toute chose" }
+  },
+  {
+    id: "part-la",
+    arabic: "لَا",
+    phonetic: "lā",
+    meaning: "non, ne…pas",
+    category: "négation",
+    frequency: "very-high",
+    example: { text: "لَا إِلَٰهَ إِلَّا اللَّهُ", meaning: "il n'y a de divinité qu'Allah" }
+  },
+  {
+    id: "part-ma",
+    arabic: "مَا",
+    phonetic: "mā",
+    meaning: "ce que, ne…pas, quoi",
+    category: "pronom relatif / négation",
+    frequency: "very-high",
+    example: { text: "مَا خَلَقَ اللَّهُ", meaning: "ce qu'Allah a créé" }
+  },
+  {
+    id: "part-alladhi",
+    arabic: "الَّذِي",
+    phonetic: "alladhī",
+    meaning: "celui qui, lequel",
+    category: "pronom relatif",
+    frequency: "very-high",
+    example: { text: "الَّذِي خَلَقَ السَّمَاوَاتِ", meaning: "Celui qui a créé les cieux" }
+  },
+  {
+    id: "part-inna",
+    arabic: "إِنَّ",
+    phonetic: "inna",
+    meaning: "certes, en vérité",
+    category: "particule d'emphase",
+    frequency: "very-high",
+    example: { text: "إِنَّ اللَّهَ غَفُورٌ رَحِيمٌ", meaning: "Certes, Allah est Pardonneur et Miséricordieux" }
+  },
+  {
+    id: "part-qad",
+    arabic: "قَدْ",
+    phonetic: "qad",
+    meaning: "déjà, certes, peut-être",
+    category: "particule verbale",
+    frequency: "high",
+    example: { text: "قَدْ أَفْلَحَ الْمُؤْمِنُونَ", meaning: "Certes les croyants ont réussi" }
+  },
+  {
+    id: "part-thumma",
+    arabic: "ثُمَّ",
+    phonetic: "thumma",
+    meaning: "puis, ensuite",
+    category: "conjonction",
+    frequency: "high",
+    example: { text: "ثُمَّ إِلَيْهِ تُرْجَعُونَ", meaning: "Puis c'est vers Lui que vous serez ramenés" }
+  },
+  {
+    id: "part-anna",
+    arabic: "أَنَّ",
+    phonetic: "anna",
+    meaning: "que (conjonction)",
+    category: "particule d'emphase",
+    frequency: "very-high",
+    example: { text: "اعْلَمُوا أَنَّ اللَّهَ شَدِيدُ الْعِقَابِ", meaning: "Sachez qu'Allah est sévère en châtiment" }
+  },
+  {
+    id: "part-lam",
+    arabic: "لَمْ",
+    phonetic: "lam",
+    meaning: "ne…pas (passé)",
+    category: "négation",
+    frequency: "high",
+    example: { text: "لَمْ يَلِدْ وَلَمْ يُولَدْ", meaning: "Il n'a pas engendré et n'a pas été engendré" }
+  },
+  {
+    id: "part-hal",
+    arabic: "هَلْ",
+    phonetic: "hal",
+    meaning: "est-ce que…?",
+    category: "particule interrogative",
+    frequency: "high",
+    example: { text: "هَلْ أَتَاكَ حَدِيثُ الْغَاشِيَةِ", meaning: "T'est-il parvenu le récit de l'Enveloppante ?" }
+  },
+  {
+    id: "part-bi",
+    arabic: "بِ",
+    phonetic: "bi",
+    meaning: "par, avec, au moyen de",
+    category: "préposition",
+    frequency: "very-high",
+    example: { text: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ", meaning: "Au nom d'Allah, le Tout Miséricordieux, le Très Miséricordieux" }
+  },
+  {
+    id: "part-li",
+    arabic: "لِ",
+    phonetic: "li",
+    meaning: "pour, à, afin de",
+    category: "préposition",
+    frequency: "very-high",
+    example: { text: "لِلَّهِ مَا فِي السَّمَاوَاتِ", meaning: "À Allah appartient ce qui est dans les cieux" }
+  },
+  {
+    id: "part-an",
+    arabic: "عَنْ",
+    phonetic: "'an",
+    meaning: "de, au sujet de, loin de",
+    category: "préposition",
+    frequency: "high",
+    example: { text: "عَنِ الْيَمِينِ وَعَنِ الشِّمَالِ", meaning: "à droite et à gauche" }
+  },
+  {
+    id: "part-kull",
+    arabic: "كُلّ",
+    phonetic: "kull",
+    meaning: "chaque, tout, tous",
+    category: "quantifieur",
+    frequency: "very-high",
+    example: { text: "كُلُّ نَفْسٍ ذَائِقَةُ الْمَوْتِ", meaning: "Toute âme goûtera la mort" }
+  },
+  {
+    id: "part-bal",
+    arabic: "بَلْ",
+    phonetic: "bal",
+    meaning: "plutôt, mais, au contraire",
+    category: "conjonction",
+    frequency: "high",
+    example: { text: "بَلْ هُوَ قُرْآنٌ مَجِيدٌ", meaning: "C'est plutôt un Coran glorieux" }
+  },
+  {
+    id: "part-idha",
+    arabic: "إِذَا",
+    phonetic: "idhā",
+    meaning: "quand, lorsque",
+    category: "particule temporelle",
+    frequency: "high",
+    example: { text: "إِذَا جَاءَ نَصْرُ اللَّهِ", meaning: "Lorsque vient le secours d'Allah" }
+  }
+];
+
+// ─── PRONOMS ─────────────────────────────────────────────────────────────────
+
+export const PRONOUNS = [
+  // Pronoms indépendants
+  {
+    id: "pron-huwa",
+    arabic: "هُوَ",
+    phonetic: "huwa",
+    meaning: "il, lui",
+    type: "independent",
+    person: "3e personne masculin singulier",
+    example: { text: "هُوَ اللَّهُ أَحَدٌ", meaning: "Lui, Allah, est Un" }
+  },
+  {
+    id: "pron-hiya",
+    arabic: "هِيَ",
+    phonetic: "hiya",
+    meaning: "elle",
+    type: "independent",
+    person: "3e personne féminin singulier",
+    example: { text: "هِيَ عَصَايَ", meaning: "C'est mon bâton" }
+  },
+  {
+    id: "pron-hum",
+    arabic: "هُمْ",
+    phonetic: "hum",
+    meaning: "ils, eux",
+    type: "independent",
+    person: "3e personne masculin pluriel",
+    example: { text: "هُمْ فِيهَا خَالِدُونَ", meaning: "Ils y demeureront éternellement" }
+  },
+  {
+    id: "pron-anta",
+    arabic: "أَنْتَ",
+    phonetic: "anta",
+    meaning: "tu, toi (masc.)",
+    type: "independent",
+    person: "2e personne masculin singulier",
+    example: { text: "إِنَّكَ أَنْتَ الْعَلِيمُ الْحَكِيمُ", meaning: "C'est Toi l'Omniscient, le Sage" }
+  },
+  {
+    id: "pron-anti",
+    arabic: "أَنْتِ",
+    phonetic: "anti",
+    meaning: "tu, toi (fém.)",
+    type: "independent",
+    person: "2e personne féminin singulier",
+    example: { text: "وَأَنْتِ حِلٌّ بِهَٰذَا الْبَلَدِ", meaning: "Et toi tu es libre dans cette cité" }
+  },
+  {
+    id: "pron-ana",
+    arabic: "أَنَا",
+    phonetic: "anā",
+    meaning: "je, moi",
+    type: "independent",
+    person: "1re personne singulier",
+    example: { text: "أَنَا رَبُّكُمُ الْأَعْلَى", meaning: "Je suis votre seigneur le plus haut" }
+  },
+  {
+    id: "pron-nahnu",
+    arabic: "نَحْنُ",
+    phonetic: "naḥnu",
+    meaning: "nous",
+    type: "independent",
+    person: "1re personne pluriel",
+    example: { text: "نَحْنُ خَلَقْنَاكُمْ", meaning: "C'est Nous qui vous avons créés" }
+  },
+  {
+    id: "pron-antum",
+    arabic: "أَنْتُمْ",
+    phonetic: "antum",
+    meaning: "vous (masc. pl.)",
+    type: "independent",
+    person: "2e personne masculin pluriel",
+    example: { text: "أَنْتُمُ الْفُقَرَاءُ إِلَى اللَّهِ", meaning: "C'est vous les indigents envers Allah" }
+  },
+  // Pronoms suffixes (attachés)
+  {
+    id: "pron-hu",
+    arabic: "ـهُ",
+    phonetic: "-hu",
+    meaning: "lui, le, son",
+    type: "attached",
+    person: "3e personne masculin singulier",
+    example: { text: "كِتَابُهُ", meaning: "son livre" }
+  },
+  {
+    id: "pron-ha",
+    arabic: "ـهَا",
+    phonetic: "-hā",
+    meaning: "elle, la, sa",
+    type: "attached",
+    person: "3e personne féminin singulier",
+    example: { text: "رَبُّهَا", meaning: "son Seigneur (à elle)" }
+  },
+  {
+    id: "pron-hum-attached",
+    arabic: "ـهُمْ",
+    phonetic: "-hum",
+    meaning: "eux, les, leur",
+    type: "attached",
+    person: "3e personne masculin pluriel",
+    example: { text: "رَبُّهُمْ", meaning: "leur Seigneur" }
+  },
+  {
+    id: "pron-ka",
+    arabic: "ـكَ",
+    phonetic: "-ka",
+    meaning: "toi, te, ton (masc.)",
+    type: "attached",
+    person: "2e personne masculin singulier",
+    example: { text: "رَبُّكَ", meaning: "ton Seigneur" }
+  },
+  {
+    id: "pron-kum",
+    arabic: "ـكُمْ",
+    phonetic: "-kum",
+    meaning: "vous, votre (pl.)",
+    type: "attached",
+    person: "2e personne masculin pluriel",
+    example: { text: "رَبُّكُمْ", meaning: "votre Seigneur" }
+  },
+  {
+    id: "pron-na",
+    arabic: "ـنَا",
+    phonetic: "-nā",
+    meaning: "nous, notre",
+    type: "attached",
+    person: "1re personne pluriel",
+    example: { text: "رَبَّنَا", meaning: "notre Seigneur" }
+  },
+  {
+    id: "pron-i",
+    arabic: "ـي",
+    phonetic: "-ī / -ya",
+    meaning: "moi, me, mon",
+    type: "attached",
+    person: "1re personne singulier",
+    example: { text: "رَبِّي", meaning: "mon Seigneur" }
+  }
+];
+
+// ─── MOTS CORANIQUES FRÉQUENTS (noms et verbes) ─────────────────────────────
+
+export const QURANIC_WORDS = [
+  // --- Thème : divin ---
+  {
+    id: "qw-allah",
+    arabic: "اللَّهُ",
+    phonetic: "Allāh",
+    meaning: "Allah, Dieu",
+    category: "noun",
+    root: null,
+    frequency: "very-high",
+    theme: "divine",
+    derived: ["إِلَٰهٌ", "اللَّهُمَّ"]
+  },
+  {
+    id: "qw-rabb",
+    arabic: "رَبّ",
+    phonetic: "rabb",
+    meaning: "Seigneur, Maître",
+    category: "noun",
+    root: "ر-ب-ب",
+    frequency: "very-high",
+    theme: "divine",
+    derived: ["رَبَّانِيّ", "رُبُوبِيَّة"]
+  },
+  {
+    id: "qw-rahma",
+    arabic: "رَحْمَة",
+    phonetic: "raḥma",
+    meaning: "miséricorde",
+    category: "noun",
+    root: "ر-ح-م",
+    frequency: "very-high",
+    theme: "divine",
+    derived: ["رَحِيم", "رَحْمَٰن", "أَرْحَم"]
+  },
+  {
+    id: "qw-ghafara",
+    arabic: "غَفَرَ",
+    phonetic: "ghafara",
+    meaning: "pardonner",
+    category: "verb",
+    root: "غ-ف-ر",
+    frequency: "high",
+    theme: "divine",
+    derived: ["غَفُور", "مَغْفِرَة", "غَفَّار"]
+  },
+  // --- Thème : foi ---
+  {
+    id: "qw-amana",
+    arabic: "آمَنَ",
+    phonetic: "āmana",
+    meaning: "croire, avoir la foi",
+    category: "verb",
+    root: "أ-م-ن",
+    frequency: "very-high",
+    theme: "faith",
+    derived: ["إِيمَان", "مُؤْمِن", "مُؤْمِنُون"]
+  },
+  {
+    id: "qw-iman",
+    arabic: "إِيمَان",
+    phonetic: "īmān",
+    meaning: "foi, croyance",
+    category: "noun",
+    root: "أ-م-ن",
+    frequency: "very-high",
+    theme: "faith"
+  },
+  {
+    id: "qw-kafara",
+    arabic: "كَفَرَ",
+    phonetic: "kafara",
+    meaning: "mécroire, nier",
+    category: "verb",
+    root: "ك-ف-ر",
+    frequency: "very-high",
+    theme: "faith",
+    derived: ["كَافِر", "كُفْر", "كَافِرُون"]
+  },
+  {
+    id: "qw-salat",
+    arabic: "صَلَاة",
+    phonetic: "ṣalāt",
+    meaning: "prière rituelle",
+    category: "noun",
+    root: "ص-ل-و",
+    frequency: "very-high",
+    theme: "faith",
+    derived: ["صَلَّى", "مُصَلِّي", "مُصَلَّى"]
+  },
+  {
+    id: "qw-abada",
+    arabic: "عَبَدَ",
+    phonetic: "'abada",
+    meaning: "adorer, vouer un culte",
+    category: "verb",
+    root: "ع-ب-د",
+    frequency: "very-high",
+    theme: "faith",
+    derived: ["عِبَادَة", "عَبْد", "عِبَاد"]
+  },
+  // --- Thème : connaissance ---
+  {
+    id: "qw-alima",
+    arabic: "عَلِمَ",
+    phonetic: "'alima",
+    meaning: "savoir, connaître",
+    category: "verb",
+    root: "ع-ل-م",
+    frequency: "very-high",
+    theme: "knowledge",
+    derived: ["عِلْم", "عَلِيم", "عَالِم"]
+  },
+  {
+    id: "qw-ilm",
+    arabic: "عِلْم",
+    phonetic: "'ilm",
+    meaning: "science, savoir",
+    category: "noun",
+    root: "ع-ل-م",
+    frequency: "very-high",
+    theme: "knowledge"
+  },
+  {
+    id: "qw-kitab",
+    arabic: "كِتَاب",
+    phonetic: "kitāb",
+    meaning: "livre, écrit",
+    category: "noun",
+    root: "ك-ت-ب",
+    frequency: "very-high",
+    theme: "knowledge",
+    derived: ["كَتَبَ", "كَاتِب", "مَكْتُوب"]
+  },
+  {
+    id: "qw-aya",
+    arabic: "آيَة",
+    phonetic: "āya",
+    meaning: "verset, signe",
+    category: "noun",
+    root: null,
+    frequency: "very-high",
+    theme: "knowledge",
+    derived: ["آيَات"]
+  },
+  {
+    id: "qw-haqq",
+    arabic: "حَقّ",
+    phonetic: "ḥaqq",
+    meaning: "vérité, droit",
+    category: "noun",
+    root: "ح-ق-ق",
+    frequency: "very-high",
+    theme: "knowledge"
+  },
+  {
+    id: "qw-batil",
+    arabic: "بَاطِل",
+    phonetic: "bāṭil",
+    meaning: "faux, vain",
+    category: "noun",
+    root: "ب-ط-ل",
+    frequency: "high",
+    theme: "knowledge"
+  },
+  // --- Thème : création ---
+  {
+    id: "qw-khalaqa",
+    arabic: "خَلَقَ",
+    phonetic: "khalaqa",
+    meaning: "créer",
+    category: "verb",
+    root: "خ-ل-ق",
+    frequency: "very-high",
+    theme: "creation",
+    derived: ["خَلْق", "خَالِق", "مَخْلُوق"]
+  },
+  {
+    id: "qw-ard",
+    arabic: "أَرْضٌ",
+    phonetic: "arḍ",
+    meaning: "terre",
+    category: "noun",
+    root: null,
+    frequency: "very-high",
+    theme: "creation"
+  },
+  {
+    id: "qw-sama",
+    arabic: "سَمَاء",
+    phonetic: "samā'",
+    meaning: "ciel",
+    category: "noun",
+    root: "س-م-و",
+    frequency: "very-high",
+    theme: "creation",
+    derived: ["سَمَاوَات"]
+  },
+  {
+    id: "qw-nas",
+    arabic: "نَاس",
+    phonetic: "nās",
+    meaning: "gens, humanité",
+    category: "noun",
+    root: null,
+    frequency: "very-high",
+    theme: "creation"
+  },
+  // --- Thème : guidance ---
+  {
+    id: "qw-hada",
+    arabic: "هَدَى",
+    phonetic: "hadā",
+    meaning: "guider",
+    category: "verb",
+    root: "ه-د-ي",
+    frequency: "very-high",
+    theme: "guidance",
+    derived: ["هُدًى", "هَادِي", "مُهْتَدِي"]
+  },
+  {
+    id: "qw-nur",
+    arabic: "نُور",
+    phonetic: "nūr",
+    meaning: "lumière",
+    category: "noun",
+    root: "ن-و-ر",
+    frequency: "high",
+    theme: "guidance",
+    derived: ["مُنِير", "أَنَارَ"]
+  },
+  {
+    id: "qw-zulm",
+    arabic: "ظُلْم",
+    phonetic: "ẓulm",
+    meaning: "injustice, oppression",
+    category: "noun",
+    root: "ظ-ل-م",
+    frequency: "high",
+    theme: "guidance",
+    derived: ["ظَالِم", "ظَلَمَ", "ظُلُمَات"]
+  },
+  // --- Thème : révélation ---
+  {
+    id: "qw-nazzala",
+    arabic: "نَزَّلَ",
+    phonetic: "nazzala",
+    meaning: "révéler, faire descendre",
+    category: "verb",
+    root: "ن-ز-ل",
+    frequency: "very-high",
+    theme: "revelation",
+    derived: ["تَنْزِيل", "مُنَزَّل", "أَنْزَلَ"]
+  },
+  {
+    id: "qw-nabiy",
+    arabic: "نَبِيّ",
+    phonetic: "nabiyy",
+    meaning: "prophète",
+    category: "noun",
+    root: "ن-ب-أ",
+    frequency: "high",
+    theme: "revelation",
+    derived: ["نُبُوَّة", "أَنْبِيَاء"]
+  },
+  {
+    id: "qw-rasul",
+    arabic: "رَسُول",
+    phonetic: "rasūl",
+    meaning: "messager, envoyé",
+    category: "noun",
+    root: "ر-س-ل",
+    frequency: "very-high",
+    theme: "revelation",
+    derived: ["رِسَالَة", "مُرْسَل", "رُسُل"]
+  },
+  // --- Thème : jugement ---
+  {
+    id: "qw-yawm",
+    arabic: "يَوْم",
+    phonetic: "yawm",
+    meaning: "jour",
+    category: "noun",
+    root: null,
+    frequency: "very-high",
+    theme: "judgment",
+    derived: ["أَيَّام", "يَوْمَئِذٍ"]
+  },
+  {
+    id: "qw-adhab",
+    arabic: "عَذَاب",
+    phonetic: "'adhāb",
+    meaning: "châtiment, supplice",
+    category: "noun",
+    root: "ع-ذ-ب",
+    frequency: "very-high",
+    theme: "judgment",
+    derived: ["عَذَّبَ", "مُعَذَّب"]
+  },
+  {
+    id: "qw-janna",
+    arabic: "جَنَّة",
+    phonetic: "janna",
+    meaning: "paradis, jardin",
+    category: "noun",
+    root: "ج-ن-ن",
+    frequency: "very-high",
+    theme: "judgment",
+    derived: ["جَنَّات", "جِنَان"]
+  },
+  {
+    id: "qw-nar",
+    arabic: "نَار",
+    phonetic: "nār",
+    meaning: "feu, enfer",
+    category: "noun",
+    root: "ن-و-ر",
+    frequency: "very-high",
+    theme: "judgment"
+  },
+  // --- Thème : action ---
+  {
+    id: "qw-qala",
+    arabic: "قَالَ",
+    phonetic: "qāla",
+    meaning: "dire",
+    category: "verb",
+    root: "ق-و-ل",
+    frequency: "very-high",
+    theme: "action",
+    derived: ["قَوْل", "قَائِل", "مَقَالَة"]
+  },
+  {
+    id: "qw-jaala",
+    arabic: "جَعَلَ",
+    phonetic: "ja'ala",
+    meaning: "faire, rendre, placer",
+    category: "verb",
+    root: "ج-ع-ل",
+    frequency: "very-high",
+    theme: "action"
+  },
+  {
+    id: "qw-ataa",
+    arabic: "أَتَى",
+    phonetic: "atā",
+    meaning: "venir, apporter",
+    category: "verb",
+    root: "أ-ت-ي",
+    frequency: "high",
+    theme: "action",
+    derived: ["إِيتَاء"]
+  },
+  {
+    id: "qw-dakha",
+    arabic: "دَخَلَ",
+    phonetic: "dakhala",
+    meaning: "entrer",
+    category: "verb",
+    root: "د-خ-ل",
+    frequency: "high",
+    theme: "action",
+    derived: ["مَدْخَل", "أَدْخَلَ"]
+  },
+  {
+    id: "qw-kharaja",
+    arabic: "خَرَجَ",
+    phonetic: "kharaja",
+    meaning: "sortir",
+    category: "verb",
+    root: "خ-ر-ج",
+    frequency: "high",
+    theme: "action",
+    derived: ["مَخْرَج", "أَخْرَجَ"]
+  },
+  // --- Thème : temps ---
+  {
+    id: "qw-hayat",
+    arabic: "حَيَاة",
+    phonetic: "ḥayāt",
+    meaning: "vie",
+    category: "noun",
+    root: "ح-ي-ي",
+    frequency: "very-high",
+    theme: "time",
+    derived: ["حَيّ", "أَحْيَا", "يُحْيِي"]
+  },
+  {
+    id: "qw-mawt",
+    arabic: "مَوْت",
+    phonetic: "mawt",
+    meaning: "mort",
+    category: "noun",
+    root: "م-و-ت",
+    frequency: "very-high",
+    theme: "time",
+    derived: ["مَاتَ", "مَيِّت", "يُمِيتُ"]
+  },
+  {
+    id: "qw-akhira",
+    arabic: "آخِرَة",
+    phonetic: "ākhira",
+    meaning: "au-delà, vie dernière",
+    category: "noun",
+    root: "أ-خ-ر",
+    frequency: "very-high",
+    theme: "time",
+    derived: ["آخِر", "أُخْرَى"]
+  },
+  {
+    id: "qw-dunya",
+    arabic: "دُنْيَا",
+    phonetic: "dunyā",
+    meaning: "vie d'ici-bas, monde",
+    category: "noun",
+    root: "د-ن-و",
+    frequency: "very-high",
+    theme: "time"
+  },
+  // --- Thème : peuple ---
+  {
+    id: "qw-qalb",
+    arabic: "قَلْب",
+    phonetic: "qalb",
+    meaning: "coeur",
+    category: "noun",
+    root: "ق-ل-ب",
+    frequency: "high",
+    theme: "people",
+    derived: ["قُلُوب", "تَقَلُّب"]
+  },
+  {
+    id: "qw-nafs",
+    arabic: "نَفْس",
+    phonetic: "nafs",
+    meaning: "âme, soi-même",
+    category: "noun",
+    root: "ن-ف-س",
+    frequency: "very-high",
+    theme: "people",
+    derived: ["أَنْفُس", "تَنَفَّسَ"]
+  },
+  {
+    id: "qw-abd",
+    arabic: "عَبْد",
+    phonetic: "'abd",
+    meaning: "serviteur, adorateur",
+    category: "noun",
+    root: "ع-ب-د",
+    frequency: "very-high",
+    theme: "people",
+    derived: ["عِبَاد", "عَبِيد"]
+  },
+  {
+    id: "qw-qawm",
+    arabic: "قَوْم",
+    phonetic: "qawm",
+    meaning: "peuple, communauté",
+    category: "noun",
+    root: "ق-و-م",
+    frequency: "high",
+    theme: "people",
+    derived: ["أَقَامَ", "قِيَامَة", "مُقِيم"]
+  }
+];
+
+// ─── FAMILLES DE RACINES TRILITÈRES ──────────────────────────────────────────
+
+export const ROOT_FAMILIES = [
+  {
+    root: "ك-ت-ب",
+    meaning: "écrire",
+    words: [
+      { arabic: "كَتَبَ", meaning: "il a écrit" },
+      { arabic: "كِتَاب", meaning: "livre" },
+      { arabic: "كَاتِب", meaning: "écrivain, scribe" },
+      { arabic: "مَكْتُوب", meaning: "écrit, destin" },
+      { arabic: "كُتُب", meaning: "livres" },
+      { arabic: "مَكْتَبَة", meaning: "bibliothèque" }
+    ]
+  },
+  {
+    root: "ع-ل-م",
+    meaning: "savoir, connaître",
+    words: [
+      { arabic: "عَلِمَ", meaning: "il a su" },
+      { arabic: "عِلْم", meaning: "science, savoir" },
+      { arabic: "عَالِم", meaning: "savant" },
+      { arabic: "عَلِيم", meaning: "Omniscient (attribut divin)" },
+      { arabic: "مَعْلُوم", meaning: "connu" },
+      { arabic: "تَعَلَّمَ", meaning: "apprendre" },
+      { arabic: "عَلَّمَ", meaning: "enseigner" }
+    ]
+  },
+  {
+    root: "ق-و-ل",
+    meaning: "dire, parler",
+    words: [
+      { arabic: "قَالَ", meaning: "il a dit" },
+      { arabic: "قَوْل", meaning: "parole, propos" },
+      { arabic: "قَائِل", meaning: "celui qui dit" },
+      { arabic: "يَقُولُ", meaning: "il dit" },
+      { arabic: "قِيلَ", meaning: "il a été dit" },
+      { arabic: "مَقَالَة", meaning: "article, propos" }
+    ]
+  },
+  {
+    root: "أ-م-ن",
+    meaning: "croire, être en sécurité",
+    words: [
+      { arabic: "آمَنَ", meaning: "il a cru" },
+      { arabic: "إِيمَان", meaning: "foi" },
+      { arabic: "مُؤْمِن", meaning: "croyant" },
+      { arabic: "أَمَان", meaning: "sécurité, paix" },
+      { arabic: "أَمِين", meaning: "fidèle, digne de confiance" },
+      { arabic: "أَمَانَة", meaning: "dépôt, honnêteté" }
+    ]
+  },
+  {
+    root: "خ-ل-ق",
+    meaning: "créer",
+    words: [
+      { arabic: "خَلَقَ", meaning: "il a créé" },
+      { arabic: "خَلْق", meaning: "création" },
+      { arabic: "خَالِق", meaning: "Créateur" },
+      { arabic: "مَخْلُوق", meaning: "créature" },
+      { arabic: "خُلُق", meaning: "caractère, morale" },
+      { arabic: "يَخْلُقُ", meaning: "il crée" }
+    ]
+  },
+  {
+    root: "ع-ب-د",
+    meaning: "adorer, servir",
+    words: [
+      { arabic: "عَبَدَ", meaning: "il a adoré" },
+      { arabic: "عَبْد", meaning: "serviteur" },
+      { arabic: "عِبَادَة", meaning: "adoration, culte" },
+      { arabic: "عِبَاد", meaning: "serviteurs" },
+      { arabic: "مَعْبُود", meaning: "adoré, divinité" },
+      { arabic: "اعْبُدُوا", meaning: "adorez !" }
+    ]
+  },
+  {
+    root: "ر-ح-م",
+    meaning: "faire miséricorde",
+    words: [
+      { arabic: "رَحِمَ", meaning: "il a fait miséricorde" },
+      { arabic: "رَحْمَة", meaning: "miséricorde" },
+      { arabic: "رَحْمَٰن", meaning: "le Tout Miséricordieux" },
+      { arabic: "رَحِيم", meaning: "le Très Miséricordieux" },
+      { arabic: "أَرْحَم", meaning: "le plus miséricordieux" },
+      { arabic: "رَحِم", meaning: "utérus, lien de parenté" }
+    ]
+  },
+  {
+    root: "ه-د-ي",
+    meaning: "guider",
+    words: [
+      { arabic: "هَدَى", meaning: "il a guidé" },
+      { arabic: "هُدًى", meaning: "guidance, bonne direction" },
+      { arabic: "هَادِي", meaning: "guide" },
+      { arabic: "مُهْتَدِي", meaning: "bien guidé" },
+      { arabic: "اهْدِنَا", meaning: "guide-nous" },
+      { arabic: "هَدِيَّة", meaning: "cadeau" }
+    ]
+  },
+  {
+    root: "ج-ع-ل",
+    meaning: "faire, rendre, placer",
+    words: [
+      { arabic: "جَعَلَ", meaning: "il a fait / rendu" },
+      { arabic: "يَجْعَلُ", meaning: "il fait / rend" },
+      { arabic: "جَعَلْنَا", meaning: "Nous avons fait" },
+      { arabic: "اجْعَلْ", meaning: "fais ! rends !" },
+      { arabic: "جَعَلَكُمْ", meaning: "Il vous a rendus" }
+    ]
+  },
+  {
+    root: "ن-ز-ل",
+    meaning: "descendre, révéler",
+    words: [
+      { arabic: "نَزَلَ", meaning: "il est descendu" },
+      { arabic: "نَزَّلَ", meaning: "il a fait descendre, révéler" },
+      { arabic: "أَنْزَلَ", meaning: "il a révélé" },
+      { arabic: "تَنْزِيل", meaning: "révélation" },
+      { arabic: "مُنَزَّل", meaning: "révélé, descendu" },
+      { arabic: "نُزُول", meaning: "descente" }
+    ]
+  }
+];

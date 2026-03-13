@@ -1,0 +1,30 @@
+/* RTL support for Arabic text */
+.arabic-text {
+  font-family: var(--font-arabic);
+  direction: rtl;
+  text-align: right;
+  line-height: 1.8;
+}
+
+.arabic-display {
+  font-family: var(--font-arabic);
+  direction: rtl;
+  text-align: center;
+  line-height: 2;
+  color: var(--color-text);
+}
+
+.arabic-with-tashkeel {
+  line-height: 2.5;
+  letter-spacing: 0.03em;
+}
+
+/* Ensure Arabic characters render properly in mixed content */
+[dir="rtl"] {
+  text-align: right;
+}
+
+/* Bi-directional text handling */
+.bidi-text {
+  unicode-bidi: plaintext;
+}

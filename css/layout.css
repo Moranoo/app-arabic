@@ -1,0 +1,130 @@
+body {
+  font-family: var(--font-ui);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-size: var(--font-size-md);
+  overflow-x: hidden;
+}
+
+#app {
+  min-height: 100vh;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  position: relative;
+}
+
+/* Top bar */
+.top-bar {
+  display: flex;
+  align-items: center;
+  height: var(--top-bar-height);
+  padding: 0 var(--space-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  gap: var(--space-sm);
+}
+
+.top-bar__back {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  transition: background var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.top-bar__back:hover {
+  background: rgba(0,0,0,0.05);
+}
+
+.top-bar__back svg {
+  width: 24px;
+  height: 24px;
+}
+
+.top-bar__title {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.top-bar__action {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  transition: background var(--transition-fast);
+  flex-shrink: 0;
+}
+
+/* Content area */
+.content {
+  padding: var(--space-md);
+}
+
+.content--centered {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - var(--top-bar-height));
+}
+
+/* Section */
+.section {
+  margin-bottom: var(--space-xl);
+}
+
+.section__title {
+  font-size: var(--font-size-xl);
+  font-weight: 600;
+  margin-bottom: var(--space-md);
+}
+
+/* Home screen */
+.home {
+  min-height: 100vh;
+}
+
+/* Level list */
+.level-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+/* Exercise view */
+.exercise-view {
+  min-height: 100vh;
+}
+
+.exercise__display--name {
+  font-family: var(--font-ui);
+  font-size: var(--font-size-3xl);
+  font-weight: 600;
+  direction: ltr;
+  line-height: 1.4;
+}
+
+/* Summary view */
+.summary-view {
+  min-height: 100vh;
+  background: var(--color-surface);
+}
+
+/* Responsive */
+@media (min-width: 640px) {
+  .content {
+    padding: var(--space-lg);
+  }
+}

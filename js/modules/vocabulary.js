@@ -1,0 +1,326 @@
+import { el, render, createTopBar } from '../ui/renderer.js';
+import { PARTICLES, PRONOUNS, QURANIC_WORDS, ROOT_FAMILIES } from '../data/vocabulary.js';
+import { ExerciseEngine, shuffle, pickRandom, buildChoices } from '../engine/exercise-engine.js';
+import { renderQuiz } from '../engine/quiz.js';
+import { renderFlashcard } from '../engine/flashcard.js';
+import { renderMatching } from '../engine/matching.js';
+import { playArabicSound } from '../engine/audio-player.js';
+
+// ─── THEME LABELS ────────────────────────────────────────────────────────────
+
+const THEME_LABELS = {
+  divine: 'Le divin',
+  faith: 'La foi',
+  knowledge: 'La connaissance',
+  creation: 'La creation',
+  guidance: 'La guidance',
+  revelation: 'La revelation',
+  judgment: 'Le jugement',
+  action: "L'action",
+  time: 'Le temps',
+  people: 'Les gens'
+};
+
+// ─── MAIN EXPORT ─────────────────────────────────────────────────────────────
+
+export function renderVocabularyLevel(container, level, mode, router) {
+  if (mode === 'exercise') {
+    renderExercises(container, level);
+  } else {
+    renderLesson(container, level);
+  }
+}
+
+// ─── LESSON VIEW ─────────────────────────────────────────────────────────────
+
+function renderLesson(container, level) {
+  const topBar = createTopBar(level.title, () => { window.location.hash = '#/'; });
+
+  // Group QURANIC_WORDS by theme
+  const wordsByTheme = {};
+  QURANIC_WORDS.forEach(w => {
+    const theme = w.theme || 'other';
+    if (!wordsByTheme[theme]) wordsByTheme[theme] = [];
+    wordsByTheme[theme].push(w);
+  });
+
+  // Pick 3 random root families for the roots section
+  const rootSample = pickRandom(ROOT_FAMILIES, 3);
+
+  // Split pronouns into independent and attached
+  const independentPronouns = PRONOUNS.filter(p => p.type === 'independent');
+  const attachedPronouns = PRONOUNS.filter(p => p.type === 'attached');
+
+  const view = el('div', {},
+    topBar,
+    el('div', { className: 'content' },
+      el('div', { className: 'section' },
+        el('p', { style: { color: 'var(--color-text-light)', marginBottom: 'var(--space-md)', textAlign: 'center' } },
+          "Apprenez les mots les plus frequents du Coran : particules, pronoms, noms et verbes essentiels."
+        )
+      ),
+
+      // ── Mots-outils section ──────────────────────────────────────────────
+      el('div', { className: 'section' },
+        el('h3', { className: 'section__title' }, 'Mots-outils'),
+        el('div', { style: { display: 'flex', flexWrap: 'wrap', gap: 'var(--space-sm)', justifyContent: 'center' } },
+          ...PARTICLES.map(p =>
+            el('div', {
+              className: 'card',
+              style: { padding: 'var(--space-sm) var(--space-md)', textAlign: 'center', cursor: 'pointer', minWidth: '70px' },
+              onClick: () => playArabicSound(p.arabic)
+            },
+              el('div', { className: 'arabic', style: { fontSize: 'var(--arabic-exercise-size)', lineHeight: '2.5', textAlign: 'center' } }, p.arabic),
+              el('div', { style: { fontSize: 'var(--font-size-xs)', color: 'var(--color-text-light)' } }, p.meaning)
+            )
+          )
+        )
+      ),
+
+      // ── Pronoms section ──────────────────────────────────────────────────
+      el('div', { className: 'section' },
+        el('h3', { className: 'section__title' }, 'Pronoms'),
+
+        // Pronoms independants
+        el('h4', { style: { fontSize: 'var(--font-size-sm)', color: 'var(--color-text-light)', marginBottom: 'var(--space-sm)', marginTop: 'var(--space-xs)' } }, 'Independants'),
+        el('div', { style: { display: 'flex', flexWrap: 'wrap', gap: 'var(--space-sm)', justifyContent: 'center', marginBottom: 'var(--space-md)' } },
+          ...independentPronouns.map(p =>
+            el('div', {
+              className: 'card',
+              style: { padding: 'var(--space-xs) var(--space-sm)', textAlign: 'center', cursor: 'pointer', minWidth: '60px' },
+              onClick: () => playArabicSound(p.arabic)
+            },
+              el('div', { className: 'arabic', style: { fontSize: 'var(--arabic-exercise-size)', lineHeight: '2', textAlign: 'center' } }, p.arabic),
+              el('div', { style: { fontSize: 'var(--font-size-xs)', color: 'var(--color-text-light)' } }, p.meaning)
+            )
+          )
+        ),
+
+        // Pronoms attaches
+        el('h4', { style: { fontSize: 'var(--font-size-sm)', color: 'var(--color-text-light)', marginBottom: 'var(--space-sm)' } }, 'Attaches (suffixes)'),
+        el('div', { style: { display: 'flex', flexWrap: 'wrap', gap: 'var(--space-sm)', justifyContent: 'center' } },
+          ...attachedPronouns.map(p =>
+            el('div', {
+              className: 'card',
+              style: { padding: 'var(--space-xs) var(--space-sm)', textAlign: 'center', cursor: 'pointer', minWidth: '60px' },
+              onClick: () => playArabicSound(p.arabic)
+            },
+              el('div', { className: 'arabic', style: { fontSize: 'var(--arabic-exercise-size)', lineHeight: '2', textAlign: 'center' } }, p.arabic),
+              el('div', { style: { fontSize: 'var(--font-size-xs)', color: 'var(--color-text-light)' } }, p.meaning)
+            )
+          )
+        )
+      ),
+
+      // ── Vocabulaire coranique section ────────────────────────────────────
+      el('div', { className: 'section' },
+        el('h3', { className: 'section__title' }, 'Vocabulaire coranique'),
+        ...Object.keys(wordsByTheme).map(theme =>
+          el('div', { style: { marginBottom: 'var(--space-md)' } },
+            el('h4', { style: { fontSize: 'var(--font-size-sm)', color: 'var(--color-text-light)', marginBottom: 'var(--space-sm)' } }, THEME_LABELS[theme] || theme),
+            el('div', { style: { display: 'flex', flexWrap: 'wrap', gap: 'var(--space-sm)', justifyContent: 'center' } },
+              ...wordsByTheme[theme].map(w =>
+                el('div', {
+                  className: 'card',
+                  style: { padding: 'var(--space-sm) var(--space-md)', textAlign: 'center', cursor: 'pointer', minWidth: '80px' },
+                  onClick: () => playArabicSound(w.arabic)
+                },
+                  el('div', { className: 'arabic', style: { fontSize: 'var(--arabic-exercise-size)', lineHeight: '2.5', textAlign: 'center' } }, w.arabic),
+                  el('div', { style: { fontSize: 'var(--font-size-xs)', color: 'var(--color-text-light)' } }, w.meaning)
+                )
+              )
+            )
+          )
+        )
+      ),
+
+      // ── Racines section ──────────────────────────────────────────────────
+      el('div', { className: 'section' },
+        el('h3', { className: 'section__title' }, 'Racines'),
+        el('p', { style: { fontSize: 'var(--font-size-sm)', color: 'var(--color-text-light)', textAlign: 'center', marginBottom: 'var(--space-md)' } },
+          "En arabe, les mots derivent de racines triliteres. Voici quelques familles :"
+        ),
+        ...rootSample.map(family =>
+          el('div', {
+            className: 'card',
+            style: { padding: 'var(--space-md)', marginBottom: 'var(--space-sm)' }
+          },
+            // Root header
+            el('div', { style: { display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 'var(--space-sm)', marginBottom: 'var(--space-sm)' } },
+              el('span', { className: 'arabic', style: { fontSize: 'var(--arabic-exercise-size)', fontWeight: '700', color: 'var(--color-primary)' } }, family.root),
+              el('span', { style: { fontSize: 'var(--font-size-sm)', color: 'var(--color-text-light)' } }, `(${family.meaning})`)
+            ),
+            // Derived words as a visual tree
+            el('div', { style: { display: 'flex', flexWrap: 'wrap', gap: 'var(--space-xs)', justifyContent: 'center' } },
+              ...family.words.map(w =>
+                el('div', {
+                  style: {
+                    padding: 'var(--space-xs) var(--space-sm)',
+                    background: 'var(--color-bg-elevated, var(--color-bg))',
+                    borderRadius: 'var(--radius-sm, 4px)',
+                    textAlign: 'center',
+                    cursor: 'pointer',
+                    border: '1px solid var(--color-border, #e0e0e0)'
+                  },
+                  onClick: () => playArabicSound(w.arabic)
+                },
+                  el('div', { className: 'arabic', style: { fontSize: 'var(--font-size-md)', lineHeight: '1.8' } }, w.arabic),
+                  el('div', { style: { fontSize: 'var(--font-size-xs)', color: 'var(--color-text-light)' } }, w.meaning)
+                )
+              )
+            )
+          )
+        )
+      ),
+
+      // ── Start exercises button ───────────────────────────────────────────
+      el('div', { style: { padding: 'var(--space-md) 0 var(--space-xl)' } },
+        el('button', {
+          className: 'btn btn--primary btn--large',
+          onClick: () => { window.location.hash = '#/level/vocabulary/exercise'; }
+        }, 'Commencer les exercices')
+      )
+    )
+  );
+
+  render(container, view);
+}
+
+// ─── EXERCISE VIEW ───────────────────────────────────────────────────────────
+
+function renderExercises(container, level) {
+  const exercises = generateVocabularyExercises(10);
+
+  const engine = new ExerciseEngine(container, exercises, {
+    count: 10,
+    levelId: 'vocabulary',
+    levelTitle: level.title,
+    levelColor: level.color
+  });
+
+  engine.start();
+}
+
+// ─── EXERCISE GENERATOR ──────────────────────────────────────────────────────
+
+function generateVocabularyExercises(count) {
+  const exercises = [];
+
+  // Build a combined pool of Arabic -> French items for quiz types 0 and 1
+  const allWords = [
+    ...PARTICLES.map(p => ({ arabic: p.arabic, meaning: p.meaning, id: p.id })),
+    ...QURANIC_WORDS.map(w => ({ arabic: w.arabic, meaning: w.meaning, id: w.id }))
+  ];
+
+  // Build a pool of root families that have words for type 4
+  const rootFamilies = ROOT_FAMILIES.filter(f => f.words.length > 0);
+
+  for (let i = 0; i < count; i++) {
+    const type = i % 5;
+
+    if (type === 0) {
+      // Quiz: show Arabic word, pick French meaning
+      const word = allWords[Math.floor(Math.random() * allWords.length)];
+      const distractorPool = allWords.filter(w => w.meaning !== word.meaning);
+      const distractors = pickRandom(distractorPool, 3);
+      const choices = buildChoices(word.meaning, distractors.map(d => d.meaning));
+
+      exercises.push({
+        render: (container, onAnswer) => {
+          renderQuiz(container, {
+            prompt: 'Que signifie ce mot ?',
+            display: word.arabic,
+            displayClass: 'exercise__display--with-tashkeel',
+            choices: choices.map(c => ({ label: c.value, correct: c.correct })),
+            audioText: word.arabic
+          }, onAnswer);
+        }
+      });
+
+    } else if (type === 1) {
+      // Quiz: show French meaning, pick Arabic word (isArabicChoice)
+      const word = allWords[Math.floor(Math.random() * allWords.length)];
+      const distractorPool = allWords.filter(w => w.arabic !== word.arabic);
+      const distractors = pickRandom(distractorPool, 3);
+      const choices = buildChoices(word.arabic, distractors.map(d => d.arabic));
+
+      exercises.push({
+        render: (container, onAnswer) => {
+          renderQuiz(container, {
+            prompt: 'Trouvez le mot arabe correspondant',
+            display: word.meaning,
+            displayClass: 'exercise__display--name',
+            choices: choices.map(c => ({ label: c.value, correct: c.correct })),
+            isArabicChoice: true
+          }, onAnswer);
+        }
+      });
+
+    } else if (type === 2) {
+      // Matching: 4 Arabic words <-> 4 French meanings
+      const sample = pickRandom(allWords, 4);
+      const pairs = sample.map(w => ({
+        id: w.id,
+        left: w.arabic,
+        right: w.meaning
+      }));
+
+      exercises.push({
+        render: (container, onAnswer) => {
+          renderMatching(container, {
+            prompt: 'Associez chaque mot arabe a sa signification',
+            pairs,
+            leftIsArabic: true,
+            rightIsArabic: false
+          }, onAnswer);
+        }
+      });
+
+    } else if (type === 3) {
+      // Flashcard: Arabic on front, meaning + root + example on back (self-grade)
+      const qw = QURANIC_WORDS[Math.floor(Math.random() * QURANIC_WORDS.length)];
+      const backParts = [qw.meaning];
+      if (qw.root) backParts.push(`Racine : ${qw.root}`);
+      if (qw.derived && qw.derived.length > 0) backParts.push(`Derives : ${qw.derived.join(' - ')}`);
+      const backText = backParts.join('\n');
+
+      exercises.push({
+        render: (container, onAnswer) => {
+          renderFlashcard(container, {
+            prompt: 'Connaissez-vous ce mot ?',
+            front: { text: qw.arabic },
+            back: { text: backText },
+            audioText: qw.arabic
+          }, onAnswer);
+        }
+      });
+
+    } else {
+      // Quiz (root): show a root, ask which word belongs to this root family
+      const family = rootFamilies[Math.floor(Math.random() * rootFamilies.length)];
+      const correctWord = family.words[Math.floor(Math.random() * family.words.length)];
+
+      // Build distractors from other root families
+      const otherFamilies = rootFamilies.filter(f => f.root !== family.root);
+      const distractorWords = pickRandom(
+        otherFamilies.flatMap(f => f.words),
+        3
+      );
+      const choices = buildChoices(correctWord.arabic, distractorWords.map(d => d.arabic));
+
+      exercises.push({
+        render: (container, onAnswer) => {
+          renderQuiz(container, {
+            prompt: `Quel mot appartient a la racine "${family.root}" (${family.meaning}) ?`,
+            display: family.root,
+            displayClass: 'exercise__display--with-tashkeel',
+            choices: choices.map(c => ({ label: c.value, correct: c.correct })),
+            isArabicChoice: true
+          }, onAnswer);
+        }
+      });
+    }
+  }
+
+  return exercises;
+}
