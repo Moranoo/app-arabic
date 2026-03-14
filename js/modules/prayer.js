@@ -1,5 +1,5 @@
 import { el, render, createTopBar } from '../ui/renderer.js';
-import { PRAYER_STEPS, COMMON_DUAS, QURAN_VERSES } from '../data/prayer.js?v=3';
+import { PRAYER_STEPS, COMMON_DUAS, QURAN_VERSES } from '../data/prayer.js?v=4';
 import { ExerciseEngine, shuffle, pickRandom, buildChoices } from '../engine/exercise-engine.js';
 import { renderQuiz } from '../engine/quiz.js';
 import { playArabicSound } from '../engine/audio-player.js';
@@ -86,15 +86,34 @@ function renderLesson(container, level) {
   const quranCards = QURAN_VERSES.map(verse => {
     let audioControls;
     
-    if (verse.audioFile) {
+    // Determine the initial source and if we have multiple files
+    const hasMultipleAudios = verse.audioFiles && verse.audioFiles.length > 0;
+    const initialAudioSrc = hasMultipleAudios ? verse.audioFiles[0].file : verse.audioFile;
+    
+    if (initialAudioSrc) {
         const audioEl = el('audio', { 
-            src: verse.audioFile, 
+            src: initialAudioSrc, 
             controls: 'controls', 
             style: { width: '100%', marginTop: 'var(--space-xs)' } 
         });
         
+        let reciterSelect = null;
+        if (hasMultipleAudios && verse.audioFiles.length > 1) {
+            reciterSelect = el('select', {
+                className: 'select-input',
+                style: { width: '100%', marginBottom: 'var(--space-sm)', padding: '8px', borderRadius: '4px', border: '1px solid var(--color-border)', backgroundColor: '#fff', fontSize: '0.9rem', cursor: 'pointer' },
+                onChange: (e) => { 
+                  audioEl.src = e.target.value; 
+                  audioEl.play();
+                }
+            },
+                ...verse.audioFiles.map(af => el('option', { value: af.file }, `🎙️ ${af.name}`))
+            );
+        }
+        
         audioControls = el('div', { style: { marginTop: 'var(--space-md)', padding: 'var(--space-sm)', backgroundColor: 'var(--color-surface)', borderRadius: 'var(--radius-md)', border: '1px solid var(--color-border)' } },
             el('div', { style: { fontSize: '0.85rem', marginBottom: 'var(--space-sm)', color: 'var(--color-text)', fontWeight: '600' } }, '🎧 Récitation audio'),
+            reciterSelect,
             audioEl,
             el('label', { style: { display: 'inline-flex', alignItems: 'center', gap: '8px', marginTop: 'var(--space-sm)', fontSize: '0.9rem', cursor: 'pointer', userSelect: 'none' } },
                 el('input', { 
