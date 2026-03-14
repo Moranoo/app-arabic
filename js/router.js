@@ -38,6 +38,10 @@ export class Router {
         route.paramNames.forEach((name, i) => {
           params[name] = decodeURIComponent(match[i + 1]);
         });
+        
+        // Reset scroll position to top when navigating to a new route
+        window.scrollTo(0, 0);
+        
         this.currentCleanup = route.handler(params) || null;
         return;
       }
