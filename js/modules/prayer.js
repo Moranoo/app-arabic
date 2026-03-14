@@ -1,5 +1,5 @@
 import { el, render, createTopBar } from '../ui/renderer.js';
-import { PRAYER_STEPS, COMMON_DUAS, QURAN_VERSES } from '../data/prayer.js';
+import { PRAYER_STEPS, COMMON_DUAS, QURAN_VERSES } from '../data/prayer.js?v=2';
 import { ExerciseEngine, shuffle, pickRandom, buildChoices } from '../engine/exercise-engine.js';
 import { renderQuiz } from '../engine/quiz.js';
 import { playArabicSound } from '../engine/audio-player.js';
