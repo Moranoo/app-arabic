@@ -9,7 +9,7 @@ import { renderReadingLevel } from './modules/reading.js?v=2';
 import { renderTajwidLevel } from './modules/tajwid.js?v=2';
 import { renderVocabularyLevel } from './modules/vocabulary.js?v=2';
 import { renderGrammarLevel } from './modules/grammar.js?v=2';
-import { renderPrayerLevel } from './modules/prayer.js?v=5';
+import { renderPrayerLevel } from './modules/prayer.js?v=6';
 import { renderHistoryQuizLevel } from './modules/history-quiz.js?v=2';
 import { CURRICULUM } from './data/curriculum.js?v=4';
 

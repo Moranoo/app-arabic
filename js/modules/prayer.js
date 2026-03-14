@@ -84,6 +84,35 @@ function renderLesson(container, level) {
 
   // 3. Quran Verses
   const quranCards = QURAN_VERSES.map(verse => {
+    let audioControls;
+    
+    if (verse.audioFile) {
+        const audioEl = el('audio', { 
+            src: verse.audioFile, 
+            controls: 'controls', 
+            style: { width: '100%', marginTop: 'var(--space-xs)' } 
+        });
+        
+        audioControls = el('div', { style: { marginTop: 'var(--space-md)', padding: 'var(--space-sm)', backgroundColor: 'var(--color-surface)', borderRadius: 'var(--radius-md)', border: '1px solid var(--color-border)' } },
+            el('div', { style: { fontSize: '0.85rem', marginBottom: 'var(--space-sm)', color: 'var(--color-text)', fontWeight: '600' } }, '🎧 Récitation audio'),
+            audioEl,
+            el('label', { style: { display: 'inline-flex', alignItems: 'center', gap: '8px', marginTop: 'var(--space-sm)', fontSize: '0.9rem', cursor: 'pointer', userSelect: 'none' } },
+                el('input', { 
+                    type: 'checkbox',
+                    style: { width: '18px', height: '18px', cursor: 'pointer' },
+                    onChange: (e) => { audioEl.loop = e.target.checked; }
+                }),
+                '🔁 Jouer en boucle (pour réviser)'
+            )
+        );
+    } else {
+        audioControls = el('button', {
+            className: 'btn btn--outline btn--large',
+            style: { marginTop: 'var(--space-md)' },
+            onClick: () => playArabicSound(verse.arabic.replace(/\n/g, ' '))
+        }, '🔊 Écouter (Voix synthétique)');
+    }
+
     return el('div', {
       className: 'card',
       style: {
@@ -109,11 +138,7 @@ function renderLesson(container, level) {
       }, verse.arabic),
       el('div', { style: { fontSize: 'var(--font-size-sm)', fontWeight: '600', whiteSpace: 'pre-line', lineHeight: '1.6' } }, verse.phonetic),
       el('div', { style: { fontSize: 'var(--font-size-sm)', color: 'var(--color-text-light)', marginTop: 'var(--space-sm)', whiteSpace: 'pre-line', lineHeight: '1.6' } }, verse.meaning),
-      el('button', {
-        className: 'btn btn--outline btn--large',
-        style: { marginTop: 'var(--space-md)' },
-        onClick: () => playArabicSound(verse.arabic.replace(/\n/g, ' '), verse.audioFile)
-      }, '🔊 Écouter la récitation')
+      audioControls
     );
   });
 
