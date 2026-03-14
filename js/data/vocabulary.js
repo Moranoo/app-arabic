@@ -796,6 +796,121 @@ export const QURANIC_WORDS = [
   }
 ];
 
+// --- Thème : invocations et du'ā ---
+// Formules courtes que l'on retrouve souvent dans les invocations
+
+QURANIC_WORDS.push(
+  {
+    id: "qw-rabbana",
+    arabic: "رَبَّنَا",
+    phonetic: "rabbana",
+    meaning: "Notre Seigneur !",
+    category: "expression",
+    root: "ر-ب-ب",
+    frequency: "very-high",
+    theme: "dua",
+    derived: ["رَبِّي", "رَبُّنَا", "رَبُّكُمْ"]
+  },
+  {
+    id: "qw-astaghfirullah",
+    arabic: "أَسْتَغْفِرُ اللَّهَ",
+    phonetic: "astaghfiru llāh",
+    meaning: "Je demande pardon à Allah",
+    category: "expression",
+    root: "غ-ف-ر",
+    frequency: "high",
+    theme: "dua",
+    derived: ["اسْتِغْفَار", "غَفُور"]
+  },
+  {
+    id: "qw-hasbuna",
+    arabic: "حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ",
+    phonetic: "ḥasbunā llāhu wa niʿma l-wakīl",
+    meaning: "Allah nous suffit, quel excellent Protecteur !",
+    category: "expression",
+    root: "ح-س-ب",
+    frequency: "medium",
+    theme: "dua",
+    derived: ["حَسْب", "مَحْسُوب"]
+  }
+);
+
+// --- Thème : vocabulaire et phrases à la mosquée / sermons ---
+
+QURANIC_WORDS.push(
+  {
+    id: "qw-khutba",
+    arabic: "خُطْبَة",
+    phonetic: "khuṭba",
+    meaning: "sermon, prêche",
+    category: "noun",
+    root: "خ-ط-ب",
+    frequency: "medium",
+    theme: "mosque",
+    derived: ["خَطِيب", "خَطَبَ"]
+  },
+  {
+    id: "qw-ikhwati",
+    arabic: "يَا أَيُّهَا الْإِخْوَةُ",
+    phonetic: "yā ayyuhā l-ikhwa",
+    meaning: "Ô chers frères",
+    category: "expression",
+    root: "أ-خ-و",
+    frequency: "medium",
+    theme: "mosque",
+    derived: ["إِخْوَة", "أَخ"]
+  },
+  {
+    id: "qw-ittaqoullah",
+    arabic: "اتَّقُوا اللَّهَ",
+    phonetic: "ittaqū llāh",
+    meaning: "Craignez Allah",
+    category: "expression",
+    root: "و-ق-ي",
+    frequency: "high",
+    theme: "mosque",
+    derived: ["تَقْوَى", "وِقَايَة"]
+  }
+);
+
+// --- Thème : formules de la prière ---
+
+QURANIC_WORDS.push(
+  {
+    id: "qw-takbir",
+    arabic: "اللَّهُ أَكْبَر",
+    phonetic: "allāhu akbar",
+    meaning: "Allah est plus Grand",
+    category: "expression",
+    root: "ك-ب-ر",
+    frequency: "very-high",
+    theme: "prayer",
+    derived: ["كَبِير", "أَكْبَر"]
+  },
+  {
+    id: "qw-taslim",
+    arabic: "السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ",
+    phonetic: "as-salāmu ʿalaykum wa raḥmatu llāh",
+    meaning: "Que la paix et la miséricorde d’Allah soient sur vous",
+    category: "expression",
+    root: "س-ل-م",
+    frequency: "very-high",
+    theme: "prayer",
+    derived: ["سَلَام", "إِسْلَام"]
+  },
+  {
+    id: "qw-ruku",
+    arabic: "سُبْحَانَ رَبِّيَ الْعَظِيم",
+    phonetic: "subḥāna rabbīya l-ʿaẓīm",
+    meaning: "Gloire à mon Seigneur le Très Grand",
+    category: "expression",
+    root: "س-ب-ح",
+    frequency: "high",
+    theme: "prayer",
+    derived: ["تَسْبِيح", "سُبْحَانَ اللَّه"]
+  }
+);
+
 // ─── FAMILLES DE RACINES TRILITÈRES ──────────────────────────────────────────
 
 export const ROOT_FAMILIES = [

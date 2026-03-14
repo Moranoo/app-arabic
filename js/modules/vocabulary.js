@@ -19,7 +19,10 @@ const THEME_LABELS = {
   judgment: 'Le jugement',
   action: "L'action",
   time: 'Le temps',
-  people: 'Les gens'
+  people: 'Les gens',
+  dua: 'Invocations & du\u02bfa',
+  mosque: 'Mosquee & sermons',
+  prayer: 'Priere (formules)'
 };
 
 // ─── MAIN EXPORT ─────────────────────────────────────────────────────────────
