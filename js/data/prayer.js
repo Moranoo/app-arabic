@@ -151,7 +151,7 @@ export const QURAN_VERSES = [
     phonetic: "Bismillāhi r-raḥmāni r-raḥīm.\nAl-ḥamdu lillāhi rabbi l-'ālamīn.\nAr-raḥmāni r-raḥīm.\nMāliki yawmi d-dīn.\nIyyāka na'budu wa iyyāka nasta'īn.\nIhdinā ṣ-ṣirāṭa l-mustaqīm.\nṢirāṭa lladhīna an'amta 'alayhim ghayri l-maghḍūbi 'alayhim wa lā ḍ-ḍāllīn.",
     meaning: "Au nom d'Allah, le Tout Miséricordieux, le Très Miséricordieux.\nLouange à Allah, Seigneur de l'univers.\nLe Tout Miséricordieux, le Très Miséricordieux,\nMaître du Jour de la rétribution.\nC'est Toi [Seul] que nous adorons, et c'est Toi [Seul] dont nous implorons secours.\nGuide-nous dans le droit chemin,\nle chemin de ceux que Tu as comblés de faveurs, non pas de ceux qui ont encouru Ta colère, ni des égarés.",
     tag: "Coran - Sourate 1",
-    audioFile: "audio/fatiha.mp3"
+    audioFile: "audio/Al-Fatiha.mp3"
   },
   {
     id: "baqarah-1-5",
@@ -161,6 +161,6 @@ export const QURAN_VERSES = [
     phonetic: "Alif Lām Mīm.\nDhālika l-kitābu lā rayba fīh, hudan lil-muttaqīn.\nAlladhīna yu'minūna bil-ghaybi wa yuqīmūna ṣ-ṣalāta wa mimmā razaqnāhum yunfiqūn.\nWa lladhīna yu'minūna bimā unzila ilayka wa mā unzila min qablika wa bil-ākhirati hum yūqinūn.\nUlā'ika 'alā hudan min rabbihim wa ulā'ika humu l-mufliḥūn.",
     meaning: "Alif, Lam, Mim.\nC'est le Livre au sujet duquel il n'y a aucun doute, c'est un guide pour les pieux,\nqui croient à l'invisible et accomplissent la prière et dépensent (dans l'obéissance à Allah), de ce que Nous leur avons attribué,\nceux qui croient à ce qui t'a été descendu (révélé) et à ce qui a été descendu avant toi et qui croient fermement à la vie future.\nCeux-là sont sur le bon chemin de leur Seigneur, et ce sont eux qui réussissent.",
     tag: "Coran - Sourate 2",
-    audioFile: "audio/baqarah.mp3"
+    audioFile: "audio/Bakara Ayat 1-5.mp3"
   }
 ];
