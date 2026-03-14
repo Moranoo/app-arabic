@@ -22,7 +22,8 @@ export class Router {
   }
 
   resolve() {
-    const hash = window.location.hash.slice(1) || '/';
+    const fullHash = window.location.hash.slice(1) || '/';
+    const [hashPath] = fullHash.split('?'); // Ignore query parameters for routing
 
     // Cleanup previous view
     if (this.currentCleanup && typeof this.currentCleanup === 'function') {
@@ -31,7 +32,7 @@ export class Router {
     }
 
     for (const route of this.routes) {
-      const match = hash.match(route.regex);
+      const match = hashPath.match(route.regex);
       if (match) {
         const params = {};
         route.paramNames.forEach((name, i) => {

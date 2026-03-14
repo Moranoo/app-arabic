@@ -1,16 +1,17 @@
-import { Router } from './router.js';
-import { render, el } from './ui/renderer.js';
-import { renderLevelSelect } from './modules/level-select.js';
-import { renderAlphabetLevel } from './modules/alphabet.js';
-import { renderLetterFormsLevel } from './modules/letter-forms.js';
-import { renderVowelsLevel } from './modules/vowels.js';
-import { renderSolarLunarLevel } from './modules/solar-lunar.js';
-import { renderReadingLevel } from './modules/reading.js';
-import { renderTajwidLevel } from './modules/tajwid.js';
-import { renderVocabularyLevel } from './modules/vocabulary.js';
-import { renderGrammarLevel } from './modules/grammar.js';
-import { renderPrayerLevel } from './modules/prayer.js';
-import { CURRICULUM } from './data/curriculum.js';
+import { Router } from './router.js?v=2';
+import { render, el } from './ui/renderer.js?v=2';
+import { renderLevelSelect } from './modules/level-select.js?v=2';
+import { renderAlphabetLevel } from './modules/alphabet.js?v=2';
+import { renderLetterFormsLevel } from './modules/letter-forms.js?v=2';
+import { renderVowelsLevel } from './modules/vowels.js?v=2';
+import { renderSolarLunarLevel } from './modules/solar-lunar.js?v=2';
+import { renderReadingLevel } from './modules/reading.js?v=2';
+import { renderTajwidLevel } from './modules/tajwid.js?v=2';
+import { renderVocabularyLevel } from './modules/vocabulary.js?v=2';
+import { renderGrammarLevel } from './modules/grammar.js?v=2';
+import { renderPrayerLevel } from './modules/prayer.js?v=2';
+import { renderHistoryQuizLevel } from './modules/history-quiz.js?v=2';
+import { CURRICULUM } from './data/curriculum.js?v=2';
 
 // Niveaux issus du curriculum global
 export const LEVELS = CURRICULUM.levels.filter(level => level.enabled !== false);
@@ -26,6 +27,7 @@ const LEVEL_RENDERERS = {
   'vocabulary': renderVocabularyLevel,
   'prayer': renderPrayerLevel,
   'grammar': renderGrammarLevel,
+  'history-quiz': renderHistoryQuizLevel,
 };
 
 // Initialize app

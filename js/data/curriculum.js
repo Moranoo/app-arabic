@@ -138,5 +138,17 @@ export const CURRICULUM = {
       track: 'grammar',
       enabled: true,
     },
+    // --- Niveau Bonus : Culture ---
+    {
+      id: 'history-quiz',
+      title: 'Histoire de l\'Islam',
+      subtitle: 'Quiz Culturel & Valeurs',
+      icon: 'star',
+      color: 'var(--color-level-7)',
+      emoji: '📜',
+      stage: 4,
+      track: 'analysis',
+      enabled: true,
+    },
   ],
 };

@@ -87,7 +87,11 @@ export class ExerciseEngine {
 
     // Render the specific exercise type
     if (ex.render) {
-      ex.render(exerciseContent, (result) => this.onAnswer(result));
+      ex.render(
+        exerciseContent,
+        (result) => this.onAnswer(result),
+        () => this.next()
+      );
     }
 
     const view = el('div', { className: 'exercise-view' },
@@ -105,15 +109,24 @@ export class ExerciseEngine {
     this.results.push(result);
     if (result.correct) this.score++;
 
+    if (result.waitForNext) {
+      // Specific exercise component handles the "Next" click
+      return;
+    }
+
     // Short delay before next question
     setTimeout(() => {
-      this.current++;
-      if (this.current < this.totalQuestions) {
-        this.renderExercise(this.current);
-      } else {
-        this.showSummary();
-      }
+      this.next();
     }, 1000);
+  }
+
+  next() {
+    this.current++;
+    if (this.current < this.totalQuestions) {
+      this.renderExercise(this.current);
+    } else {
+      this.showSummary();
+    }
   }
 
   showSummary() {
