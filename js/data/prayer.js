@@ -1,0 +1,143 @@
+export const PRAYER_STEPS = [
+  {
+    id: "takbir",
+    title: "Le Takbir",
+    subtitle: "Entrer en prière",
+    arabic: "اللَّهُ أَكْبَرُ",
+    phonetic: "Allāhu akbar",
+    meaning: "Allah est le plus grand",
+    description: "C'est la phrase qui marque l'entrée dans la prière (Takbirat al-Ihram). On lève les mains à hauteur des épaules ou des oreilles."
+  },
+  {
+    id: "sanaa",
+    title: "L'invocation d'ouverture (Sana')",
+    subtitle: "Optionnel mais recommandé",
+    arabic: "سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، وَتَبَارَكَ اسْمُكَ، وَتَعَالَى جَدُّكَ، وَلَا إِلَٰهَ غَيْرُكَ",
+    phonetic: "Subḥānaka Llāhumma wa bi-ḥamdika, wa tabāraka ismuka, wa ta'ālā jadduka, wa lā ilāha ghayruk",
+    meaning: "Gloire et pureté à Toi, ô Allah, et à Toi la louange. Béni soit Ton nom. Exaltée soit Ta majesté. Et il n'y a pas de divinité en dehors de Toi.",
+    description: "Se récite silencieusement juste après le premier Takbir, avant la Fatiha."
+  },
+  {
+    id: "fatiha",
+    title: "Al-Fatiha",
+    subtitle: "La sourate d'ouverture",
+    arabic: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ. الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ...",
+    phonetic: "Bismillāhi r-raḥmāni r-raḥīm. Al-ḥamdu lillāhi rabbi l-'ālamīn...",
+    meaning: "Au nom d'Allah, le Tout Miséricordieux, le Très Miséricordieux. Louange à Allah, Seigneur de l'univers...",
+    description: "La lecture de la Fatiha est un pilier de la prière. Une prière sans Fatiha n'est pas valide."
+  },
+  {
+    id: "ruku",
+    title: "L'inclinaison (Ruku')",
+    subtitle: "Pendant l'inclinaison",
+    arabic: "سُبْحَانَ رَبِّيَ الْعَظِيمِ",
+    phonetic: "Subḥāna rabbiya l-'aẓīm",
+    meaning: "Gloire à mon Seigneur l'Immense",
+    description: "Se dit 3 fois (ou plus, tant que c'est impair) pendant que l'on est incliné, le dos droit."
+  },
+  {
+    id: "qiyam-ruku",
+    title: "Se redresser de l'inclinaison",
+    subtitle: "En se levant",
+    arabic: "سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ / رَبَّنَا وَلَكَ الْحَمْدُ",
+    phonetic: "Sami'a Llāhu liman ḥamidah / Rabbanā wa laka l-ḥamd",
+    meaning: "Allah entend celui qui Le loue / Ô notre Seigneur, à Toi la louange",
+    description: "Le premier est dit en se redressant, le second quand on est totalement debout."
+  },
+  {
+    id: "sujud",
+    title: "La prosternation (Sujud)",
+    subtitle: "Le front au sol",
+    arabic: "سُبْحَانَ رَبِّيَ الْأَعْلَى",
+    phonetic: "Subḥāna rabbiya l-a'lā",
+    meaning: "Gloire à mon Seigneur le Très-Haut",
+    description: "Se dit 3 fois (ou plus) en prosternation. C'est le moment où le serviteur est le plus proche de son Seigneur, il est recommandé d'y multiplier les invocations."
+  },
+  {
+    id: "julus",
+    title: "Entre les deux prosternations",
+    subtitle: "En position assise",
+    arabic: "رَبِّ اغْفِرْ لِي، رَبِّ اغْفِرْ لِي",
+    phonetic: "Rabbi ghfir lī, Rabbi ghfir lī",
+    meaning: "Seigneur pardonne-moi, Seigneur pardonne-moi",
+    description: "Se dit assis, entre la première et la seconde prosternation."
+  },
+  {
+    id: "tashahhud",
+    title: "Le Tachahhoud",
+    subtitle: "L'attestation",
+    arabic: "التَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ...",
+    phonetic: "At-taḥiyyātu lillāhi, waṣ-ṣalawātu waṭ-ṭayyibātu...",
+    meaning: "Les salutations sont pour Allah, ainsi que les prières et les bonnes œuvres...",
+    description: "À réciter lors de la position assise (après 2 unités de prière et à la fin de la prière)."
+  },
+  {
+    id: "salawat",
+    title: "Prières sur le Prophète (Salawat)",
+    subtitle: "Avant le salut final",
+    arabic: "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ...",
+    phonetic: "Allāhumma ṣalli 'alā Muḥammadin wa 'alā āli Muḥammad...",
+    meaning: "Ô Allah, prie sur Muhammad et sur la famille de Muhammad...",
+    description: "À réciter à la fin de la prière, après le Tachahhoud, avant de saluer."
+  },
+  {
+    id: "taslim",
+    title: "Le Salut final (Taslim)",
+    subtitle: "Pour sortir de la prière",
+    arabic: "السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ",
+    phonetic: "As-salāmu 'alaykum wa raḥmatu Llāh",
+    meaning: "Que la paix et la miséricorde d'Allah soient sur vous",
+    description: "On tourne la tête à droite puis à gauche en prononçant cette phrase pour clôturer la prière."
+  }
+];
+
+export const COMMON_DUAS = [
+  {
+    id: "dua-morning",
+    title: "Au réveil",
+    arabic: "الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ",
+    phonetic: "Al-ḥamdu lillāhi lladhī aḥyānā ba'damā amātanā wa ilayhi n-nushūr",
+    meaning: "Louange à Allah qui nous a rendu la vie après nous avoir fait mourir, et c'est vers Lui que se fera la résurrection.",
+    tag: "Quotidien"
+  },
+  {
+    id: "dua-knowledge",
+    title: "Pour demander la science",
+    arabic: "رَبِّ زِدْنِي عِلْمًا",
+    phonetic: "Rabbi zidnī 'ilmā",
+    meaning: "Ô mon Seigneur, accrois ma science.",
+    tag: "Coranique"
+  },
+  {
+    id: "dua-parents",
+    title: "Pour ses parents",
+    arabic: "رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا",
+    phonetic: "Rabbi rḥamhumā kamā rabbayānī ṣaghīrā",
+    meaning: "Ô mon Seigneur, fais-leur miséricorde comme ils m'ont élevé tout petit.",
+    tag: "Coranique"
+  },
+  {
+    id: "dua-forgiveness",
+    title: "L'invocation de Jonas (Détresse)",
+    arabic: "لَا إِلَٰهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ",
+    phonetic: "Lā ilāha illā anta subḥānaka innī kuntu mina ẓ-ẓālimīn",
+    meaning: "Pas de divinité à part Toi ! Pureté à Toi ! J'ai été vraiment du nombre des injustes.",
+    tag: "Coranique"
+  },
+  {
+    id: "dua-easy-task",
+    title: "Pour faciliter une tâche",
+    arabic: "رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي",
+    phonetic: "Rabbi shraḥ lī ṣadrī wa yassir lī amrī",
+    meaning: "Seigneur, ouvre-moi ma poitrine, et facilite ma mission.",
+    tag: "Coranique"
+  },
+  {
+    id: "dua-entering-mosque",
+    title: "En entrant à la Mosquée",
+    arabic: "اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ",
+    phonetic: "Allāhumma ftaḥ lī abwāba raḥmatik",
+    meaning: "Ô Allah, ouvre-moi les portes de Ta miséricorde.",
+    tag: "Quotidien"
+  }
+];

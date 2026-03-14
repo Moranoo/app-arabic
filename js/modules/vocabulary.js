@@ -4,6 +4,7 @@ import { ExerciseEngine, shuffle, pickRandom, buildChoices } from '../engine/exe
 import { renderQuiz } from '../engine/quiz.js';
 import { renderFlashcard } from '../engine/flashcard.js';
 import { renderMatching } from '../engine/matching.js';
+import { renderBuilder } from '../engine/builder.js';
 import { playArabicSound } from '../engine/audio-player.js';
 import { createExplanationCard } from '../ui/explanation.js';
 
@@ -535,6 +536,84 @@ function renderLesson(container, level) {
           )
         )
       ),
+      // --- Dictionnaire Section ---
+      (function() {
+        const dictSection = el('div', { className: 'section', id: 'dictionary' });
+        const titleEl = el('h3', { className: 'section__title' }, 'Dictionnaire Complet');
+        
+        // Collect all distinct words
+        const dictWordsMap = new Map();
+        const addWord = (w, cat) => {
+          if(!dictWordsMap.has(w.arabic)) {
+            dictWordsMap.set(w.arabic, { ...w, category: cat });
+          }
+        };
+        PARTICLES.forEach(w => addWord(w, 'Mots-outils'));
+        PRONOUNS.forEach(w => addWord(w, 'Pronoms'));
+        QURANIC_WORDS.forEach(w => addWord(w, 'Coran'));
+        ROOT_FAMILIES.forEach(f => {
+          f.words.forEach(w => addWord(w, 'Racines'));
+        });
+        
+        const allWords = Array.from(dictWordsMap.values()).sort((a,b) => a.arabic.localeCompare(b.arabic, 'ar'));
+
+        const resultsContainer = el('div', { 
+          style: { 
+            display: 'flex', flexWrap: 'wrap', gap: 'var(--space-sm)', 
+            justifyContent: 'center', maxHeight: '400px', overflowY: 'auto' 
+          }
+        });
+
+        const renderDict = (filterStr = '') => {
+          resultsContainer.innerHTML = '';
+          const filtered = allWords.filter(w => 
+            w.arabic.toLowerCase().includes(filterStr) || 
+            w.meaning.toLowerCase().includes(filterStr) ||
+            (w.phonetic && w.phonetic.toLowerCase().includes(filterStr))
+          );
+          
+          filtered.forEach(w => {
+            const card = el('div', {
+              className: 'card',
+              style: {
+                padding: 'var(--space-sm)',
+                textAlign: 'center',
+                cursor: 'pointer',
+                minWidth: '80px',
+                border: '1px solid var(--color-border)'
+              },
+              onClick: () => playArabicSound(w.arabic)
+            },
+              el('div', { className: 'arabic', style: { fontSize: 'var(--font-size-lg)', lineHeight: '1.8' } }, w.arabic),
+              el('div', { style: { fontSize: 'var(--font-size-xs)', color: 'var(--color-text-light)' } }, w.meaning)
+            );
+            resultsContainer.appendChild(card);
+          });
+        };
+        
+        // initial render
+        renderDict('');
+
+        const searchInput = el('input', {
+          type: 'text',
+          placeholder: 'Rechercher un mot (arabe, phonétique ou français)...',
+          style: {
+            width: '100%',
+            padding: 'var(--space-sm)',
+            marginBottom: 'var(--space-md)',
+            borderRadius: 'var(--radius-sm)',
+            border: '1px solid var(--color-border)',
+            fontSize: 'var(--font-size-md)'
+          },
+          onInput: (e) => renderDict(e.target.value.toLowerCase())
+        });
+
+        dictSection.appendChild(titleEl);
+        dictSection.appendChild(searchInput);
+        dictSection.appendChild(resultsContainer);
+        
+        return dictSection;
+      })(),
       // Start exercises button
       el(
         'div',
@@ -586,7 +665,7 @@ function generateVocabularyExercises(count) {
   const rootFamilies = ROOT_FAMILIES.filter(f => f.words.length > 0);
 
   for (let i = 0; i < count; i++) {
-    const type = i % 5;
+    const type = i % 6; // Changed from 5 to 6 to include builder
 
     if (type === 0) {
       // Quiz: show Arabic word, pick French meaning
@@ -665,7 +744,7 @@ function generateVocabularyExercises(count) {
         }
       });
 
-    } else {
+    } else if (type === 4) {
       // Quiz (root): show a root, ask which word belongs to this root family
       const family = rootFamilies[Math.floor(Math.random() * rootFamilies.length)];
       const correctWord = family.words[Math.floor(Math.random() * family.words.length)];
@@ -686,6 +765,22 @@ function generateVocabularyExercises(count) {
             displayClass: 'exercise__display--with-tashkeel',
             choices: choices.map(c => ({ label: c.value, correct: c.correct })),
             isArabicChoice: true
+          }, onAnswer);
+        }
+      });
+    } else {
+      // Builder: spell an Arabic word using letters
+      const word = allWords[Math.floor(Math.random() * allWords.length)];
+      // split into characters (this usually preserves harakat correctly if we use array spread)
+      const letters = [...word.arabic];
+
+      exercises.push({
+        render: (container, onAnswer) => {
+          renderBuilder(container, {
+            prompt: `Épelez ce mot en arabe : ${word.meaning}`,
+            parts: letters,
+            correctOrder: letters,
+            audioText: word.arabic
           }, onAnswer);
         }
       });

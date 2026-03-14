@@ -1,0 +1,187 @@
+import { el, render, createTopBar } from '../ui/renderer.js';
+import { PRAYER_STEPS, COMMON_DUAS } from '../data/prayer.js';
+import { ExerciseEngine, shuffle, pickRandom, buildChoices } from '../engine/exercise-engine.js';
+import { renderQuiz } from '../engine/quiz.js';
+import { playArabicSound } from '../engine/audio-player.js';
+
+export function renderPrayerLevel(container, level, mode, router) {
+  if (mode === 'exercise') {
+    renderExercises(container, level);
+  } else {
+    renderLesson(container, level);
+  }
+}
+
+function renderLesson(container, level) {
+  const topBar = createTopBar(level.title, () => { window.location.hash = '#/'; });
+
+  // 1. Prayer Steps
+  const prayerCards = PRAYER_STEPS.map(step => {
+    return el('div', {
+      className: 'card',
+      style: {
+        marginBottom: 'var(--space-md)',
+        padding: 'var(--space-md)',
+        display: 'flex',
+        flexDirection: 'column',
+        gap: 'var(--space-xs)'
+      }
+    },
+      el('h3', { style: { margin: '0', color: 'var(--color-primary)' } }, step.title),
+      el('div', { style: { fontSize: 'var(--font-size-sm)', fontStyle: 'italic', color: 'var(--color-text-light)' } }, step.subtitle),
+      el('div', { 
+        className: 'arabic', 
+        style: { 
+          fontSize: 'var(--arabic-large-size)', 
+          textAlign: 'right', 
+          margin: 'var(--space-sm) 0',
+          lineHeight: '1.8'
+        } 
+      }, step.arabic),
+      el('div', { style: { fontSize: 'var(--font-size-sm)', fontWeight: '600' } }, step.phonetic),
+      el('div', { style: { fontSize: 'var(--font-size-sm)', color: 'var(--color-text-light)' } }, step.meaning),
+      el('p', { style: { fontSize: '0.85rem', marginTop: 'var(--space-sm)', paddingTop: 'var(--space-sm)', borderTop: '1px solid #eee' } }, step.description),
+      el('button', {
+        className: 'btn btn--outline btn--large',
+        style: { marginTop: 'var(--space-sm)' },
+        onClick: () => playArabicSound(step.arabic)
+      }, '🔊 Écouter')
+    );
+  });
+
+  // 2. Duas
+  const duaCards = COMMON_DUAS.map(dua => {
+    return el('div', {
+      className: 'card',
+      style: {
+        marginBottom: 'var(--space-md)',
+        padding: 'var(--space-md)',
+        borderLeft: '4px solid var(--color-success)'
+      }
+    },
+      el('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center' } },
+        el('h4', { style: { margin: '0' } }, dua.title),
+        el('span', { className: 'badge', style: { background: 'var(--color-success-light)', color: 'var(--color-success)' } }, dua.tag)
+      ),
+      el('div', { 
+        className: 'arabic', 
+        style: { 
+          fontSize: 'var(--arabic-large-size)', 
+          textAlign: 'right', 
+          margin: 'var(--space-sm) 0',
+          lineHeight: '1.8'
+        } 
+      }, dua.arabic),
+      el('div', { style: { fontSize: 'var(--font-size-sm)', fontWeight: '600' } }, dua.phonetic),
+      el('div', { style: { fontSize: 'var(--font-size-sm)', color: 'var(--color-text-light)', marginTop: 'var(--space-xs)' } }, dua.meaning),
+      el('button', {
+        className: 'btn btn--outline btn--large',
+        style: { marginTop: 'var(--space-sm)' },
+        onClick: () => playArabicSound(dua.arabic)
+      }, '🔊 Écouter')
+    );
+  });
+
+  const view = el('div', {},
+    topBar,
+    el('div', { className: 'content' },
+      el('div', { className: 'section' },
+        el('p', { style: { color: 'var(--color-text-light)', textAlign: 'center', marginBottom: 'var(--space-lg)' } },
+          "Apprenez les paroles prononcées pendant la prière ainsi que quelques invocations (Du'a) essentielles."
+        )
+      ),
+
+      el('h2', { style: { marginBottom: 'var(--space-md)' } }, 'Dans la Prière (Salat)'),
+      ...prayerCards,
+
+      el('h2', { style: { margin: 'var(--space-xl) 0 var(--space-md)' } }, 'Invocations (Du\'a)'),
+      ...duaCards,
+
+      el('div', { style: { padding: 'var(--space-xl) 0' } },
+        el('button', {
+          className: 'btn btn--primary btn--large',
+          onClick: () => { window.location.hash = `#/level/prayer/exercise`; }
+        }, 'Commencer les exercices')
+      )
+    )
+  );
+
+  render(container, view);
+}
+
+function renderExercises(container, level) {
+  const exercises = generatePrayerExercises(10);
+
+  const engine = new ExerciseEngine(container, exercises, {
+    count: 10,
+    levelId: 'prayer',
+    levelTitle: level.title,
+    levelColor: level.color
+  });
+
+  engine.start();
+}
+
+function generatePrayerExercises(count) {
+  const exercises = [];
+  const allItems = [...PRAYER_STEPS, ...COMMON_DUAS];
+
+  for (let i = 0; i < count; i++) {
+    const type = Math.floor(Math.random() * 3); // 3 types d'exercices aléatoires
+
+    if (type === 0) {
+      // Quiz: Show Title/Description -> Pick the right Arabic phrase
+      const item = pickRandom(allItems, 1)[0];
+      const distractors = pickRandom(allItems.filter(x => x.id !== item.id), 3);
+      const choices = buildChoices(item.arabic, distractors.map(d => d.arabic));
+
+      exercises.push({
+        render: (container, onAnswer) => {
+          renderQuiz(container, {
+            prompt: `Que dit-on : ${item.title} ?`,
+            display: '🔊', 
+            choices: choices.map(c => ({ label: c.value, correct: c.correct })),
+            isArabicChoice: true,
+            audioText: item.arabic
+          }, onAnswer);
+        }
+      });
+
+    } else if (type === 1) {
+      // Quiz: Show Arabic (Audio) -> Pick meaning
+      const item = pickRandom(allItems, 1)[0];
+      const distractors = pickRandom(allItems.filter(x => x.id !== item.id), 3);
+      const choices = buildChoices(item.meaning, distractors.map(d => d.meaning));
+
+      exercises.push({
+        render: (container, onAnswer) => {
+          renderQuiz(container, {
+            prompt: 'Que signifie cette invocation ?',
+            display: item.arabic,
+            displayClass: 'exercise__display--with-tashkeel',
+            choices: choices.map(c => ({ label: c.value, correct: c.correct })),
+            audioText: item.arabic
+          }, onAnswer);
+        }
+      });
+
+    } else {
+      // Quiz: Show phonetic -> Pick meaning
+      const item = pickRandom(allItems, 1)[0];
+      const distractors = pickRandom(allItems.filter(x => x.id !== item.id), 3);
+      const choices = buildChoices(item.meaning, distractors.map(d => d.meaning));
+
+      exercises.push({
+        render: (container, onAnswer) => {
+          renderQuiz(container, {
+            prompt: `Que signifie : "${item.phonetic}" ?`,
+            display: null,
+            choices: choices.map(c => ({ label: c.value, correct: c.correct }))
+          }, onAnswer);
+        }
+      });
+    }
+  }
+
+  return exercises;
+}

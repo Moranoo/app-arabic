@@ -2,6 +2,7 @@ import { el, render, createTopBar } from '../ui/renderer.js';
 import { SYLLABLES, WORDS, SENTENCES } from '../data/reading.js';
 import { ExerciseEngine, shuffle, pickRandom, buildChoices } from '../engine/exercise-engine.js';
 import { renderQuiz } from '../engine/quiz.js';
+import { renderBuilder } from '../engine/builder.js';
 import { playArabicSound } from '../engine/audio-player.js';
 
 export function renderReadingLevel(container, level, mode, router) {
@@ -110,7 +111,7 @@ function generateReadingExercises(count) {
   const exercises = [];
 
   for (let i = 0; i < count; i++) {
-    const type = i % 4;
+    const type = i % 5;
 
     if (type === 0) {
       // Read syllable: show syllable, pick phonetic
@@ -166,7 +167,7 @@ function generateReadingExercises(count) {
           }, onAnswer);
         }
       });
-    } else {
+    } else if (type === 3) {
       // Sentence: show sentence, pick the correct meaning
       const sentence = SENTENCES[Math.floor(Math.random() * SENTENCES.length)];
       const distractorPool = SENTENCES.filter(s => s.meaning !== sentence.meaning);
@@ -181,6 +182,39 @@ function generateReadingExercises(count) {
             displayClass: 'exercise__display--with-tashkeel',
             choices: choices.map(c => ({ label: c.value, correct: c.correct })),
             audioText: sentence.text
+          }, onAnswer);
+        }
+      });
+    } else {
+      // Builder: Order syllables/letters to form the word
+      // Only pick words with 3-6 characters
+      const word = pickRandom(WORDS.filter(w => w.text.length >= 3 && w.text.length <= 6), 1)[0];
+      
+      const characters = Array.from(word.text);
+      let parts = [];
+      for (let j = 0; j < characters.length; j++) {
+        // Group diacritics with base letters
+        if (characters[j].match(/[\u064B-\u065F\u0670]/)) {
+          if (parts.length > 0) parts[parts.length - 1] += characters[j];
+          else parts.push(characters[j]);
+        } else {
+          parts.push(characters[j]);
+        }
+      }
+
+      // If parts is just 1 or 0, we can't really shuffle it. Discard and use a default word.
+      if (parts.length < 2) {
+         parts = ['بِ', 'سْ', 'مِ'];
+         word.text = 'بِسْمِ';
+      }
+
+      exercises.push({
+        render: (container, onAnswer) => {
+          renderBuilder(container, {
+            prompt: `Reconstituez le mot : ${word.meaning} (${word.phonetic})`,
+            parts: parts,
+            correctOrder: parts,
+            audioText: word.text
           }, onAnswer);
         }
       });

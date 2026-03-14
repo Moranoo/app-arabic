@@ -9,6 +9,7 @@ import { renderReadingLevel } from './modules/reading.js';
 import { renderTajwidLevel } from './modules/tajwid.js';
 import { renderVocabularyLevel } from './modules/vocabulary.js';
 import { renderGrammarLevel } from './modules/grammar.js';
+import { renderPrayerLevel } from './modules/prayer.js';
 import { CURRICULUM } from './data/curriculum.js';
 
 // Niveaux issus du curriculum global
@@ -23,6 +24,7 @@ const LEVEL_RENDERERS = {
   'reading': renderReadingLevel,
   'tajwid': renderTajwidLevel,
   'vocabulary': renderVocabularyLevel,
+  'prayer': renderPrayerLevel,
   'grammar': renderGrammarLevel,
 };
 
