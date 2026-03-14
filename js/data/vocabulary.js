@@ -832,6 +832,17 @@ QURANIC_WORDS.push(
     frequency: "medium",
     theme: "dua",
     derived: ["حَسْب", "مَحْسُوب"]
+  },
+  {
+    id: "qw-duha",
+    arabic: "اللَّهُمَّ اغْفِرْ لِي وَارْحَمْنِي",
+    phonetic: "allāhumma ighfir lī wa rḥamnī",
+    meaning: "Ô Allah, pardonne-moi et fais-moi miséricorde",
+    category: "expression",
+    root: "غ-ف-ر",
+    frequency: "medium",
+    theme: "dua",
+    derived: ["مَغْفِرَة", "رَحْمَة"]
   }
 );
 
@@ -870,6 +881,27 @@ QURANIC_WORDS.push(
     frequency: "high",
     theme: "mosque",
     derived: ["تَقْوَى", "وِقَايَة"]
+  },
+  {
+    id: "qw-hamd-khutba",
+    arabic: "الْحَمْدُ لِلَّهِ نَحْمَدُهُ وَنَسْتَعِينُهُ",
+    phonetic: "al-ḥamdu lillāhi naḥmaduhu wa nastaʿīnuhu",
+    meaning: "Louange à Allah, nous Le louons et implorons Son aide",
+    category: "expression",
+    root: "ح-م-د",
+    frequency: "medium",
+    theme: "mosque",
+    derived: ["حَمْد", "مَحْمُود"]
+  },
+  {
+    id: "qw-amma-baad",
+    arabic: "أَمَّا بَعْدُ",
+    phonetic: "ammā baʿd",
+    meaning: "Ceci dit / Pour la suite",
+    category: "expression",
+    root: null,
+    frequency: "medium",
+    theme: "mosque"
   }
 );
 
@@ -908,6 +940,38 @@ QURANIC_WORDS.push(
     frequency: "high",
     theme: "prayer",
     derived: ["تَسْبِيح", "سُبْحَانَ اللَّه"]
+  },
+  {
+    id: "qw-opening-dua",
+    arabic: "سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ",
+    phonetic: "subḥānaka allāhumma wa biḥamdik",
+    meaning: "Gloire à Toi, ô Allah, et à Toi la louange",
+    category: "expression",
+    root: "س-ب-ح",
+    frequency: "medium",
+    theme: "prayer",
+    derived: ["تَسْبِيح", "حَمْد"]
+  },
+  {
+    id: "qw-tashahhud",
+    arabic: "التَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ",
+    phonetic: "at-taḥiyyātu lillāhi waṣ-ṣalawātu waṭ-ṭayyibāt",
+    meaning: "Les salutations, les prières et les bonnes choses appartiennent à Allah",
+    category: "expression",
+    root: null,
+    frequency: "medium",
+    theme: "prayer"
+  },
+  {
+    id: "qw-salat-ibrahim",
+    arabic: "اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَعَلَىٰ آلِ مُحَمَّدٍ",
+    phonetic: "allāhumma ṣalli ʿalā muḥammad wa ʿalā āli muḥammad",
+    meaning: "Ô Allah, prie sur Muhammad et sur la famille de Muhammad",
+    category: "expression",
+    root: "ص-ل-ي",
+    frequency: "medium",
+    theme: "prayer",
+    derived: ["صَلَاة", "مُصَلٍّ"]
   }
 );
 
