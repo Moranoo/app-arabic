@@ -1,5 +1,5 @@
 import { el, render, createTopBar } from '../ui/renderer.js';
-import { PRAYER_STEPS, COMMON_DUAS } from '../data/prayer.js';
+import { PRAYER_STEPS, COMMON_DUAS, QURAN_VERSES } from '../data/prayer.js';
 import { ExerciseEngine, shuffle, pickRandom, buildChoices } from '../engine/exercise-engine.js';
 import { renderQuiz } from '../engine/quiz.js';
 import { playArabicSound } from '../engine/audio-player.js';
@@ -82,17 +82,55 @@ function renderLesson(container, level) {
     );
   });
 
+  // 3. Quran Verses
+  const quranCards = QURAN_VERSES.map(verse => {
+    return el('div', {
+      className: 'card',
+      style: {
+        marginBottom: 'var(--space-md)',
+        padding: 'var(--space-md)',
+        borderLeft: '4px solid var(--color-warning)'
+      }
+    },
+      el('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 'var(--space-xs)' } },
+        el('h4', { style: { margin: '0' } }, verse.title),
+        el('span', { className: 'badge', style: { background: 'var(--color-warning-light)', color: '#fff' } }, verse.tag)
+      ),
+      el('div', { style: { fontSize: 'var(--font-size-sm)', fontStyle: 'italic', color: 'var(--color-text-light)' } }, verse.subtitle),
+      el('div', { 
+        className: 'arabic', 
+        style: { 
+          fontSize: 'var(--arabic-large-size)', 
+          textAlign: 'right', 
+          margin: 'var(--space-md) 0',
+          lineHeight: '2',
+          whiteSpace: 'pre-line'
+        } 
+      }, verse.arabic),
+      el('div', { style: { fontSize: 'var(--font-size-sm)', fontWeight: '600', whiteSpace: 'pre-line', lineHeight: '1.6' } }, verse.phonetic),
+      el('div', { style: { fontSize: 'var(--font-size-sm)', color: 'var(--color-text-light)', marginTop: 'var(--space-sm)', whiteSpace: 'pre-line', lineHeight: '1.6' } }, verse.meaning),
+      el('button', {
+        className: 'btn btn--outline btn--large',
+        style: { marginTop: 'var(--space-md)' },
+        onClick: () => playArabicSound(verse.arabic.replace(/\n/g, ' '))
+      }, '🔊 Écouter')
+    );
+  });
+
   const view = el('div', {},
     topBar,
     el('div', { className: 'content' },
       el('div', { className: 'section' },
         el('p', { style: { color: 'var(--color-text-light)', textAlign: 'center', marginBottom: 'var(--space-lg)' } },
-          "Apprenez les paroles prononcées pendant la prière ainsi que quelques invocations (Du'a) essentielles."
+          "Apprenez les paroles prononcées pendant la prière, des sourates du Coran et des invocations (Du'a) essentielles."
         )
       ),
 
       el('h2', { style: { marginBottom: 'var(--space-md)' } }, 'Dans la Prière (Salat)'),
       ...prayerCards,
+
+      el('h2', { style: { margin: 'var(--space-xl) 0 var(--space-md)' } }, 'Coran (Récitation)'),
+      ...quranCards,
 
       el('h2', { style: { margin: 'var(--space-xl) 0 var(--space-md)' } }, 'Invocations (Du\'a)'),
       ...duaCards,
@@ -124,7 +162,7 @@ function renderExercises(container, level) {
 
 function generatePrayerExercises(count) {
   const exercises = [];
-  const allItems = [...PRAYER_STEPS, ...COMMON_DUAS];
+  const allItems = [...PRAYER_STEPS, ...COMMON_DUAS, ...QURAN_VERSES];
 
   for (let i = 0; i < count; i++) {
     const type = Math.floor(Math.random() * 3); // 3 types d'exercices aléatoires
