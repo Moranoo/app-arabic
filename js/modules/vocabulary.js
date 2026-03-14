@@ -426,6 +426,8 @@ function renderLesson(container, level) {
           createExplanationCard(VOCABULARY_CATEGORY_EXPLANATIONS['pronouns'])
         )
       ),
+      // Vocabulaire coranique par themes (divin, foi, invocations, mosquee, priere, etc.)
+      vocabularySection,
       // Racines section
       el(
         'div',
