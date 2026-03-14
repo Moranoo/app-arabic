@@ -112,8 +112,8 @@ function renderLesson(container, level) {
       el('button', {
         className: 'btn btn--outline btn--large',
         style: { marginTop: 'var(--space-md)' },
-        onClick: () => playArabicSound(verse.arabic.replace(/\n/g, ' '))
-      }, '🔊 Écouter')
+        onClick: () => playArabicSound(verse.arabic.replace(/\n/g, ' '), verse.audioFile)
+      }, '🔊 Écouter la récitation')
     );
   });
 

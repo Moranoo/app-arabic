@@ -9,9 +9,9 @@ import { renderReadingLevel } from './modules/reading.js?v=2';
 import { renderTajwidLevel } from './modules/tajwid.js?v=2';
 import { renderVocabularyLevel } from './modules/vocabulary.js?v=2';
 import { renderGrammarLevel } from './modules/grammar.js?v=2';
-import { renderPrayerLevel } from './modules/prayer.js?v=4';
+import { renderPrayerLevel } from './modules/prayer.js?v=5';
 import { renderHistoryQuizLevel } from './modules/history-quiz.js?v=2';
-import { CURRICULUM } from './data/curriculum.js?v=3';
+import { CURRICULUM } from './data/curriculum.js?v=4';
 
 // Niveaux issus du curriculum global
 export const LEVELS = CURRICULUM.levels.filter(level => level.enabled !== false);
