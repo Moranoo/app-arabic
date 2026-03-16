@@ -110,12 +110,19 @@ function renderExercises(container, level) {
 function generateReadingExercises(count) {
   const exercises = [];
 
+  // Pre-select unique items to avoid repetition
+  const selectedSyllables = pickRandom(SYLLABLES, count);
+  const selectedWords = pickRandom(WORDS, count);
+  const selectedSentences = pickRandom(SENTENCES, count);
+  const buildableWords = WORDS.filter(w => w.text.length >= 3 && w.text.length <= 6);
+  const selectedBuildable = pickRandom(buildableWords, count);
+
   for (let i = 0; i < count; i++) {
     const type = i % 5;
 
     if (type === 0) {
       // Read syllable: show syllable, pick phonetic
-      const syllable = SYLLABLES[Math.floor(Math.random() * SYLLABLES.length)];
+      const syllable = selectedSyllables[i % selectedSyllables.length];
       const distractorPool = SYLLABLES.filter(s => s.phonetic !== syllable.phonetic);
       const distractors = pickRandom(distractorPool, 3);
       const choices = buildChoices(syllable.phonetic, distractors.map(d => d.phonetic));
@@ -133,7 +140,7 @@ function generateReadingExercises(count) {
       });
     } else if (type === 1) {
       // Read word: show word, pick phonetic
-      const word = WORDS[Math.floor(Math.random() * WORDS.length)];
+      const word = selectedWords[i % selectedWords.length];
       const distractorPool = WORDS.filter(w => w.phonetic !== word.phonetic);
       const distractors = pickRandom(distractorPool, 3);
       const choices = buildChoices(word.phonetic, distractors.map(d => d.phonetic));
@@ -151,7 +158,7 @@ function generateReadingExercises(count) {
       });
     } else if (type === 2) {
       // Read word: show phonetic, find the Arabic word
-      const word = WORDS[Math.floor(Math.random() * WORDS.length)];
+      const word = selectedWords[i % selectedWords.length];
       const distractorPool = WORDS.filter(w => w.text !== word.text);
       const distractors = pickRandom(distractorPool, 3);
       const choices = buildChoices(word.text, distractors.map(d => d.text));
@@ -169,7 +176,7 @@ function generateReadingExercises(count) {
       });
     } else if (type === 3) {
       // Sentence: show sentence, pick the correct meaning
-      const sentence = SENTENCES[Math.floor(Math.random() * SENTENCES.length)];
+      const sentence = selectedSentences[i % selectedSentences.length];
       const distractorPool = SENTENCES.filter(s => s.meaning !== sentence.meaning);
       const distractors = pickRandom(distractorPool, 3);
       const choices = buildChoices(sentence.meaning, distractors.map(d => d.meaning));
@@ -187,8 +194,7 @@ function generateReadingExercises(count) {
       });
     } else {
       // Builder: Order syllables/letters to form the word
-      // Only pick words with 3-6 characters
-      const word = pickRandom(WORDS.filter(w => w.text.length >= 3 && w.text.length <= 6), 1)[0];
+      const word = selectedBuildable[i % selectedBuildable.length];
       
       const characters = Array.from(word.text);
       let parts = [];

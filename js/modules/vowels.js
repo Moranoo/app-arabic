@@ -81,9 +81,17 @@ function generateVowelExercises(count) {
   const mainTashkeel = TASHKEEL.filter(t => ['fatha', 'damma', 'kasra', 'sukun', 'shadda'].includes(t.id));
   const exercises = [];
 
-  for (let i = 0; i < count; i++) {
-    const tashkeel = mainTashkeel[Math.floor(Math.random() * mainTashkeel.length)];
-    const baseLetter = BASE_LETTERS_FOR_TASHKEEL[Math.floor(Math.random() * BASE_LETTERS_FOR_TASHKEEL.length)];
+  // Pre-select unique (tashkeel, baseLetter) combinations to avoid repetition
+  const allCombinations = [];
+  for (const t of mainTashkeel) {
+    for (const b of BASE_LETTERS_FOR_TASHKEEL) {
+      allCombinations.push({ tashkeel: t, baseLetter: b });
+    }
+  }
+  const selectedCombos = pickRandom(allCombinations, count);
+
+  for (let i = 0; i < selectedCombos.length; i++) {
+    const { tashkeel, baseLetter } = selectedCombos[i];
     const type = i % 3;
 
     if (type === 0) {

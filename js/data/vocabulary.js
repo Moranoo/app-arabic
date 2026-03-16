@@ -183,6 +183,51 @@ export const PARTICLES = [
     category: "particule temporelle",
     frequency: "high",
     example: { text: "إِذَا جَاءَ نَصْرُ اللَّهِ", meaning: "Lorsque vient le secours d'Allah" }
+  },
+  {
+    id: "part-aw",
+    arabic: "أَوْ",
+    phonetic: "aw",
+    meaning: "ou",
+    category: "conjonction",
+    frequency: "very-high",
+    example: { text: "قَلِيلًا أَوْ كَثِيرًا", meaning: "peu ou beaucoup" }
+  },
+  {
+    id: "part-hatta",
+    arabic: "حَتَّى",
+    phonetic: "ḥattā",
+    meaning: "jusqu'à ce que, même",
+    category: "préposition",
+    frequency: "high",
+    example: { text: "حَتَّىٰ يَأْتِيَكَ الْيَقِينُ", meaning: "jusqu'à ce que te vienne la certitude" }
+  },
+  {
+    id: "part-fa",
+    arabic: "فَ",
+    phonetic: "fa",
+    meaning: "alors, et donc, puis",
+    category: "conjonction",
+    frequency: "very-high",
+    example: { text: "فَاعْبُدْنِي", meaning: "alors adore-Moi" }
+  },
+  {
+    id: "part-lan",
+    arabic: "لَنْ",
+    phonetic: "lan",
+    meaning: "ne…jamais (futur)",
+    category: "négation",
+    frequency: "high",
+    example: { text: "لَنْ تَنَالُوا الْبِرَّ", meaning: "vous n'atteindrez jamais la piété" }
+  },
+  {
+    id: "part-laysa",
+    arabic: "لَيْسَ",
+    phonetic: "laysa",
+    meaning: "ne…pas, n'est pas",
+    category: "négation",
+    frequency: "high",
+    example: { text: "لَيْسَ كَمِثْلِهِ شَيْءٌ", meaning: "il n'y a rien qui Lui ressemble" }
   }
 ];
 
@@ -796,6 +841,419 @@ export const QURANIC_WORDS = [
   }
 ];
 
+// --- Thème : nature ---
+
+QURANIC_WORDS.push(
+  {
+    id: "qw-shams",
+    arabic: "شَمْس",
+    phonetic: "shams",
+    meaning: "soleil",
+    category: "noun",
+    root: "ش-م-س",
+    frequency: "high",
+    theme: "nature"
+  },
+  {
+    id: "qw-qamar",
+    arabic: "قَمَر",
+    phonetic: "qamar",
+    meaning: "lune",
+    category: "noun",
+    root: "ق-م-ر",
+    frequency: "high",
+    theme: "nature",
+    derived: ["أَقْمَار"]
+  },
+  {
+    id: "qw-maa",
+    arabic: "مَاء",
+    phonetic: "mā'",
+    meaning: "eau",
+    category: "noun",
+    root: "م-و-ه",
+    frequency: "very-high",
+    theme: "nature",
+    derived: ["مِيَاه", "أَمْوَاه"]
+  },
+  {
+    id: "qw-bahr",
+    arabic: "بَحْر",
+    phonetic: "baḥr",
+    meaning: "mer",
+    category: "noun",
+    root: "ب-ح-ر",
+    frequency: "high",
+    theme: "nature",
+    derived: ["بِحَار", "بَحْرَيْن"]
+  },
+  {
+    id: "qw-nahr",
+    arabic: "نَهْر",
+    phonetic: "nahr",
+    meaning: "fleuve, rivière",
+    category: "noun",
+    root: "ن-ه-ر",
+    frequency: "high",
+    theme: "nature",
+    derived: ["أَنْهَار"]
+  },
+  {
+    id: "qw-jabal",
+    arabic: "جَبَل",
+    phonetic: "jabal",
+    meaning: "montagne",
+    category: "noun",
+    root: "ج-ب-ل",
+    frequency: "high",
+    theme: "nature",
+    derived: ["جِبَال"]
+  },
+  {
+    id: "qw-shajar",
+    arabic: "شَجَر",
+    phonetic: "shajar",
+    meaning: "arbre(s)",
+    category: "noun",
+    root: "ش-ج-ر",
+    frequency: "high",
+    theme: "nature",
+    derived: ["شَجَرَة", "أَشْجَار"]
+  },
+  {
+    id: "qw-rih",
+    arabic: "رِيح",
+    phonetic: "rīḥ",
+    meaning: "vent",
+    category: "noun",
+    root: "ر-و-ح",
+    frequency: "high",
+    theme: "nature",
+    derived: ["رِيَاح"]
+  },
+  {
+    id: "qw-layl",
+    arabic: "لَيْل",
+    phonetic: "layl",
+    meaning: "nuit",
+    category: "noun",
+    root: "ل-ي-ل",
+    frequency: "very-high",
+    theme: "nature"
+  },
+  {
+    id: "qw-nahar-day",
+    arabic: "نَهَار",
+    phonetic: "nahār",
+    meaning: "jour (lumière du jour)",
+    category: "noun",
+    root: "ن-ه-ر",
+    frequency: "very-high",
+    theme: "nature"
+  }
+);
+
+// --- Thème : famille ---
+
+QURANIC_WORDS.push(
+  {
+    id: "qw-ab",
+    arabic: "أَب",
+    phonetic: "ab",
+    meaning: "père",
+    category: "noun",
+    root: "أ-ب-و",
+    frequency: "high",
+    theme: "family",
+    derived: ["آبَاء", "أَبُو"]
+  },
+  {
+    id: "qw-umm",
+    arabic: "أُمّ",
+    phonetic: "umm",
+    meaning: "mère",
+    category: "noun",
+    root: "أ-م-م",
+    frequency: "high",
+    theme: "family",
+    derived: ["أُمَّهَات"]
+  },
+  {
+    id: "qw-ibn",
+    arabic: "اِبْن",
+    phonetic: "ibn",
+    meaning: "fils",
+    category: "noun",
+    root: "ب-ن-ي",
+    frequency: "very-high",
+    theme: "family",
+    derived: ["أَبْنَاء", "بَنُو"]
+  },
+  {
+    id: "qw-bint",
+    arabic: "بِنْت",
+    phonetic: "bint",
+    meaning: "fille",
+    category: "noun",
+    root: "ب-ن-ت",
+    frequency: "high",
+    theme: "family",
+    derived: ["بَنَات"]
+  },
+  {
+    id: "qw-akh",
+    arabic: "أَخ",
+    phonetic: "akh",
+    meaning: "frère",
+    category: "noun",
+    root: "أ-خ-و",
+    frequency: "high",
+    theme: "family",
+    derived: ["إِخْوَة", "إِخْوَان"]
+  },
+  {
+    id: "qw-ukht",
+    arabic: "أُخْت",
+    phonetic: "ukht",
+    meaning: "soeur",
+    category: "noun",
+    root: "أ-خ-و",
+    frequency: "high",
+    theme: "family",
+    derived: ["أَخَوَات"]
+  },
+  {
+    id: "qw-zawj",
+    arabic: "زَوْج",
+    phonetic: "zawj",
+    meaning: "époux, conjoint, paire",
+    category: "noun",
+    root: "ز-و-ج",
+    frequency: "high",
+    theme: "family",
+    derived: ["أَزْوَاج", "زَوْجَة"]
+  },
+  {
+    id: "qw-walad",
+    arabic: "وَلَد",
+    phonetic: "walad",
+    meaning: "enfant",
+    category: "noun",
+    root: "و-ل-د",
+    frequency: "very-high",
+    theme: "family",
+    derived: ["أَوْلَاد", "وَالِد", "وَالِدَة"]
+  }
+);
+
+// --- Thème : corps et âme ---
+
+QURANIC_WORDS.push(
+  {
+    id: "qw-ayn",
+    arabic: "عَيْن",
+    phonetic: "'ayn",
+    meaning: "oeil, source",
+    category: "noun",
+    root: "ع-ي-ن",
+    frequency: "high",
+    theme: "body",
+    derived: ["أَعْيُن", "عُيُون"]
+  },
+  {
+    id: "qw-yad",
+    arabic: "يَد",
+    phonetic: "yad",
+    meaning: "main",
+    category: "noun",
+    root: "ي-د-ي",
+    frequency: "high",
+    theme: "body",
+    derived: ["أَيْدِي"]
+  },
+  {
+    id: "qw-wajh",
+    arabic: "وَجْه",
+    phonetic: "wajh",
+    meaning: "visage, face",
+    category: "noun",
+    root: "و-ج-ه",
+    frequency: "high",
+    theme: "body",
+    derived: ["وُجُوه"]
+  },
+  {
+    id: "qw-ras",
+    arabic: "رَأْس",
+    phonetic: "ra's",
+    meaning: "tête",
+    category: "noun",
+    root: "ر-أ-س",
+    frequency: "high",
+    theme: "body",
+    derived: ["رُؤُوس"]
+  },
+  {
+    id: "qw-sadr",
+    arabic: "صَدْر",
+    phonetic: "ṣadr",
+    meaning: "poitrine, coeur (intérieur)",
+    category: "noun",
+    root: "ص-د-ر",
+    frequency: "high",
+    theme: "body",
+    derived: ["صُدُور"]
+  },
+  {
+    id: "qw-sam",
+    arabic: "سَمْع",
+    phonetic: "sam'",
+    meaning: "ouïe, audition",
+    category: "noun",
+    root: "س-م-ع",
+    frequency: "high",
+    theme: "body",
+    derived: ["سَمِيع", "سَمِعَ", "أَسْمَاع"]
+  },
+  {
+    id: "qw-basar",
+    arabic: "بَصَر",
+    phonetic: "baṣar",
+    meaning: "vue, regard",
+    category: "noun",
+    root: "ب-ص-ر",
+    frequency: "high",
+    theme: "body",
+    derived: ["بَصِير", "أَبْصَار", "بَصِيرَة"]
+  },
+  {
+    id: "qw-lisaan",
+    arabic: "لِسَان",
+    phonetic: "lisān",
+    meaning: "langue",
+    category: "noun",
+    root: "ل-س-ن",
+    frequency: "high",
+    theme: "body",
+    derived: ["أَلْسِنَة"]
+  }
+);
+
+// --- Thème : émotions et états ---
+
+QURANIC_WORDS.push(
+  {
+    id: "qw-khawf",
+    arabic: "خَوْف",
+    phonetic: "khawf",
+    meaning: "peur, crainte",
+    category: "noun",
+    root: "خ-و-ف",
+    frequency: "very-high",
+    theme: "emotions",
+    derived: ["خَافَ", "خَائِف", "يَخَافُ"]
+  },
+  {
+    id: "qw-hubb",
+    arabic: "حُبّ",
+    phonetic: "ḥubb",
+    meaning: "amour",
+    category: "noun",
+    root: "ح-ب-ب",
+    frequency: "high",
+    theme: "emotions",
+    derived: ["أَحَبَّ", "مَحَبَّة", "حَبِيب"]
+  },
+  {
+    id: "qw-huzn",
+    arabic: "حُزْن",
+    phonetic: "ḥuzn",
+    meaning: "tristesse, chagrin",
+    category: "noun",
+    root: "ح-ز-ن",
+    frequency: "high",
+    theme: "emotions",
+    derived: ["حَزِنَ", "مَحْزُون"]
+  },
+  {
+    id: "qw-farah",
+    arabic: "فَرَح",
+    phonetic: "faraḥ",
+    meaning: "joie",
+    category: "noun",
+    root: "ف-ر-ح",
+    frequency: "high",
+    theme: "emotions",
+    derived: ["فَرِحَ", "فَرِحُون"]
+  },
+  {
+    id: "qw-sabr",
+    arabic: "صَبْر",
+    phonetic: "ṣabr",
+    meaning: "patience, endurance",
+    category: "noun",
+    root: "ص-ب-ر",
+    frequency: "very-high",
+    theme: "emotions",
+    derived: ["صَبَرَ", "صَابِر", "صَابِرُون"]
+  },
+  {
+    id: "qw-shukr",
+    arabic: "شُكْر",
+    phonetic: "shukr",
+    meaning: "gratitude, remerciement",
+    category: "noun",
+    root: "ش-ك-ر",
+    frequency: "high",
+    theme: "emotions",
+    derived: ["شَكَرَ", "شَاكِر", "شَكُور"]
+  },
+  {
+    id: "qw-tawba",
+    arabic: "تَوْبَة",
+    phonetic: "tawba",
+    meaning: "repentir",
+    category: "noun",
+    root: "ت-و-ب",
+    frequency: "high",
+    theme: "emotions",
+    derived: ["تَابَ", "تَائِب", "تَوَّاب"]
+  },
+  {
+    id: "qw-raja",
+    arabic: "رَجَاء",
+    phonetic: "rajā'",
+    meaning: "espoir, espérance",
+    category: "noun",
+    root: "ر-ج-و",
+    frequency: "high",
+    theme: "emotions",
+    derived: ["رَجَا", "يَرْجُو"]
+  },
+  {
+    id: "qw-taqwa",
+    arabic: "تَقْوَى",
+    phonetic: "taqwā",
+    meaning: "piété, crainte révérencielle",
+    category: "noun",
+    root: "و-ق-ي",
+    frequency: "very-high",
+    theme: "emotions",
+    derived: ["اتَّقَى", "مُتَّقِي", "مُتَّقُون"]
+  },
+  {
+    id: "qw-dhikr",
+    arabic: "ذِكْر",
+    phonetic: "dhikr",
+    meaning: "rappel, mention, souvenir",
+    category: "noun",
+    root: "ذ-ك-ر",
+    frequency: "very-high",
+    theme: "emotions",
+    derived: ["ذَكَرَ", "تَذْكِرَة", "ذَاكِر"]
+  }
+);
+
 // --- Thème : invocations et du'ā ---
 // Formules courtes que l'on retrouve souvent dans les invocations
 
@@ -1097,6 +1555,66 @@ export const ROOT_FAMILIES = [
       { arabic: "مُنَزَّل", meaning: "révélé, descendu" },
       { arabic: "نُزُول", meaning: "descente" }
     ]
+  },
+  {
+    root: "س-م-ع",
+    meaning: "entendre, écouter",
+    words: [
+      { arabic: "سَمِعَ", meaning: "il a entendu" },
+      { arabic: "سَمْع", meaning: "ouïe, audition" },
+      { arabic: "سَمِيع", meaning: "Celui qui entend tout (attribut divin)" },
+      { arabic: "اسْتَمَعَ", meaning: "écouter attentivement" },
+      { arabic: "أَسْمَعَ", meaning: "faire entendre" },
+      { arabic: "مُسْتَمِع", meaning: "auditeur" }
+    ]
+  },
+  {
+    root: "ب-ص-ر",
+    meaning: "voir, percevoir",
+    words: [
+      { arabic: "بَصُرَ", meaning: "il a vu" },
+      { arabic: "بَصَر", meaning: "vue, regard" },
+      { arabic: "بَصِير", meaning: "Clairvoyant (attribut divin)" },
+      { arabic: "بَصِيرَة", meaning: "discernement, clairvoyance" },
+      { arabic: "أَبْصَرَ", meaning: "apercevoir" },
+      { arabic: "أَبْصَار", meaning: "regards, yeux" }
+    ]
+  },
+  {
+    root: "ح-ك-م",
+    meaning: "juger, gouverner",
+    words: [
+      { arabic: "حَكَمَ", meaning: "il a jugé" },
+      { arabic: "حُكْم", meaning: "jugement, sagesse" },
+      { arabic: "حَكِيم", meaning: "Sage (attribut divin)" },
+      { arabic: "حِكْمَة", meaning: "sagesse" },
+      { arabic: "حَاكِم", meaning: "juge, gouverneur" },
+      { arabic: "مُحْكَم", meaning: "précis, sans équivoque" }
+    ]
+  },
+  {
+    root: "ش-ك-ر",
+    meaning: "remercier, être reconnaissant",
+    words: [
+      { arabic: "شَكَرَ", meaning: "il a remercié" },
+      { arabic: "شُكْر", meaning: "gratitude" },
+      { arabic: "شَكُور", meaning: "Très Reconnaissant (attribut divin)" },
+      { arabic: "شَاكِر", meaning: "reconnaissant" },
+      { arabic: "اشْكُرُوا", meaning: "remerciez !" },
+      { arabic: "شَكُور", meaning: "très reconnaissant" }
+    ]
+  },
+  {
+    root: "ص-ب-ر",
+    meaning: "patienter, endurer",
+    words: [
+      { arabic: "صَبَرَ", meaning: "il a patienté" },
+      { arabic: "صَبْر", meaning: "patience" },
+      { arabic: "صَابِر", meaning: "patient, endurant" },
+      { arabic: "صَابِرُون", meaning: "les patients" },
+      { arabic: "اصْبِرْ", meaning: "patiente !" },
+      { arabic: "صَبَّار", meaning: "très patient" }
+    ]
   }
 ];
 
@@ -1177,3 +1695,13 @@ export const VOCABULARY_CATEGORY_EXPLANATIONS = {
     }
   }
 };
+
+// ─── POOLS PAR NIVEAU ────────────────────────────────────────────────────────
+// Niveau 1 : Mots-outils (particules + pronoms)
+export const VOCAB_LEVEL_1_POOL = [...PARTICLES, ...PRONOUNS];
+
+// Niveau 2 : Mots du Coran (noms + verbes coraniques)
+export const VOCAB_LEVEL_2_POOL = QURANIC_WORDS;
+
+// Niveau 3 : Racines et dérivation (familles de racines)
+export const VOCAB_LEVEL_3_POOL = ROOT_FAMILIES;

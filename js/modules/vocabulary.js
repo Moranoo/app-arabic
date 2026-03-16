@@ -23,7 +23,11 @@ const THEME_LABELS = {
   people: 'Les gens',
   dua: 'Invocations & du\u02bfa',
   mosque: 'Mosquee & sermons',
-  prayer: 'Priere (formules)'
+  prayer: 'Priere (formules)',
+  nature: 'La nature',
+  family: 'La famille',
+  body: 'Le corps & les sens',
+  emotions: 'Emotions & etats'
 };
 
 // ─── MAIN EXPORT ─────────────────────────────────────────────────────────────
@@ -655,21 +659,26 @@ function renderExercises(container, level) {
 function generateVocabularyExercises(count) {
   const exercises = [];
 
-  // Build a combined pool of Arabic -> French items for quiz types 0 and 1
+  // Build a combined pool of Arabic -> French items
   const allWords = [
     ...PARTICLES.map(p => ({ arabic: p.arabic, meaning: p.meaning, id: p.id })),
     ...QURANIC_WORDS.map(w => ({ arabic: w.arabic, meaning: w.meaning, id: w.id }))
   ];
 
-  // Build a pool of root families that have words for type 4
+  // Build a pool of root families that have words
   const rootFamilies = ROOT_FAMILIES.filter(f => f.words.length > 0);
 
-  for (let i = 0; i < count; i++) {
-    const type = i % 6; // Changed from 5 to 6 to include builder
+  // Pre-select unique items to avoid repetition
+  const selectedWords = pickRandom(allWords, count);
+  const selectedQuranic = pickRandom(QURANIC_WORDS, count);
+  const selectedFamilies = pickRandom(rootFamilies, count);
+
+  for (let i = 0; i < Math.min(count, selectedWords.length); i++) {
+    const type = i % 6;
+    const word = selectedWords[i];
 
     if (type === 0) {
       // Quiz: show Arabic word, pick French meaning
-      const word = allWords[Math.floor(Math.random() * allWords.length)];
       const distractorPool = allWords.filter(w => w.meaning !== word.meaning);
       const distractors = pickRandom(distractorPool, 3);
       const choices = buildChoices(word.meaning, distractors.map(d => d.meaning));
@@ -688,7 +697,6 @@ function generateVocabularyExercises(count) {
 
     } else if (type === 1) {
       // Quiz: show French meaning, pick Arabic word (isArabicChoice)
-      const word = allWords[Math.floor(Math.random() * allWords.length)];
       const distractorPool = allWords.filter(w => w.arabic !== word.arabic);
       const distractors = pickRandom(distractorPool, 3);
       const choices = buildChoices(word.arabic, distractors.map(d => d.arabic));
@@ -727,7 +735,7 @@ function generateVocabularyExercises(count) {
 
     } else if (type === 3) {
       // Flashcard: Arabic on front, meaning + root + example on back (self-grade)
-      const qw = QURANIC_WORDS[Math.floor(Math.random() * QURANIC_WORDS.length)];
+      const qw = selectedQuranic[i % selectedQuranic.length];
       const backParts = [qw.meaning];
       if (qw.root) backParts.push(`Racine : ${qw.root}`);
       if (qw.derived && qw.derived.length > 0) backParts.push(`Derives : ${qw.derived.join(' - ')}`);
@@ -746,7 +754,7 @@ function generateVocabularyExercises(count) {
 
     } else if (type === 4) {
       // Quiz (root): show a root, ask which word belongs to this root family
-      const family = rootFamilies[Math.floor(Math.random() * rootFamilies.length)];
+      const family = selectedFamilies[i % selectedFamilies.length];
       const correctWord = family.words[Math.floor(Math.random() * family.words.length)];
 
       // Build distractors from other root families
@@ -770,8 +778,6 @@ function generateVocabularyExercises(count) {
       });
     } else {
       // Builder: spell an Arabic word using letters
-      const word = allWords[Math.floor(Math.random() * allWords.length)];
-      // split into characters (this usually preserves harakat correctly if we use array spread)
       const letters = [...word.arabic];
 
       exercises.push({

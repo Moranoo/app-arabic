@@ -107,12 +107,16 @@ function generateSolarLunarExercises(count) {
   ];
   const exercises = [];
 
+  // Pre-select unique items to avoid repetition
+  const selectedLetters = pickRandom(allLetters, count);
+  const selectedWords = pickRandom(AL_WORDS, count);
+
   for (let i = 0; i < count; i++) {
     const type = i % 3;
 
     if (type === 0) {
       // Classify: show a letter, solar or lunar?
-      const letter = allLetters[Math.floor(Math.random() * allLetters.length)];
+      const letter = selectedLetters[i % selectedLetters.length];
       exercises.push({
         render: (container, onAnswer) => {
           renderClassify(container, letter, onAnswer);
@@ -120,12 +124,12 @@ function generateSolarLunarExercises(count) {
       });
     } else if (type === 1) {
       // Quiz: Show word with al-, pick pronunciation
-      const word = AL_WORDS[Math.floor(Math.random() * AL_WORDS.length)];
+      const word = selectedWords[i % selectedWords.length];
       const wrongWords = AL_WORDS.filter(w => w.type !== word.type);
       const distractors = pickRandom(wrongWords, 2);
       const sameTypeWrong = AL_WORDS.filter(w => w !== word && w.type === word.type);
       if (sameTypeWrong.length > 0) {
-        distractors.push(sameTypeWrong[Math.floor(Math.random() * sameTypeWrong.length)]);
+        distractors.push(pickRandom(sameTypeWrong, 1)[0]);
       } else {
         distractors.push(pickRandom(wrongWords, 1)[0]);
       }
@@ -143,7 +147,7 @@ function generateSolarLunarExercises(count) {
       });
     } else {
       // Quiz: Show word, is it solar or lunar?
-      const word = AL_WORDS[Math.floor(Math.random() * AL_WORDS.length)];
+      const word = selectedWords[i % selectedWords.length];
       const choices = shuffle([
         { label: `Solaire \u2600\uFE0F`, correct: word.type === 'solar' },
         { label: `Lunaire \uD83C\uDF19`, correct: word.type === 'lunar' }

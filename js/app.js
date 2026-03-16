@@ -7,7 +7,9 @@ import { renderVowelsLevel } from './modules/vowels.js?v=2';
 import { renderSolarLunarLevel } from './modules/solar-lunar.js?v=2';
 import { renderReadingLevel } from './modules/reading.js?v=2';
 import { renderTajwidLevel } from './modules/tajwid.js?v=2';
-import { renderVocabularyLevel } from './modules/vocabulary.js?v=2';
+import { renderVocabulary1Level } from './modules/vocabulary-1.js?v=1';
+import { renderVocabulary2Level } from './modules/vocabulary-2.js?v=1';
+import { renderVocabulary3Level } from './modules/vocabulary-3.js?v=1';
 import { renderGrammarLevel } from './modules/grammar.js?v=2';
 import { renderPrayerLevel } from './modules/prayer.js?v=8';
 import { renderHistoryQuizLevel } from './modules/history-quiz.js?v=2';
@@ -24,7 +26,9 @@ const LEVEL_RENDERERS = {
   'solar-lunar': renderSolarLunarLevel,
   'reading': renderReadingLevel,
   'tajwid': renderTajwidLevel,
-  'vocabulary': renderVocabularyLevel,
+  'vocabulary-1': renderVocabulary1Level,
+  'vocabulary-2': renderVocabulary2Level,
+  'vocabulary-3': renderVocabulary3Level,
   'prayer': renderPrayerLevel,
   'grammar': renderGrammarLevel,
   'history-quiz': renderHistoryQuizLevel,

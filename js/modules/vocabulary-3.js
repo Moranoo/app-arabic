@@ -1,0 +1,243 @@
+// Vocabulary Level 3 : Racines et derivation
+import { el, render, createTopBar } from '../ui/renderer.js';
+import { ROOT_FAMILIES, QURANIC_WORDS, VOCABULARY_CATEGORY_EXPLANATIONS } from '../data/vocabulary.js';
+import { ExerciseEngine, shuffle, pickRandom, buildChoices } from '../engine/exercise-engine.js';
+import { renderQuiz } from '../engine/quiz.js';
+import { renderMatching } from '../engine/matching.js';
+import { playArabicSound } from '../engine/audio-player.js';
+import { createExplanationCard } from '../ui/explanation.js';
+
+// ─── MAIN EXPORT ─────────────────────────────────────────────────────────────
+
+export function renderVocabulary3Level(container, level, mode, router) {
+  if (mode === 'exercise') {
+    renderExercises(container, level);
+  } else {
+    renderLesson(container, level);
+  }
+}
+
+// ─── LESSON VIEW ─────────────────────────────────────────────────────────────
+
+function renderLesson(container, level) {
+  const topBar = createTopBar(level.title, () => { window.location.hash = '#/'; });
+
+  const view = el('div', {},
+    topBar,
+    el('div', { className: 'content' },
+      // Intro
+      el('div', { className: 'section' },
+        el('p', {
+          style: { color: 'var(--color-text-light)', marginBottom: 'var(--space-md)', textAlign: 'center' }
+        }, `En arabe, la plupart des mots derivent de racines de 3 lettres. Decouvrez ${ROOT_FAMILIES.length} familles de racines.`),
+        createExplanationCard(VOCABULARY_CATEGORY_EXPLANATIONS['roots'])
+      ),
+
+      // Concept explanation
+      el('div', { className: 'section' },
+        el('div', {
+          className: 'card',
+          style: { padding: 'var(--space-lg)', marginBottom: 'var(--space-md)' }
+        },
+          el('h3', { style: { textAlign: 'center', marginBottom: 'var(--space-sm)' } }, 'Comment ca marche ?'),
+          el('p', {
+            style: { fontSize: 'var(--font-size-sm)', color: 'var(--color-text-light)', textAlign: 'center', lineHeight: '1.6' }
+          }, 'Une racine de 3 lettres (trilittere) genere toute une famille de mots. Par exemple, la racine ك-ت-ب (k-t-b) donne : ecrire, livre, ecrivain, ecrit, bibliotheque...'),
+          el('div', {
+            style: { display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 'var(--space-md)', marginTop: 'var(--space-md)' }
+          },
+            el('div', {
+              className: 'arabic',
+              style: { fontSize: '2rem', color: 'var(--color-primary)', fontWeight: '700' }
+            }, 'ك-ت-ب'),
+            el('div', { style: { fontSize: '1.5rem' } }, '\u2192'),
+            el('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-xs)' } },
+              el('span', { className: 'arabic', style: { fontSize: 'var(--font-size-md)' } }, 'كِتَاب'),
+              el('span', { className: 'arabic', style: { fontSize: 'var(--font-size-md)' } }, 'كَاتِب'),
+              el('span', { className: 'arabic', style: { fontSize: 'var(--font-size-md)' } }, 'مَكْتُوب')
+            )
+          )
+        )
+      ),
+
+      // Root families
+      ...ROOT_FAMILIES.map(family =>
+        el('div', { className: 'section' },
+          el('div', {
+            className: 'card',
+            style: { padding: 'var(--space-md)', marginBottom: 'var(--space-sm)' }
+          },
+            // Root header
+            el('div', {
+              style: { display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 'var(--space-sm)', marginBottom: 'var(--space-md)' }
+            },
+              el('span', {
+                className: 'arabic',
+                style: { fontSize: 'var(--arabic-exercise-size)', fontWeight: '700', color: 'var(--color-primary)' }
+              }, family.root),
+              el('span', {
+                style: { fontSize: 'var(--font-size-sm)', color: 'var(--color-text-light)' }
+              }, `(${family.meaning})`)
+            ),
+            // Derived words tree
+            el('div', {
+              style: { display: 'flex', flexWrap: 'wrap', gap: 'var(--space-xs)', justifyContent: 'center' }
+            },
+              ...family.words.map(w =>
+                el('div', {
+                  style: {
+                    padding: 'var(--space-xs) var(--space-sm)',
+                    background: 'var(--color-bg-elevated, var(--color-bg))',
+                    borderRadius: 'var(--radius-sm, 4px)',
+                    textAlign: 'center',
+                    cursor: 'pointer',
+                    border: '1px solid var(--color-border, #e0e0e0)'
+                  },
+                  onClick: () => playArabicSound(w.arabic)
+                },
+                  el('div', { className: 'arabic', style: { fontSize: 'var(--font-size-md)', lineHeight: '1.8' } }, w.arabic),
+                  el('div', { style: { fontSize: 'var(--font-size-xs)', color: 'var(--color-text-light)' } }, w.meaning)
+                )
+              )
+            )
+          )
+        )
+      ),
+
+      // Start exercises
+      el('div', { style: { padding: 'var(--space-md) 0 var(--space-xl)' } },
+        el('button', {
+          className: 'btn btn--primary btn--large',
+          onClick: () => { window.location.hash = '#/level/vocabulary-3/exercise'; }
+        }, 'Commencer les exercices')
+      )
+    )
+  );
+
+  render(container, view);
+}
+
+// ─── EXERCISE VIEW ───────────────────────────────────────────────────────────
+
+function renderExercises(container, level) {
+  const exercises = generateExercises(10);
+  const engine = new ExerciseEngine(container, exercises, {
+    count: 10,
+    levelId: 'vocabulary-3',
+    levelTitle: level.title,
+    levelColor: level.color
+  });
+  engine.start();
+}
+
+// ─── EXERCISE GENERATOR ──────────────────────────────────────────────────────
+
+function generateExercises(count) {
+  const families = ROOT_FAMILIES.filter(f => f.words.length > 0);
+  const allDerivedWords = families.flatMap(f => f.words.map(w => ({ ...w, root: f.root, rootMeaning: f.meaning })));
+  const selected = pickRandom(families, count);
+  const exercises = [];
+
+  for (let i = 0; i < selected.length; i++) {
+    const family = selected[i];
+    const type = i % 5;
+
+    if (type === 0) {
+      // Show a root -> pick which word belongs to it
+      const correctWord = family.words[Math.floor(Math.random() * family.words.length)];
+      const otherFamilies = families.filter(f => f.root !== family.root);
+      const distractorWords = pickRandom(otherFamilies.flatMap(f => f.words), 3);
+      const choices = buildChoices(correctWord.arabic, distractorWords.map(d => d.arabic));
+      exercises.push({
+        render: (container, onAnswer) => {
+          renderQuiz(container, {
+            prompt: `Quel mot appartient a la racine "${family.root}" (${family.meaning}) ?`,
+            display: family.root,
+            displayClass: 'exercise__display--with-tashkeel',
+            choices: choices.map(c => ({ label: c.value, correct: c.correct })),
+            isArabicChoice: true
+          }, onAnswer);
+        }
+      });
+
+    } else if (type === 1) {
+      // Show a word -> pick which root it comes from
+      const correctWord = family.words[Math.floor(Math.random() * family.words.length)];
+      const otherRoots = pickRandom(families.filter(f => f.root !== family.root), 3);
+      const choices = buildChoices(
+        `${family.root} (${family.meaning})`,
+        otherRoots.map(f => `${f.root} (${f.meaning})`)
+      );
+      exercises.push({
+        render: (container, onAnswer) => {
+          renderQuiz(container, {
+            prompt: 'De quelle racine est derive ce mot ?',
+            display: correctWord.arabic,
+            displayClass: 'exercise__display--with-tashkeel',
+            choices: choices.map(c => ({ label: c.value, correct: c.correct })),
+            audioText: correctWord.arabic
+          }, onAnswer);
+        }
+      });
+
+    } else if (type === 2) {
+      // Matching: 4 roots <-> 4 meanings
+      const sample = pickRandom(families, 4);
+      const pairs = sample.map(f => ({
+        id: f.root,
+        left: f.root,
+        right: f.meaning
+      }));
+      exercises.push({
+        render: (container, onAnswer) => {
+          renderMatching(container, {
+            prompt: 'Associez chaque racine a sa signification',
+            pairs,
+            leftIsArabic: true,
+            rightIsArabic: false
+          }, onAnswer);
+        }
+      });
+
+    } else if (type === 3) {
+      // Find the intruder: 3 words from the same family + 1 from another
+      const correctWords = pickRandom(family.words, 3);
+      const otherFamily = pickRandom(families.filter(f => f.root !== family.root), 1)[0];
+      const intruder = otherFamily.words[Math.floor(Math.random() * otherFamily.words.length)];
+      const allOptions = shuffle([
+        ...correctWords.map(w => ({ label: w.arabic, correct: false })),
+        { label: intruder.arabic, correct: true }
+      ]);
+      exercises.push({
+        render: (container, onAnswer) => {
+          renderQuiz(container, {
+            prompt: `Quel mot n'appartient PAS a la racine "${family.root}" (${family.meaning}) ?`,
+            display: '\uD83D\uDD0D',
+            choices: allOptions,
+            isArabicChoice: true
+          }, onAnswer);
+        }
+      });
+
+    } else {
+      // Show a derived word -> pick its meaning
+      const word = family.words[Math.floor(Math.random() * family.words.length)];
+      const otherWords = allDerivedWords.filter(w => w.meaning !== word.meaning);
+      const distractors = pickRandom(otherWords, 3);
+      const choices = buildChoices(word.meaning, distractors.map(d => d.meaning));
+      exercises.push({
+        render: (container, onAnswer) => {
+          renderQuiz(container, {
+            prompt: `Que signifie ce derive de la racine "${family.root}" ?`,
+            display: word.arabic,
+            displayClass: 'exercise__display--with-tashkeel',
+            choices: choices.map(c => ({ label: c.value, correct: c.correct })),
+            audioText: word.arabic
+          }, onAnswer);
+        }
+      });
+    }
+  }
+
+  return exercises;
+}
