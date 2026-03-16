@@ -11,8 +11,8 @@ export const HISTORY_THEMES = [
 
       { section: '2 — Premier pilier : la Shahada (profession de foi)' },
       'La Shahada est la déclaration fondamentale de l\'Islam :',
-      { highlight: '« Il n\'y a de divinité digne d\'adoration qu\'Allah et Muhammad est le messager d\'Allah. »' },
-      'Cette phrase résume l\'essence du monothéisme islamique, appelé Tawhid, qui affirme l\'unicité absolue de Dieu. Elle affirme également que Muhammad est le dernier messager envoyé pour transmettre la révélation divine.',
+      { highlight: '« Il n\'y a de divinité digne d\'adoration qu\'Allah (عز وجل) et Muhammad (ﷺ) est le messager d\'Allah (عز وجل). »' },
+      'Cette phrase résume l\'essence du monothéisme islamique, appelé Tawhid, qui affirme l\'unicité absolue de Dieu. Elle affirme également que Muhammad (ﷺ) est le dernier messager envoyé pour transmettre la révélation divine.',
       { subtitle: 'La Shahada est prononcée dans plusieurs moments importants :' },
       { list: ['Lors de la conversion à l\'Islam', 'Dans l\'appel à la prière (Adhan)', 'Dans les prières quotidiennes', 'Parfois dans les derniers moments de la vie'] },
       { subtitle: 'Dimension spirituelle' },
@@ -57,7 +57,7 @@ export const HISTORY_THEMES = [
         question: 'Quel est le premier et le plus important pilier de l\'Islam ?',
         explanation: 'L\'Attestation de foi (Chahada) est la porte d\'entrée de l\'Islam et le fondement sur lequel repose toute autre action.',
         choices: [
-          { label: 'L\'Attestation de foi (Chahada)', correct: true, feedback: 'Exactement ! Témoigner qu\'il n\'y a de divinité digne d\'adoration qu\'Allah, et que Muhammad est Son Messager.' },
+          { label: 'L\'Attestation de foi (Chahada)', correct: true, feedback: 'Exactement ! Témoigner qu\'il n\'y a de divinité digne d\'adoration qu\'Allah (عز وجل), et que Muhammad (ﷺ) est Son Messager.' },
           { label: 'La Prière (Salat)', correct: false, feedback: 'C\'est le deuxième pilier, extrêmement important, mais l\'Attestation passe en premier.' },
           { label: 'Le Pèlerinage (Hajj)', correct: false, feedback: 'Le Hajj n\'est obligatoire qu\'une fois dans sa vie pour ceux qui en ont les moyens, ce n\'est pas le socle numéro un.' },
           { label: 'Ne pas manger de porc', correct: false, feedback: 'C\'est une interdiction alimentaire (haram), mais ça ne constitue pas un pilier de la religion !' }
@@ -107,8 +107,8 @@ export const HISTORY_THEMES = [
         question: 'Que dit-on exactement dans la Chahada (l\'Attestation de foi) ?',
         explanation: 'La Chahada est la formule fondamentale qui fait entrer une personne dans l\'Islam.',
         choices: [
-          { label: '"Il n\'y a de divinité digne d\'adoration qu\'Allah et Muhammad est Son messager"', correct: true, feedback: 'Exact ! C\'est la double attestation : l\'Unicité de Dieu et la prophétie de Muhammad (ﷺ).' },
-          { label: '"Allah est Grand et Puissant"', correct: false, feedback: 'Ça ressemble à "Allahou Akbar" (Allah est le plus Grand), mais ce n\'est pas la Chahada.' },
+          { label: '"Il n\'y a de divinité digne d\'adoration qu\'Allah (عز وجل) et Muhammad (ﷺ) est Son messager"', correct: true, feedback: 'Exact ! C\'est la double attestation : l\'Unicité de Dieu et la prophétie de Muhammad (ﷺ).' },
+          { label: '"Allah (عز وجل) est Grand et Puissant"', correct: false, feedback: 'Ça ressemble à "Allahou Akbar" (Allah (عز وجل) est le plus Grand), mais ce n\'est pas la Chahada.' },
           { label: '"Je crois en Dieu, aux anges et aux livres"', correct: false, feedback: 'Ce sont des piliers de la foi (Iman), mais la Chahada est une formule précise et différente.' },
           { label: '"Gloire à Dieu et paix sur terre"', correct: false, feedback: 'C\'est une belle invocation mais ce n\'est pas la Chahada islamique.' }
         ]
@@ -149,7 +149,7 @@ export const HISTORY_THEMES = [
       'La journée d\'un musulman commence souvent par des actes recommandés inspirés de la pratique du Prophète (ﷺ).',
       { subtitle: 'Remercier Dieu au réveil' },
       'Selon un hadith, le Prophète prononçait une invocation lorsqu\'il se réveillait :',
-      { quote: '« Louange à Allah qui nous a redonné la vie après nous avoir fait mourir. » — Sahih al-Bukhari' },
+      { quote: '« Louange à Allah (عز وجل) qui nous a redonné la vie après nous avoir fait mourir. » — Sahih al-Bukhari' },
       'Cette invocation rappelle que le sommeil est comparé à une forme de mort et que chaque réveil est un nouveau commencement.',
       { subtitle: 'Se laver les mains' },
       'Dans plusieurs hadiths rapportés par les compagnons, il est recommandé de laver les mains après le réveil avant de toucher l\'eau ou la nourriture. Cette pratique souligne l\'importance de l\'hygiène dans la tradition islamique.',
@@ -209,29 +209,29 @@ export const HISTORY_THEMES = [
         question: 'Que doit-on dire avant de commencer à manger ou boire ?',
         explanation: 'Dire "Bismillah" apporte la bénédiction (Baraka) dans la nourriture et empêche le diable de manger avec nous.',
         choices: [
-          { label: '"Bismillah" (Au nom d\'Allah)', correct: true, feedback: 'C\'est parfait. C\'est la clé pour bénir sa nourriture.' },
-          { label: '"Alhamdulillah" (Louange à Allah)', correct: false, feedback: 'On dit Alhamdulillah *après* avoir terminé de manger pour remercier, pas avant.' },
+          { label: '"Bismillah" (Au nom d\'Allah (عز وجل))', correct: true, feedback: 'C\'est parfait. C\'est la clé pour bénir sa nourriture.' },
+          { label: '"Alhamdulillah" (Louange à Allah (عز وجل))', correct: false, feedback: 'On dit Alhamdulillah *après* avoir terminé de manger pour remercier, pas avant.' },
           { label: '"Bon appétit et Allahou Akbar"', correct: false, feedback: 'C\'est un mélange affectueux mais la recommandation prophétique est simplement de mentionner le nom de Dieu.' },
           { label: '"À table tout le monde, j\'ai trop faim !"', correct: false, feedback: 'Très enthousiaste, mais n\'oublie pas le Bismillah avant de te jeter sur ton plat !' }
         ]
       },
       {
         question: 'Quelle invocation dit-on quand on éternue ?',
-        explanation: 'L\'éternuement est un bienfait d\'Allah car il soulage le corps. Le Prophète (ﷺ) a enseigné un échange précis après un éternuement.',
+        explanation: 'L\'éternuement est un bienfait d\'Allah (عز وجل) car il soulage le corps. Le Prophète (ﷺ) a enseigné un échange précis après un éternuement.',
         choices: [
-          { label: '"Alhamdulillah" (celui qui éternue)', correct: true, feedback: 'Exact ! Celui qui éternue dit "Alhamdulillah", puis l\'autre répond "Yarhamuk Allah" (qu\'Allah te fasse miséricorde).' },
+          { label: '"Alhamdulillah" (celui qui éternue)', correct: true, feedback: 'Exact ! Celui qui éternue dit "Alhamdulillah", puis l\'autre répond "Yarhamuk Allah (عز وجل)" (qu\'Allah (عز وجل) te fasse miséricorde).' },
           { label: '"À tes souhaits"', correct: false, feedback: 'C\'est la tradition française, mais en Islam on a une formule prophétique spécifique.' },
-          { label: '"Astaghfirullah"', correct: false, feedback: 'Astaghfirullah signifie "je demande pardon à Allah" — c\'est pour le repentir, pas pour l\'éternuement.' },
+          { label: '"Astaghfirullah"', correct: false, feedback: 'Astaghfirullah signifie "je demande pardon à Allah (عز وجل)" — c\'est pour le repentir, pas pour l\'éternuement.' },
           { label: 'Rien du tout', correct: false, feedback: 'Non ! Le Prophète a encouragé à dire Alhamdulillah et a enseigné la réponse à donner.' }
         ]
       },
       {
         question: 'Que dit-on en entrant aux toilettes selon la Sunnah ?',
-        explanation: 'Le Prophète (ﷺ) invoquait la protection d\'Allah avant d\'entrer dans un lieu impur.',
+        explanation: 'Le Prophète (ﷺ) invoquait la protection d\'Allah (عز وجل) avant d\'entrer dans un lieu impur.',
         choices: [
-          { label: '"Allahoumma inni a\'oudhou bika minal khoubthi wal khaba\'ith"', correct: true, feedback: 'Correct ! On demande la protection d\'Allah contre les démons mâles et femelles.' },
+          { label: '"Allahoumma inni a\'oudhou bika minal khoubthi wal khaba\'ith"', correct: true, feedback: 'Correct ! On demande la protection d\'Allah (عز وجل) contre les démons mâles et femelles.' },
           { label: '"Bismillah"', correct: false, feedback: 'On dit Bismillah avant de manger, avant les ablutions, etc., mais pour les toilettes il y a une invocation spécifique.' },
-          { label: 'On ne dit rien car c\'est un lieu impur', correct: false, feedback: 'Au contraire, c\'est justement parce que c\'est un lieu impur qu\'on demande la protection d\'Allah !' },
+          { label: 'On ne dit rien car c\'est un lieu impur', correct: false, feedback: 'Au contraire, c\'est justement parce que c\'est un lieu impur qu\'on demande la protection d\'Allah (عز وجل) !' },
           { label: '"Alhamdulillah"', correct: false, feedback: 'On dit Alhamdulillah en sortant des toilettes (pour remercier de la bonne santé), pas en y entrant.' }
         ]
       },
@@ -269,7 +269,7 @@ export const HISTORY_THEMES = [
         question: 'Que dit-on en sortant de chez soi selon la Sunnah ?',
         explanation: 'Le Prophète (ﷺ) avait une invocation pour se protéger en quittant son domicile.',
         choices: [
-          { label: '"Bismillah, tawakkaltu \'ala Allah" (Au nom d\'Allah, je place ma confiance en Allah)', correct: true, feedback: 'Exact ! Et la suite : "wa la hawla wa la quwwata illa billah" — on remet sa journée entre les mains d\'Allah.' },
+          { label: '"Bismillah, tawakkaltu \'ala Allah (عز وجل)" (Au nom d\'Allah (عز وجل), je place ma confiance en Allah (عز وجل))', correct: true, feedback: 'Exact ! Et la suite : "wa la hawla wa la quwwata illa billah" — on remet sa journée entre les mains d\'Allah (عز وجل).' },
           { label: '"Assalam alaykoum" à ses voisins', correct: false, feedback: 'Saluer ses voisins c\'est bien, mais l\'invocation prophétique en sortant de chez soi est une formule spécifique.' },
           { label: '"Allahou Akbar" trois fois', correct: false, feedback: 'On dit Allahou Akbar dans d\'autres contextes (prière, appel à la prière), mais pas spécifiquement en sortant de chez soi.' },
           { label: 'On ne dit rien tant qu\'on n\'est pas arrivé à destination', correct: false, feedback: 'Non ! L\'invocation se fait au moment de quitter la maison pour invoquer la protection divine sur le trajet.' }
@@ -280,7 +280,7 @@ export const HISTORY_THEMES = [
   {
     id: 'prophets-history',
     title: 'Histoires des Prophètes',
-    description: 'Connaître la vie des envoyés d\'Allah.',
+    description: 'Connaître la vie des envoyés d\'Allah (عز وجل).',
     lesson: [
       { section: '1 — Les Prophètes dans l\'Islam' },
       'Les Prophètes (Anbiya) sont des hommes choisis par Dieu pour transmettre Son message à l\'humanité. Ils sont tous venus avec le même fondement : l\'appel à l\'Unicité de Dieu (Tawhid). Selon la tradition islamique, Dieu a envoyé un prophète à chaque peuple pour les guider.',
@@ -299,7 +299,7 @@ export const HISTORY_THEMES = [
       { highlight: 'La leçon de Nuh : la patience (Sabr) dans la prédication et la confiance totale en Dieu, même quand les résultats semblent impossibles.' },
 
       { section: '4 — Ibrahim (Abraham) : le père du monothéisme' },
-      'Ibrahim est l\'un des prophètes les plus importants de l\'Islam. Il est surnommé Khalil Allah (l\'Ami intime de Dieu). Jeune, il a remis en question l\'idolâtrie de son peuple et de son propre père.',
+      'Ibrahim est l\'un des prophètes les plus importants de l\'Islam. Il est surnommé Khalil Allah (عز وجل) (l\'Ami intime de Dieu). Jeune, il a remis en question l\'idolâtrie de son peuple et de son propre père.',
       'Ibrahim a traversé de nombreuses épreuves :',
       { list: ['Jeté dans un feu par le roi Nemrod — Dieu a rendu le feu frais et paisible', 'Ordonné de sacrifier son fils Ismaïl — épreuve suprême de soumission, remplacée par un bélier (origine de l\'Aïd al-Adha)', 'Construction de la Kaaba à La Mecque avec son fils Ismaïl'] },
       'Sa femme Hajar, laissée seule dans le désert avec le bébé Ismaïl, a couru entre les monts Safa et Marwa cherchant de l\'eau, jusqu\'à ce que la source de Zamzam jaillisse. Ce parcours est reproduit chaque année lors du Hajj.',
@@ -315,7 +315,7 @@ export const HISTORY_THEMES = [
       { quote: '« Il n\'y a de divinité que Toi ! Gloire à Toi ! J\'ai été du nombre des injustes. » — Coran 21:87' },
       'Cette invocation, prononcée dans les ténèbres du ventre du poisson, fut exaucée. Yunus enseigne que nul n\'est à l\'abri de l\'erreur, mais que le retour sincère vers Dieu ouvre toujours une issue.',
 
-      { section: '7 — Issa (Jésus) et Muhammad : les deux derniers grands prophètes' },
+      { section: '7 — Issa (Jésus) et Muhammad (ﷺ) : les deux derniers grands prophètes' },
       'Issa (Jésus), fils de Maryam (Marie), est né miraculeusement sans père. Il est un prophète majeur de l\'Islam et a reçu l\'Évangile (Injil). Il a accompli de nombreux miracles par la permission de Dieu : guérir les aveugles, ressusciter les morts, et parler au berceau.',
       { highlight: 'En Islam, Issa n\'est pas le fils de Dieu mais un prophète et messager très honoré. Les musulmans croient en son retour à la fin des temps.' },
       'Muhammad (ﷺ) est le dernier prophète, envoyé à l\'humanité entière avec le Coran comme dernière révélation. Il est le « sceau des prophètes » (Khatam al-Nabiyyin), ce qui signifie qu\'aucun prophète ne viendra après lui.',
@@ -327,7 +327,7 @@ export const HISTORY_THEMES = [
     questions: [
       {
         question: 'Quel Prophète est resté dans le ventre d\'un grand poisson / baleine ?',
-        explanation: 'Le Prophète est resté dans les ténèbres du ventre du poisson jusqu\'à ce qu\'il invoque Allah avec repentance.',
+        explanation: 'Le Prophète est resté dans les ténèbres du ventre du poisson jusqu\'à ce qu\'il invoque Allah (عز وجل) avec repentance.',
         choices: [
           { label: 'Le Prophète Yunus (Jonas)', correct: true, feedback: 'C\'est exact. Son peuple ne l\'écoutait pas, il est parti prématurément, puis invoqua Dieu depuis le ventre de la baleine.' },
           { label: 'Le Prophète Youssouf (Joseph)', correct: false, feedback: 'Youssouf a été jeté dans un puits par ses frères puis mis en prison, pas dans un poisson !' },
@@ -339,7 +339,7 @@ export const HISTORY_THEMES = [
         question: 'Qui est le constructeur de la Kaaba à La Mecque ?',
         explanation: 'La Kaaba ("la maison sacrée") a été érigée comme le premier lieu de culte monothéiste par ces deux Prophètes.',
         choices: [
-          { label: 'Ibrahim (Abraham) et son fils Ismail (Ismaël)', correct: true, feedback: 'Correct ! Ibrahim et Ismail ont élevé les fondations de la maison sacrée sur ordre d\'Allah.' },
+          { label: 'Ibrahim (Abraham) et son fils Ismail (Ismaël)', correct: true, feedback: 'Correct ! Ibrahim et Ismail ont élevé les fondations de la maison sacrée sur ordre d\'Allah (عز وجل).' },
           { label: 'Le Prophète Muhammad (ﷺ) lui-même', correct: false, feedback: 'Le Prophète (ﷺ) y a replacé la Pierre Noire étant jeune, et l\'a purifiée des idoles plus tard, mais l\'édifice existait bien avant lui.' },
           { label: 'Les anges', correct: false, feedback: 'Certaines traditions disent que les anges ou Adam en ont posé l\'origine, mais coraniquement on cite explicitement Ibrahim et Ismail.' },
           { label: 'Les rois d\'Égypte', correct: false, feedback: 'Non, les Pharaons construisaient des pyramides là-bas, pas la Kaaba en Arabie !' }
@@ -347,7 +347,7 @@ export const HISTORY_THEMES = [
       },
       {
         question: 'Quel Prophète pouvait parler aux animaux et contrôler les djinns ?',
-        explanation: 'Le Prophète Souleyman (Salomon) a reçu un royaume immense et des capacités qu\'aucun autre prophète n\'a eu avant ou après lui, par la permission d\'Allah.',
+        explanation: 'Le Prophète Souleyman (Salomon) a reçu un royaume immense et des capacités qu\'aucun autre prophète n\'a eu avant ou après lui, par la permission d\'Allah (عز وجل).',
         choices: [
           { label: 'Le Prophète Souleyman (Salomon)', correct: true, feedback: 'Exactement ! Le Coran raconte sa discussion avec la fourmi et la huppe, ainsi que son armée de Djinns.' },
           { label: 'Le Prophète Daoud (David)', correct: false, feedback: 'Daoud est son père. Il comprenait le chant des oiseaux et le fer se ramollissait entre ses mains, mais le contrôle du vent et des djinns fut donné à Souleyman.' },
@@ -357,9 +357,9 @@ export const HISTORY_THEMES = [
       },
       {
         question: 'Quel Prophète a reçu les Psaumes (Zabour) ?',
-        explanation: 'Quatre livres sacrés sont mentionnés dans le Coran : les Feuillets d\'Ibrahim, la Torah de Moussa, le Zabour de Daoud, l\'Injil de Issa, et le Coran de Muhammad.',
+        explanation: 'Quatre livres sacrés sont mentionnés dans le Coran : les Feuillets d\'Ibrahim, la Torah de Moussa, le Zabour de Daoud, l\'Injil de Issa, et le Coran de Muhammad (ﷺ).',
         choices: [
-          { label: 'Le Prophète Daoud (David)', correct: true, feedback: 'Correct ! Allah lui a accordé le Zabour (Psaumes) et une voix magnifique pour louer Dieu.' },
+          { label: 'Le Prophète Daoud (David)', correct: true, feedback: 'Correct ! Allah (عز وجل) lui a accordé le Zabour (Psaumes) et une voix magnifique pour louer Dieu.' },
           { label: 'Le Prophète Moussa (Moïse)', correct: false, feedback: 'Moussa a reçu la Torah (Tawrat), pas les Psaumes.' },
           { label: 'Le Prophète Issa (Jésus)', correct: false, feedback: 'Issa a reçu l\'Injil (Évangile), pas les Psaumes.' },
           { label: 'Le Prophète Ibrahim (Abraham)', correct: false, feedback: 'Ibrahim a reçu les Feuillets (Suhuf), pas les Psaumes.' }
@@ -389,7 +389,7 @@ export const HISTORY_THEMES = [
         question: 'Quel Prophète a construit l\'Arche pour sauver les croyants du Déluge ?',
         explanation: 'Le Déluge est un événement majeur mentionné dans le Coran. Un prophète a reçu l\'ordre de construire un immense bateau.',
         choices: [
-          { label: 'Le Prophète Nouh (Noé)', correct: true, feedback: 'Correct ! Nouh a prêché pendant 950 ans mais peu de gens l\'ont cru. Allah lui ordonna de construire l\'Arche pour sauver les croyants et les animaux.' },
+          { label: 'Le Prophète Nouh (Noé)', correct: true, feedback: 'Correct ! Nouh a prêché pendant 950 ans mais peu de gens l\'ont cru. Allah (عز وجل) lui ordonna de construire l\'Arche pour sauver les croyants et les animaux.' },
           { label: 'Le Prophète Ibrahim (Abraham)', correct: false, feedback: 'Ibrahim a construit la Kaaba, pas l\'Arche.' },
           { label: 'Le Prophète Adam', correct: false, feedback: 'Adam est le premier homme et premier prophète, mais le Déluge est venu bien après lui.' },
           { label: 'Le Prophète Houd', correct: false, feedback: 'Houd a été envoyé au peuple de \'Ad, mais c\'est Nouh qui a construit l\'Arche.' }
@@ -397,32 +397,32 @@ export const HISTORY_THEMES = [
       },
       {
         question: 'Quel miracle unique est attribué au Prophète Issa (Jésus) dans le Coran ?',
-        explanation: 'Le Coran reconnaît Issa comme un grand prophète avec des miracles exceptionnels, par la permission d\'Allah.',
+        explanation: 'Le Coran reconnaît Issa comme un grand prophète avec des miracles exceptionnels, par la permission d\'Allah (عز وجل).',
         choices: [
-          { label: 'Il guérissait les malades et ressuscitait les morts par la permission d\'Allah', correct: true, feedback: 'Exact ! Le Coran mentionne aussi qu\'il parlait au berceau et façonnait des oiseaux en argile qui prenaient vie.' },
+          { label: 'Il guérissait les malades et ressuscitait les morts par la permission d\'Allah (عز وجل)', correct: true, feedback: 'Exact ! Le Coran mentionne aussi qu\'il parlait au berceau et façonnait des oiseaux en argile qui prenaient vie.' },
           { label: 'Il pouvait contrôler la météo', correct: false, feedback: 'Ce miracle n\'est attribué à aucun prophète dans le Coran.' },
-          { label: 'Il pouvait lire dans les pensées', correct: false, feedback: 'Seul Allah connaît l\'invisible (Al-Ghayb). Issa avait d\'autres miracles bien précis.' },
+          { label: 'Il pouvait lire dans les pensées', correct: false, feedback: 'Seul Allah (عز وجل) connaît l\'invisible (Al-Ghayb). Issa avait d\'autres miracles bien précis.' },
           { label: 'Il n\'avait aucun miracle selon le Coran', correct: false, feedback: 'Faux ! Le Coran lui attribue de nombreux miracles : guérir les aveugles, les lépreux, ressusciter les morts, etc.' }
         ]
       },
       {
         question: 'Qui est le premier homme et le premier prophète selon l\'Islam ?',
-        explanation: 'L\'Islam enseigne que le premier être humain était aussi un prophète guidé par Allah.',
+        explanation: 'L\'Islam enseigne que le premier être humain était aussi un prophète guidé par Allah (عز وجل).',
         choices: [
-          { label: 'Adam (عليه السلام)', correct: true, feedback: 'Exact ! Allah a créé Adam de terre, lui a enseigné les noms de toutes choses, et les anges se sont prosternés devant lui.' },
+          { label: 'Adam (عليه السلام)', correct: true, feedback: 'Exact ! Allah (عز وجل) a créé Adam de terre, lui a enseigné les noms de toutes choses, et les anges se sont prosternés devant lui.' },
           { label: 'Ibrahim (Abraham)', correct: false, feedback: 'Ibrahim est un prophète majeur mais il est venu bien après Adam.' },
           { label: 'Nouh (Noé)', correct: false, feedback: 'Nouh est le premier des prophètes "de grande résolution" (Oulou-l-\'Azm), mais Adam le précède.' },
-          { label: 'Muhammad (ﷺ)', correct: false, feedback: 'Muhammad est le dernier des prophètes (le Sceau), pas le premier.' }
+          { label: 'Muhammad (ﷺ)', correct: false, feedback: 'Muhammad (ﷺ) est le dernier des prophètes (le Sceau), pas le premier.' }
         ]
       },
       {
-        question: 'Quel prophète Allah a-t-il pris comme "ami intime" (Khalil) ?',
-        explanation: 'Un seul prophète dans le Coran porte le titre honorifique de "Khalilullah" — l\'ami intime d\'Allah.',
+        question: 'Quel prophète Allah (عز وجل) a-t-il pris comme "ami intime" (Khalil) ?',
+        explanation: 'Un seul prophète dans le Coran porte le titre honorifique de "Khalilullah" — l\'ami intime d\'Allah (عز وجل).',
         choices: [
-          { label: 'Ibrahim (Abraham)', correct: true, feedback: 'Correct ! Ibrahim est appelé "Khalilullah" (l\'ami d\'Allah) pour sa foi absolue, lui qui était prêt à sacrifier son fils par obéissance.' },
-          { label: 'Moussa (Moïse)', correct: false, feedback: 'Moussa est "Kalimullah" (celui à qui Allah a parlé directement), mais le titre de Khalil est pour Ibrahim.' },
+          { label: 'Ibrahim (Abraham)', correct: true, feedback: 'Correct ! Ibrahim est appelé "Khalilullah" (l\'ami d\'Allah (عز وجل)) pour sa foi absolue, lui qui était prêt à sacrifier son fils par obéissance.' },
+          { label: 'Moussa (Moïse)', correct: false, feedback: 'Moussa est "Kalimullah" (celui à qui Allah (عز وجل) a parlé directement), mais le titre de Khalil est pour Ibrahim.' },
           { label: 'Daoud (David)', correct: false, feedback: 'Daoud a reçu les Psaumes et un beau chant, mais le titre de Khalil est réservé à Ibrahim.' },
-          { label: 'Issa (Jésus)', correct: false, feedback: 'Issa est "Rouhullah" (l\'esprit d\'Allah) dans la tradition, mais Khalilullah est Ibrahim.' }
+          { label: 'Issa (Jésus)', correct: false, feedback: 'Issa est "Rouhullah" (l\'esprit d\'Allah (عز وجل)) dans la tradition, mais Khalilullah est Ibrahim.' }
         ]
       }
     ]
@@ -481,7 +481,7 @@ export const HISTORY_THEMES = [
         explanation: 'La première révélation eut lieu dans la grotte de Hira par l\'intermédiaire de l\'Ange Jibril. Le premier mot fut "Iqra" (Lis).',
         choices: [
           { label: '"Lis, au nom de ton Seigneur qui a créé"', correct: true, feedback: 'Bonne réponse ! C\'est le début de la Sourate Al-Alaq (L\'Adhérence).' },
-          { label: '"Dis : Il est Allah, Unique"', correct: false, feedback: 'Il s\'agit de la Sourate Al-Ikhlas, révélée plus tard pour définir l\'Unicité de Dieu, ce n\'est pas la toute première révélation.' },
+          { label: '"Dis : Il est Allah (عز وجل), Unique"', correct: false, feedback: 'Il s\'agit de la Sourate Al-Ikhlas, révélée plus tard pour définir l\'Unicité de Dieu, ce n\'est pas la toute première révélation.' },
           { label: '"Louange à Dieu, le Seigneur de l\'univers"', correct: false, feedback: 'C\'est l\'ouverture (Al-Fatiha), la toute première sourate dans l\'ordre du Livre, mais pas la première descendue chronologiquement.' },
           { label: '"Ô toi l\'enveloppé dans ton manteau ! Lève-toi..."', correct: false, feedback: 'C\'est la Sourate Al-Muddathir, qui est venue juste après les toutes premières révélations (après "Iqra").' }
         ]
@@ -493,7 +493,7 @@ export const HISTORY_THEMES = [
           { label: 'En environ 23 ans', correct: true, feedback: 'Oui, de l\'âge de 40 ans à la mort du Prophète (ﷺ) à 63 ans (13 ans à la Mecque et 10 à Médine).' },
           { label: 'En une seule nuit (la Nuit du Destin)', correct: false, feedback: 'Grosse confusion ! Le Coran est descendu "en bloc" au ciel le plus bas lors de Laylat al-Qadr, mais il a été révélé à Mahomet sur 23 ans.' },
           { label: 'En 30 jours', correct: false, feedback: 'C\'est la durée du mois de Ramadan pendant lequel on lit souvent le Coran en entier, mais la révélation a pris des années.' },
-          { label: 'Il l\'a écrit dans la grotte de Hira lors d\'une retraite', correct: false, feedback: 'Faux. L\'Islam enseigne que le Prophète était illétré et que ce sont les Paroles d\'Allah transmises petit à petit.' }
+          { label: 'Il l\'a écrit dans la grotte de Hira lors d\'une retraite', correct: false, feedback: 'Faux. L\'Islam enseigne que le Prophète était illétré et que ce sont les Paroles d\'Allah (عز وجل) transmises petit à petit.' }
         ]
       },
       {
@@ -501,7 +501,7 @@ export const HISTORY_THEMES = [
         explanation: 'Le Coran est divisé en sourates (chapitres) de longueurs très variables.',
         choices: [
           { label: '114 sourates', correct: true, feedback: 'Exact ! De la plus longue (Al-Baqara, 286 versets) à la plus courte (Al-Kawthar, 3 versets).' },
-          { label: '99 sourates', correct: false, feedback: '99 c\'est le nombre des noms d\'Allah (Asma\' Al-Husna), pas le nombre de sourates.' },
+          { label: '99 sourates', correct: false, feedback: '99 c\'est le nombre des noms d\'Allah (عز وجل) (Asma\' Al-Husna), pas le nombre de sourates.' },
           { label: '30 sourates', correct: false, feedback: '30 c\'est le nombre de Juz\' (parties) dans lesquelles le Coran est divisé pour faciliter la lecture, pas le nombre de sourates.' },
           { label: '200 sourates', correct: false, feedback: 'Non, le Coran contient exactement 114 sourates, ni plus ni moins.' }
         ]
@@ -518,7 +518,7 @@ export const HISTORY_THEMES = [
       },
       {
         question: 'Quel ange a transmis le Coran au Prophète Muhammad (ﷺ) ?',
-        explanation: 'Un ange précis a été chargé par Allah de transmettre la Révélation aux prophètes.',
+        explanation: 'Un ange précis a été chargé par Allah (عز وجل) de transmettre la Révélation aux prophètes.',
         choices: [
           { label: 'L\'ange Jibril (Gabriel)', correct: true, feedback: 'Exact ! Jibril est l\'ange de la Révélation. Il est aussi appelé "Rouh Al-Qudus" (l\'Esprit Saint) dans le Coran.' },
           { label: 'L\'ange Mikail (Michel)', correct: false, feedback: 'Mikail est l\'ange chargé de la subsistance et de la pluie, pas de la Révélation.' },
@@ -558,7 +558,7 @@ export const HISTORY_THEMES = [
       { highlight: 'L\'Islam encourage la pensée critique et la recherche de la vérité. Le Coran interpelle fréquemment : « Ne réfléchissez-vous donc pas ? » (أَفَلَا تَعْقِلُونَ). Comprendre les concepts dans leur contexte évite les confusions.' },
 
       { section: '2 — Le Tawhid : le concept le plus fondamental' },
-      'Le Tawhid (التَّوْحِيد) est l\'affirmation de l\'Unicité absolue de Dieu. C\'est le message central de tous les prophètes, d\'Adam à Muhammad. Il se décline en trois dimensions :',
+      'Le Tawhid (التَّوْحِيد) est l\'affirmation de l\'Unicité absolue de Dieu. C\'est le message central de tous les prophètes, d\'Adam à Muhammad (ﷺ). Il se décline en trois dimensions :',
       { list: ['Tawhid ar-Rububiyyah : Dieu est le seul Créateur, Pourvoyeur et Maître de l\'univers', 'Tawhid al-Uluhiyyah : Dieu seul mérite l\'adoration, sans aucun intermédiaire', 'Tawhid al-Asma\' wa as-Sifat : les Noms et Attributs de Dieu sont uniques et parfaits'] },
       'Le Shirk (associer des divinités à Dieu) est son opposé et constitue le péché le plus grave en Islam — le seul impardonnable si l\'on meurt sans s\'en repentir.',
 
@@ -591,7 +591,7 @@ export const HISTORY_THEMES = [
       { subtitle: 'Iman (la foi intérieure)' },
       'Les croyances du cœur : croire en Dieu, les anges, les livres, les prophètes, le Jour Dernier et le destin (Qadar).',
       { subtitle: 'Ihsan (l\'excellence)' },
-      { quote: '« Adorer Allah comme si tu Le voyais, car si tu ne Le vois pas, Lui te voit. » — Hadith de Jibril (Muslim)' },
+      { quote: '« Adorer Allah (عز وجل) comme si tu Le voyais, car si tu ne Le vois pas, Lui te voit. » — Hadith de Jibril (Muslim)' },
       'L\'Ihsan représente le sommet de la spiritualité : vivre chaque instant avec la conscience de la présence divine.',
 
       { section: '7 — Le voile, la Sunnah et les traditions culturelles' },
@@ -630,12 +630,12 @@ export const HISTORY_THEMES = [
       },
       {
         question: 'Le "Tawhid" est le concept le plus fondamental de l\'Islam. Que signifie-t-il ?',
-        explanation: 'Le Tawhid est le monothéisme pur, la croyance en l\'Unicité absolue d\'Allah, sans aucun associé.',
+        explanation: 'Le Tawhid est le monothéisme pur, la croyance en l\'Unicité absolue d\'Allah (عز وجل), sans aucun associé.',
         choices: [
-          { label: 'L\'Unicité d\'Allah (monothéisme pur)', correct: true, feedback: 'Correct ! C\'est LE message central de tous les prophètes depuis Adam jusqu\'à Muhammad.' },
+          { label: 'L\'Unicité d\'Allah (عز وجل) (monothéisme pur)', correct: true, feedback: 'Correct ! C\'est LE message central de tous les prophètes depuis Adam jusqu\'à Muhammad (ﷺ).' },
           { label: 'La prière', correct: false, feedback: 'La prière (Salat) est un pilier de l\'Islam mais le Tawhid est le concept d\'Unicité de Dieu.' },
           { label: 'L\'unité de la communauté musulmane', correct: false, feedback: 'L\'unité de la Oumma est importante mais le Tawhid concerne l\'Unicité de Dieu, pas de la communauté.' },
-          { label: 'Le pardon des péchés', correct: false, feedback: 'Le pardon est un attribut d\'Allah (Al-Ghafour) mais le Tawhid est le concept de Son Unicité absolue.' }
+          { label: 'Le pardon des péchés', correct: false, feedback: 'Le pardon est un attribut d\'Allah (عز وجل) (Al-Ghafour) mais le Tawhid est le concept de Son Unicité absolue.' }
         ]
       },
       {
@@ -643,7 +643,7 @@ export const HISTORY_THEMES = [
         explanation: 'La Sunnah est la deuxième source de législation en Islam après le Coran.',
         choices: [
           { label: 'L\'ensemble des paroles, actes et approbations du Prophète (ﷺ)', correct: true, feedback: 'Exact ! La Sunnah complète et explique le Coran. Elle est transmise par les hadiths.' },
-          { label: 'Un autre nom pour le Coran', correct: false, feedback: 'Le Coran est la Parole d\'Allah. La Sunnah est distincte : ce sont les enseignements du Prophète (ﷺ).' },
+          { label: 'Un autre nom pour le Coran', correct: false, feedback: 'Le Coran est la Parole d\'Allah (عز وجل). La Sunnah est distincte : ce sont les enseignements du Prophète (ﷺ).' },
           { label: 'Les 5 prières quotidiennes', correct: false, feedback: 'Les 5 prières font partie de la Sunnah dans le sens où le Prophète les a enseignées, mais la Sunnah englobe bien plus.' },
           { label: 'Un livre de lois écrit par les savants', correct: false, feedback: 'La Sunnah vient directement du Prophète (ﷺ), pas des savants. Les savants l\'ont compilée et authentifiée.' }
         ]
@@ -653,7 +653,7 @@ export const HISTORY_THEMES = [
         explanation: 'Les hadiths sont les récits qui rapportent les paroles et actes du Prophète (ﷺ), transmis par chaîne de narrateurs.',
         choices: [
           { label: 'Un récit rapportant une parole ou un acte du Prophète (ﷺ)', correct: true, feedback: 'Correct ! Chaque hadith a une chaîne de transmission (isnad) et un texte (matn). Les plus fiables sont "Sahih" (authentiques).' },
-          { label: 'Un verset du Coran', correct: false, feedback: 'Les versets du Coran sont la Parole d\'Allah. Le hadith rapporte les paroles du Prophète (ﷺ), c\'est différent.' },
+          { label: 'Un verset du Coran', correct: false, feedback: 'Les versets du Coran sont la Parole d\'Allah (عز وجل). Le hadith rapporte les paroles du Prophète (ﷺ), c\'est différent.' },
           { label: 'Une prière spéciale', correct: false, feedback: 'Le hadith n\'est pas une prière mais un récit. Certains hadiths contiennent des invocations, mais le hadith en soi est un témoignage.' },
           { label: 'Un commentaire du Coran écrit par les compagnons', correct: false, feedback: 'Les commentaires du Coran s\'appellent "Tafsir". Le hadith rapporte spécifiquement les paroles et actes du Prophète.' }
         ]
@@ -662,7 +662,7 @@ export const HISTORY_THEMES = [
         question: 'Les 6 piliers de la foi (Iman) incluent la croyance en... ?',
         explanation: 'En Islam, il y a 5 piliers de la pratique (Islam) ET 6 piliers de la foi (Iman). Les deux sont différents.',
         choices: [
-          { label: 'Allah, les anges, les livres, les prophètes, le Jour Dernier, le destin', correct: true, feedback: 'Exact ! Ce hadith célèbre (hadith de Jibril) distingue Islam (pratique), Iman (foi) et Ihsan (excellence).' },
+          { label: 'Allah (عز وجل), les anges, les livres, les prophètes, le Jour Dernier, le destin', correct: true, feedback: 'Exact ! Ce hadith célèbre (hadith de Jibril) distingue Islam (pratique), Iman (foi) et Ihsan (excellence).' },
           { label: 'La prière, le jeûne, la Zakat, le Hajj, la Chahada', correct: false, feedback: 'Ce sont les 5 piliers de l\'Islam (la pratique), pas les 6 piliers de la foi (Iman).' },
           { label: 'La bonté, la justice, la patience, le courage, la sagesse, la générosité', correct: false, feedback: 'Ce sont de belles qualités morales, mais les piliers de la foi (Iman) sont des croyances théologiques précises.' },
           { label: 'Les 6 jours de la création', correct: false, feedback: 'Le Coran mentionne que le monde a été créé en 6 jours, mais ce n\'est pas ce que désignent les piliers de la foi.' }
@@ -692,7 +692,7 @@ export const HISTORY_THEMES = [
 
       { section: '2 — La véracité (As-Sidq) et l\'honnêteté (Al-Amana)' },
       'La véracité est l\'une des qualités les plus valorisées en Islam. Le Prophète (ﷺ) était surnommé « Al-Amin » (le digne de confiance) et « As-Sadiq » (le véridique) bien avant de recevoir la Révélation. Même ses ennemis lui confiaient leurs biens en dépôt.',
-      { quote: '« La véracité guide vers la piété, et la piété guide vers le Paradis. L\'homme ne cesse de dire la vérité jusqu\'à être inscrit auprès d\'Allah comme véridique. » — Sahih Muslim' },
+      { quote: '« La véracité guide vers la piété, et la piété guide vers le Paradis. L\'homme ne cesse de dire la vérité jusqu\'à être inscrit auprès d\'Allah (عز وجل) comme véridique. » — Sahih Muslim' },
       'Le mensonge, au contraire, est considéré comme l\'un des signes de l\'hypocrisie. Le Prophète a identifié trois signes de l\'hypocrite :',
       { list: ['Quand il parle, il ment', 'Quand il promet, il ne tient pas sa promesse', 'Quand on lui fait confiance, il trahit'] },
 
@@ -705,20 +705,20 @@ export const HISTORY_THEMES = [
       { section: '4 — La patience (As-Sabr) et la gratitude (Ash-Shukr)' },
       'La patience (Sabr - صَبْر) est mentionnée plus de 90 fois dans le Coran. Elle se manifeste sous trois formes :',
       { list: ['Patience face aux épreuves et aux difficultés de la vie', 'Patience dans l\'obéissance à Dieu (maintenir ses obligations)', 'Patience face aux tentations (résister aux péchés)'] },
-      { quote: '« En vérité, Allah est avec les patients. » — Coran 2:153' },
+      { quote: '« En vérité, Allah (عز وجل) est avec les patients. » — Coran 2:153' },
       'La gratitude (Shukr - شُكْر) est son complément : remercier Dieu dans les moments de facilité comme dans les épreuves. Le Prophète (ﷺ) a dit : « L\'affaire du croyant est étonnante : tout est un bien pour lui. S\'il lui arrive un bonheur, il remercie et c\'est un bien. S\'il lui arrive un malheur, il patiente et c\'est un bien. »',
 
       { section: '5 — La générosité et la solidarité' },
       'L\'Islam encourage fortement la générosité sous toutes ses formes :',
       { list: ['La Zakat : l\'aumône obligatoire (2,5% de l\'épargne)', 'La Sadaqa : l\'aumône volontaire, qui inclut même un sourire ou une bonne parole', 'Le Waqf : la donation pieuse (terrain, bâtiment, puits) dont les bénéfices profitent à la communauté', 'Nourrir les affamés, aider les veuves et les orphelins'] },
       'Le Prophète (ﷺ) était décrit comme « plus généreux que le vent porteur de pluie ». Il ne refusait jamais une demande et donnait parfois tout ce qu\'il possédait.',
-      { highlight: 'Le Prophète a dit : « Celui qui s\'occupe de la veuve et du pauvre est comme celui qui combat dans le sentier d\'Allah, ou comme celui qui prie toute la nuit et jeûne tout le jour. » (Bukhari)' },
+      { highlight: 'Le Prophète a dit : « Celui qui s\'occupe de la veuve et du pauvre est comme celui qui combat dans le sentier d\'Allah (عز وجل), ou comme celui qui prie toute la nuit et jeûne tout le jour. » (Bukhari)' },
 
       { section: '6 — La douceur, la miséricorde et le pardon' },
       'Le Prophète (ﷺ) était caractérisé par une douceur exceptionnelle :',
-      { quote: '« C\'est par une miséricorde d\'Allah que tu as été doux envers eux. Si tu avais été rude et dur de cœur, ils se seraient dispersés autour de toi. Pardonne-leur. » — Coran 3:159' },
+      { quote: '« C\'est par une miséricorde d\'Allah (عز وجل) que tu as été doux envers eux. Si tu avais été rude et dur de cœur, ils se seraient dispersés autour de toi. Pardonne-leur. » — Coran 3:159' },
       'Lors de la conquête de La Mecque, après 20 ans de persécution, le Prophète a pardonné à tous ses anciens ennemis en disant : « Allez, vous êtes libres. » C\'est l\'un des plus grands exemples de pardon de l\'Histoire.',
-      'Le pardon n\'est pas une faiblesse dans l\'Islam, c\'est une force. Le Coran dit : « Celui qui pardonne et se réconcilie, sa récompense incombe à Allah. » (Coran 42:40)',
+      'Le pardon n\'est pas une faiblesse dans l\'Islam, c\'est une force. Le Coran dit : « Celui qui pardonne et se réconcilie, sa récompense incombe à Allah (عز وجل). » (Coran 42:40)',
 
       { section: '7 — Le bon voisinage et les droits d\'autrui' },
       'Le Prophète (ﷺ) a insisté sur les droits des voisins avec une force remarquable :',
@@ -730,17 +730,17 @@ export const HISTORY_THEMES = [
     questions: [
       {
         question: 'Quel surnom portait le Prophète Muhammad (ﷺ) avant même de recevoir la Révélation ?',
-        explanation: 'Dès sa jeunesse, Muhammad était connu pour son honnêteté exceptionnelle parmi les Mecquois.',
+        explanation: 'Dès sa jeunesse, Muhammad (ﷺ) était connu pour son honnêteté exceptionnelle parmi les Mecquois.',
         choices: [
           { label: 'Al-Amin (le digne de confiance)', correct: true, feedback: 'Exact ! Même ses ennemis lui confiaient leurs biens en dépôt car ils savaient qu\'il était honnête.' },
           { label: 'Al-Fatih (le conquérant)', correct: false, feedback: 'Ce surnom est associé au sultan ottoman Mehmet II qui a conquis Constantinople.' },
-          { label: 'Al-Hakim (le sage)', correct: false, feedback: 'Al-Hakim est un attribut d\'Allah. Le Prophète était surnommé Al-Amin et As-Sadiq (le véridique).' },
+          { label: 'Al-Hakim (le sage)', correct: false, feedback: 'Al-Hakim est un attribut d\'Allah (عز وجل). Le Prophète était surnommé Al-Amin et As-Sadiq (le véridique).' },
           { label: 'Al-Malik (le roi)', correct: false, feedback: 'Le Prophète (ﷺ) vivait dans une grande simplicité et n\'a jamais été roi.' }
         ]
       },
       {
-        question: 'Selon le Coran, quel devoir vient juste après l\'adoration d\'Allah ?',
-        explanation: 'Le verset (Al-Isra 17:23) place le bon comportement envers les parents immédiatement après l\'ordre d\'adorer Allah Seul.',
+        question: 'Selon le Coran, quel devoir vient juste après l\'adoration d\'Allah (عز وجل) ?',
+        explanation: 'Le verset (Al-Isra 17:23) place le bon comportement envers les parents immédiatement après l\'ordre d\'adorer Allah (عز وجل) Seul.',
         choices: [
           { label: 'Le bon comportement envers les parents', correct: true, feedback: 'Correct ! "Et ton Seigneur a décrété que vous n\'adoriez que Lui et que vous soyez bienfaisants envers vos parents."' },
           { label: 'Le Jihad', correct: false, feedback: 'Le Prophète a dit qu\'une personne ayant ses parents en vie devrait d\'abord s\'occuper d\'eux.' },
@@ -752,7 +752,7 @@ export const HISTORY_THEMES = [
         question: 'Que signifie "Sabr" ?',
         explanation: 'Le Sabr est une vertu centrale mentionnée plus de 90 fois dans le Coran.',
         choices: [
-          { label: 'La patience et l\'endurance', correct: true, feedback: 'Exact ! "En vérité, Allah est avec les patients" (Coran 2:153).' },
+          { label: 'La patience et l\'endurance', correct: true, feedback: 'Exact ! "En vérité, Allah (عز وجل) est avec les patients" (Coran 2:153).' },
           { label: 'La charité', correct: false, feedback: 'La charité c\'est "Sadaqa". Le Sabr est la capacité de supporter les épreuves avec foi.' },
           { label: 'Le jeûne', correct: false, feedback: 'Le jeûne c\'est "Siyam". Le Sabr peut s\'exercer pendant le jeûne, mais les deux mots sont différents.' },
           { label: 'La sagesse', correct: false, feedback: 'La sagesse c\'est "Hikma". Le Sabr est spécifiquement la patience face aux épreuves.' }
@@ -782,10 +782,10 @@ export const HISTORY_THEMES = [
         question: 'Quel est le péché le plus grave en Islam ?',
         explanation: 'Le Coran est très clair sur le péché qui ne sera jamais pardonné si on meurt dessus sans repentir.',
         choices: [
-          { label: 'Le Shirk (associer des divinités à Allah)', correct: true, feedback: 'Correct ! "Allah ne pardonne pas qu\'on Lui donne des associés, mais Il pardonne ce qui est en-deçà de cela à qui Il veut" (Coran 4:48).' },
+          { label: 'Le Shirk (associer des divinités à Allah (عز وجل))', correct: true, feedback: 'Correct ! "Allah (عز وجل) ne pardonne pas qu\'on Lui donne des associés, mais Il pardonne ce qui est en-deçà de cela à qui Il veut" (Coran 4:48).' },
           { label: 'Le mensonge', correct: false, feedback: 'Le mensonge est un péché grave mais il peut être pardonné par le repentir. Le Shirk est au-dessus de tout.' },
           { label: 'Manquer une prière', correct: false, feedback: 'Manquer la prière est très grave mais pardonnable. Le Shirk est le seul péché impardonnable sans repentir.' },
-          { label: 'Manger du porc', correct: false, feedback: 'C\'est un interdit alimentaire mais c\'est un péché mineur comparé au Shirk (associer des divinités à Allah).' }
+          { label: 'Manger du porc', correct: false, feedback: 'C\'est un interdit alimentaire mais c\'est un péché mineur comparé au Shirk (associer des divinités à Allah (عز وجل)).' }
         ]
       },
       {
@@ -804,7 +804,7 @@ export const HISTORY_THEMES = [
         choices: [
           { label: 'Le Prophète a dit que Jibril lui a tellement recommandé le voisin qu\'il a cru qu\'il allait en hériter', correct: true, feedback: 'Exact ! Ce hadith (Bukhari/Muslim) montre l\'importance immense du droit du voisin, qu\'il soit musulman ou non.' },
           { label: 'On ne doit respecter que les voisins musulmans', correct: false, feedback: 'Faux ! Le hadith parle du voisin en général, sans distinction de religion. Le bon comportement est universel.' },
-          { label: 'Les voisins n\'ont aucun droit particulier', correct: false, feedback: 'Au contraire ! Le Prophète (ﷺ) : "Celui qui croit en Allah et au Jour Dernier, qu\'il soit bon envers son voisin."' },
+          { label: 'Les voisins n\'ont aucun droit particulier', correct: false, feedback: 'Au contraire ! Le Prophète (ﷺ) : "Celui qui croit en Allah (عز وجل) et au Jour Dernier, qu\'il soit bon envers son voisin."' },
           { label: 'Il faut les inviter tous les vendredis', correct: false, feedback: 'C\'est une belle initiative mais le hadith parle d\'un devoir de respect et de bienveillance plus global.' }
         ]
       }
@@ -818,7 +818,7 @@ export const HISTORY_THEMES = [
       { section: '1 — L\'Islam et la quête du savoir' },
       'L\'Islam a placé le savoir au sommet de ses valeurs dès la première Révélation. Le tout premier mot révélé au Prophète (ﷺ) fut « Iqra ! » (Lis !) — un commandement d\'apprendre et de chercher la connaissance.',
       { quote: '« Cherchez le savoir, même jusqu\'en Chine. » — Hadith souvent cité, montrant l\'importance accordée à la recherche du savoir, quel que soit l\'effort nécessaire.' },
-      'Le Coran lui-même interroge : « Sont-ils égaux, ceux qui savent et ceux qui ne savent pas ? » (39:9). Le Prophète a également dit : « Celui qui prend un chemin pour chercher le savoir, Allah lui facilite un chemin vers le Paradis. »',
+      'Le Coran lui-même interroge : « Sont-ils égaux, ceux qui savent et ceux qui ne savent pas ? » (39:9). Le Prophète a également dit : « Celui qui prend un chemin pour chercher le savoir, Allah (عز وجل) lui facilite un chemin vers le Paradis. »',
       { highlight: 'L\'Islam ne fait pas de distinction entre savoir religieux et savoir profane. Les sciences de la nature, les mathématiques, la médecine et la philosophie sont toutes considérées comme des voies vers la connaissance de Dieu à travers Sa création.' },
 
       { section: '2 — L\'Âge d\'Or islamique (VIIIe-XIVe siècle)' },

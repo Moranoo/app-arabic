@@ -200,7 +200,7 @@ function renderLesson(container, level) {
           }, 'Les pronoms sont indispensables pour comprendre QUI fait l\'action dans une phrase coranique. L\'arabe distingue deux types :'),
           el('p', {
             style: { fontSize: 'var(--font-size-sm)', lineHeight: '1.7', marginBottom: 'var(--space-xs)' }
-          }, '\u2022 Les pronoms independants : ils s\'ecrivent seuls et servent de sujet. Exemple : هُوَ اللَّهُ أَحَدٌ = "Lui, Allah, est Un".'),
+          }, '\u2022 Les pronoms independants : ils s\'ecrivent seuls et servent de sujet. Exemple : هُوَ اللَّهُ أَحَدٌ = "Lui, Allah (عز وجل), est Un".'),
           el('p', {
             style: { fontSize: 'var(--font-size-sm)', lineHeight: '1.7' }
           }, '\u2022 Les pronoms attaches (suffixes) : ils se collent a la fin d\'un nom, verbe ou preposition. Exemple : رَبُّنَا = "notre Seigneur" (ربّ + نا).')

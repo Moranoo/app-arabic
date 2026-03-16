@@ -38,7 +38,7 @@ export const PARTICLES = [
     meaning: "vers, à, jusqu'à",
     category: "préposition",
     frequency: "very-high",
-    example: { text: "إِلَى اللَّهِ", meaning: "vers Allah" }
+    example: { text: "إِلَى اللَّهِ", meaning: "vers Allah (عز وجل)" }
   },
   {
     id: "part-ala",
@@ -56,7 +56,7 @@ export const PARTICLES = [
     meaning: "non, ne…pas",
     category: "négation",
     frequency: "very-high",
-    example: { text: "لَا إِلَٰهَ إِلَّا اللَّهُ", meaning: "il n'y a de divinité qu'Allah" }
+    example: { text: "لَا إِلَٰهَ إِلَّا اللَّهُ", meaning: "il n'y a de divinité qu'Allah (عز وجل)" }
   },
   {
     id: "part-ma",
@@ -65,7 +65,7 @@ export const PARTICLES = [
     meaning: "ce que, ne…pas, quoi",
     category: "pronom relatif / négation",
     frequency: "very-high",
-    example: { text: "مَا خَلَقَ اللَّهُ", meaning: "ce qu'Allah a créé" }
+    example: { text: "مَا خَلَقَ اللَّهُ", meaning: "ce qu'Allah (عز وجل) a créé" }
   },
   {
     id: "part-alladhi",
@@ -83,7 +83,7 @@ export const PARTICLES = [
     meaning: "certes, en vérité",
     category: "particule d'emphase",
     frequency: "very-high",
-    example: { text: "إِنَّ اللَّهَ غَفُورٌ رَحِيمٌ", meaning: "Certes, Allah est Pardonneur et Miséricordieux" }
+    example: { text: "إِنَّ اللَّهَ غَفُورٌ رَحِيمٌ", meaning: "Certes, Allah (عز وجل) est Pardonneur et Miséricordieux" }
   },
   {
     id: "part-qad",
@@ -110,7 +110,7 @@ export const PARTICLES = [
     meaning: "que (conjonction)",
     category: "particule d'emphase",
     frequency: "very-high",
-    example: { text: "اعْلَمُوا أَنَّ اللَّهَ شَدِيدُ الْعِقَابِ", meaning: "Sachez qu'Allah est sévère en châtiment" }
+    example: { text: "اعْلَمُوا أَنَّ اللَّهَ شَدِيدُ الْعِقَابِ", meaning: "Sachez qu'Allah (عز وجل) est sévère en châtiment" }
   },
   {
     id: "part-lam",
@@ -137,7 +137,7 @@ export const PARTICLES = [
     meaning: "par, avec, au moyen de",
     category: "préposition",
     frequency: "very-high",
-    example: { text: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ", meaning: "Au nom d'Allah, le Tout Miséricordieux, le Très Miséricordieux" }
+    example: { text: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ", meaning: "Au nom d'Allah (عز وجل), le Tout Miséricordieux, le Très Miséricordieux" }
   },
   {
     id: "part-li",
@@ -146,7 +146,7 @@ export const PARTICLES = [
     meaning: "pour, à, afin de",
     category: "préposition",
     frequency: "very-high",
-    example: { text: "لِلَّهِ مَا فِي السَّمَاوَاتِ", meaning: "À Allah appartient ce qui est dans les cieux" }
+    example: { text: "لِلَّهِ مَا فِي السَّمَاوَاتِ", meaning: "À Allah (عز وجل) appartient ce qui est dans les cieux" }
   },
   {
     id: "part-an",
@@ -182,7 +182,7 @@ export const PARTICLES = [
     meaning: "quand, lorsque",
     category: "particule temporelle",
     frequency: "high",
-    example: { text: "إِذَا جَاءَ نَصْرُ اللَّهِ", meaning: "Lorsque vient le secours d'Allah" }
+    example: { text: "إِذَا جَاءَ نَصْرُ اللَّهِ", meaning: "Lorsque vient le secours d'Allah (عز وجل)" }
   },
   {
     id: "part-aw",
@@ -242,7 +242,7 @@ export const PRONOUNS = [
     meaning: "il, lui",
     type: "independent",
     person: "3e personne masculin singulier",
-    example: { text: "هُوَ اللَّهُ أَحَدٌ", meaning: "Lui, Allah, est Un" }
+    example: { text: "هُوَ اللَّهُ أَحَدٌ", meaning: "Lui, Allah (عز وجل), est Un" }
   },
   {
     id: "pron-hiya",
@@ -305,7 +305,7 @@ export const PRONOUNS = [
     meaning: "vous (masc. pl.)",
     type: "independent",
     person: "2e personne masculin pluriel",
-    example: { text: "أَنْتُمُ الْفُقَرَاءُ إِلَى اللَّهِ", meaning: "C'est vous les indigents envers Allah" }
+    example: { text: "أَنْتُمُ الْفُقَرَاءُ إِلَى اللَّهِ", meaning: "C'est vous les indigents envers Allah (عز وجل)" }
   },
   // Pronoms suffixes (attachés)
   {
@@ -381,7 +381,7 @@ export const QURANIC_WORDS = [
     id: "qw-allah",
     arabic: "اللَّهُ",
     phonetic: "Allāh",
-    meaning: "Allah, Dieu",
+    meaning: "Allah (عز وجل), Dieu",
     category: "noun",
     root: null,
     frequency: "very-high",
@@ -1273,7 +1273,7 @@ QURANIC_WORDS.push(
     id: "qw-astaghfirullah",
     arabic: "أَسْتَغْفِرُ اللَّهَ",
     phonetic: "astaghfiru llāh",
-    meaning: "Je demande pardon à Allah",
+    meaning: "Je demande pardon à Allah (عز وجل)",
     category: "expression",
     root: "غ-ف-ر",
     frequency: "high",
@@ -1284,7 +1284,7 @@ QURANIC_WORDS.push(
     id: "qw-hasbuna",
     arabic: "حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ",
     phonetic: "ḥasbunā llāhu wa niʿma l-wakīl",
-    meaning: "Allah nous suffit, quel excellent Protecteur !",
+    meaning: "Allah (عز وجل) nous suffit, quel excellent Protecteur !",
     category: "expression",
     root: "ح-س-ب",
     frequency: "medium",
@@ -1295,7 +1295,7 @@ QURANIC_WORDS.push(
     id: "qw-duha",
     arabic: "اللَّهُمَّ اغْفِرْ لِي وَارْحَمْنِي",
     phonetic: "allāhumma ighfir lī wa rḥamnī",
-    meaning: "Ô Allah, pardonne-moi et fais-moi miséricorde",
+    meaning: "Ô Allah (عز وجل), pardonne-moi et fais-moi miséricorde",
     category: "expression",
     root: "غ-ف-ر",
     frequency: "medium",
@@ -1333,7 +1333,7 @@ QURANIC_WORDS.push(
     id: "qw-ittaqoullah",
     arabic: "اتَّقُوا اللَّهَ",
     phonetic: "ittaqū llāh",
-    meaning: "Craignez Allah",
+    meaning: "Craignez Allah (عز وجل)",
     category: "expression",
     root: "و-ق-ي",
     frequency: "high",
@@ -1344,7 +1344,7 @@ QURANIC_WORDS.push(
     id: "qw-hamd-khutba",
     arabic: "الْحَمْدُ لِلَّهِ نَحْمَدُهُ وَنَسْتَعِينُهُ",
     phonetic: "al-ḥamdu lillāhi naḥmaduhu wa nastaʿīnuhu",
-    meaning: "Louange à Allah, nous Le louons et implorons Son aide",
+    meaning: "Louange à Allah (عز وجل), nous Le louons et implorons Son aide",
     category: "expression",
     root: "ح-م-د",
     frequency: "medium",
@@ -1370,7 +1370,7 @@ QURANIC_WORDS.push(
     id: "qw-takbir",
     arabic: "اللَّهُ أَكْبَر",
     phonetic: "allāhu akbar",
-    meaning: "Allah est plus Grand",
+    meaning: "Allah (عز وجل) est plus Grand",
     category: "expression",
     root: "ك-ب-ر",
     frequency: "very-high",
@@ -1381,7 +1381,7 @@ QURANIC_WORDS.push(
     id: "qw-taslim",
     arabic: "السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ",
     phonetic: "as-salāmu ʿalaykum wa raḥmatu llāh",
-    meaning: "Que la paix et la miséricorde d’Allah soient sur vous",
+    meaning: "Que la paix et la miséricorde d’Allah (عز وجل) soient sur vous",
     category: "expression",
     root: "س-ل-م",
     frequency: "very-high",
@@ -1403,7 +1403,7 @@ QURANIC_WORDS.push(
     id: "qw-opening-dua",
     arabic: "سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ",
     phonetic: "subḥānaka allāhumma wa biḥamdik",
-    meaning: "Gloire à Toi, ô Allah, et à Toi la louange",
+    meaning: "Gloire à Toi, ô Allah (عز وجل), et à Toi la louange",
     category: "expression",
     root: "س-ب-ح",
     frequency: "medium",
@@ -1414,7 +1414,7 @@ QURANIC_WORDS.push(
     id: "qw-tashahhud",
     arabic: "التَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ",
     phonetic: "at-taḥiyyātu lillāhi waṣ-ṣalawātu waṭ-ṭayyibāt",
-    meaning: "Les salutations, les prières et les bonnes choses appartiennent à Allah",
+    meaning: "Les salutations, les prières et les bonnes choses appartiennent à Allah (عز وجل)",
     category: "expression",
     root: null,
     frequency: "medium",
@@ -1424,7 +1424,7 @@ QURANIC_WORDS.push(
     id: "qw-salat-ibrahim",
     arabic: "اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَعَلَىٰ آلِ مُحَمَّدٍ",
     phonetic: "allāhumma ṣalli ʿalā muḥammad wa ʿalā āli muḥammad",
-    meaning: "Ô Allah, prie sur Muhammad et sur la famille de Muhammad",
+    meaning: "Ô Allah (عز وجل), prie sur Muhammad (ﷺ) et sur la famille de Muhammad (ﷺ)",
     category: "expression",
     root: "ص-ل-ي",
     frequency: "medium",

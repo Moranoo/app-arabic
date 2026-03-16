@@ -39,7 +39,7 @@ const THEME_ICONS = {
 };
 
 const THEME_EXPLANATIONS = {
-  divine: 'Les noms et attributs d\'Allah sont parmi les mots les plus frequents du Coran. رَبّ (Seigneur) et اللَّه (Allah) apparaissent des milliers de fois. Connaitre ces mots vous permet de reconnaitre immediatement les passages qui parlent de Dieu.',
+  divine: 'Les noms et attributs d\'Allah (عز وجل) sont parmi les mots les plus frequents du Coran. رَبّ (Seigneur) et اللَّه (Allah (عز وجل)) apparaissent des milliers de fois. Connaitre ces mots vous permet de reconnaitre immediatement les passages qui parlent de Dieu.',
   faith: 'La foi (الإِيمَان) et la mecreance (الكُفْر) sont les deux poles autour desquels s\'articule le message coranique. Ces mots decrivent la relation entre l\'homme et son Createur.',
   knowledge: 'Le Coran accorde une place centrale au savoir (عِلْم). Le premier mot revele fut اقْرَأْ (Lis !). Ces mots designent la verite, le livre sacre et les signes divins.',
   creation: 'Le Coran invite a contempler la creation comme preuve de l\'existence de Dieu : le ciel, la terre, l\'humanite. Le verbe خَلَقَ (creer) revient dans des dizaines de sourates.',
@@ -53,7 +53,7 @@ const THEME_EXPLANATIONS = {
   family: 'Les liens familiaux sont sacres dans le Coran. Pere, mere, fils, fille, frere, soeur — ces mots apparaissent dans les recits des prophetes et les regles de vie en societe.',
   body: 'Les organes et sens (oeil, main, visage, ouie, vue) sont mentionnes comme bienfaits divins et seront interroges au Jour du Jugement. "L\'ouie et la vue et le coeur, de tout cela il sera demande compte" (17:36).',
   emotions: 'La crainte (خَوْف), la patience (صَبْر), la gratitude (شُكْر), le repentir (تَوْبَة) — ce sont les etats du coeur que le Coran encourage ou met en garde. Comprendre ces mots eclaire le message spirituel.',
-  dua: 'Les invocations (دُعَاء) sont des formules que le croyant prononce pour se rapprocher d\'Allah. Beaucoup sont tirees directement du Coran, comme رَبَّنَا (Notre Seigneur !).',
+  dua: 'Les invocations (دُعَاء) sont des formules que le croyant prononce pour se rapprocher d\'Allah (عز وجل). Beaucoup sont tirees directement du Coran, comme رَبَّنَا (Notre Seigneur !).',
   mosque: 'Ces expressions sont utilisees dans les sermons du vendredi (خُطْبَة) et la vie communautaire a la mosquee. Les connaitre aide a suivre les discours en arabe.',
   prayer: 'Les formules de la priere sont recitees quotidiennement par les musulmans. Connaitre leur sens transforme la priere en un acte conscient et non une simple repetition.'
 };
@@ -167,7 +167,7 @@ function renderLesson(container, level) {
           el('h4', { style: { marginBottom: 'var(--space-sm)' } }, 'Le saviez-vous ?'),
           el('p', {
             style: { fontSize: 'var(--font-size-sm)', lineHeight: '1.7', marginBottom: 'var(--space-sm)' }
-          }, 'Le mot اللَّه (Allah) apparait 2 698 fois dans le Coran. Le mot رَبّ (Seigneur) apparait 970 fois. Le verbe قَالَ (il a dit) apparait plus de 1 600 fois. Ces trois mots a eux seuls representent une part enorme du texte.'),
+          }, 'Le mot اللَّه (Allah (عز وجل)) apparait 2 698 fois dans le Coran. Le mot رَبّ (Seigneur) apparait 970 fois. Le verbe قَالَ (il a dit) apparait plus de 1 600 fois. Ces trois mots a eux seuls representent une part enorme du texte.'),
           el('p', {
             style: { fontSize: 'var(--font-size-sm)', lineHeight: '1.7', fontStyle: 'italic', color: 'var(--color-text-light)' }
           }, 'En apprenant les 100 mots les plus frequents, vous reconnaissez environ 50% de tous les mots du Coran.')

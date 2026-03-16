@@ -73,7 +73,7 @@ export const WORD_CATEGORIES = [
         arabic: 'قَالَ',
         meaning: 'il a dit',
         explanation:
-          'Verbe au passe tres frequent dans le Coran (قَالَ اللَّهُ = Allah a dit).',
+          'Verbe au passe tres frequent dans le Coran (قَالَ اللَّهُ = Allah (عز وجل) a dit).',
       },
       {
         arabic: 'آمَنُوا',
@@ -139,48 +139,48 @@ export const NOMINAL_SENTENCE = {
     {
       arabic: 'اللَّهُ أَكْبَرُ',
       parts: [
-        { text: 'اللَّهُ', role: 'مُبْتَدَأٌ (sujet)', meaning: 'Allah' },
+        { text: 'اللَّهُ', role: 'مُبْتَدَأٌ (sujet)', meaning: 'Allah (عز وجل)' },
         { text: 'أَكْبَرُ', role: 'خَبَرٌ (predicat)', meaning: 'est le plus grand' },
       ],
-      fullMeaning: 'Allah est le plus grand.',
+      fullMeaning: 'Allah (عز وجل) est le plus grand.',
     },
     {
       arabic: 'الْحَمْدُ لِلَّهِ',
       parts: [
         { text: 'الْحَمْدُ', role: 'مُبْتَدَأٌ (sujet)', meaning: 'la louange' },
-        { text: 'لِلَّهِ', role: 'خَبَرٌ (predicat)', meaning: 'est a Allah' },
+        { text: 'لِلَّهِ', role: 'خَبَرٌ (predicat)', meaning: 'est a Allah (عز وجل)' },
       ],
-      fullMeaning: 'La louange est a Allah.',
+      fullMeaning: 'La louange est a Allah (عز وجل).',
     },
     {
       arabic: 'هُوَ اللَّهُ أَحَدٌ',
       parts: [
         { text: 'هُوَ', role: 'ضَمِيرُ الشَّأْنِ (pronom)', meaning: 'Il / C\'est' },
-        { text: 'اللَّهُ', role: 'مُبْتَدَأٌ (sujet)', meaning: 'Allah' },
+        { text: 'اللَّهُ', role: 'مُبْتَدَأٌ (sujet)', meaning: 'Allah (عز وجل)' },
         { text: 'أَحَدٌ', role: 'خَبَرٌ (predicat)', meaning: 'est Un (unique)' },
       ],
-      fullMeaning: 'Il est Allah, l\'Unique.',
+      fullMeaning: 'Il est Allah (عز وجل), l\'Unique.',
     },
     {
       arabic: 'اللَّهُ نُورُ السَّمَاوَاتِ وَالْأَرْضِ',
       parts: [
-        { text: 'اللَّهُ', role: 'مُبْتَدَأٌ (sujet)', meaning: 'Allah' },
+        { text: 'اللَّهُ', role: 'مُبْتَدَأٌ (sujet)', meaning: 'Allah (عز وجل)' },
         {
           text: 'نُورُ السَّمَاوَاتِ وَالْأَرْضِ',
           role: 'خَبَرٌ (predicat)',
           meaning: 'est la lumiere des cieux et de la terre',
         },
       ],
-      fullMeaning: 'Allah est la lumiere des cieux et de la terre.',
+      fullMeaning: 'Allah (عز وجل) est la lumiere des cieux et de la terre.',
     },
     {
       arabic: 'اللَّهُ عَلِيمٌ حَكِيمٌ',
       parts: [
-        { text: 'اللَّهُ', role: 'مُبْتَدَأٌ (sujet)', meaning: 'Allah' },
+        { text: 'اللَّهُ', role: 'مُبْتَدَأٌ (sujet)', meaning: 'Allah (عز وجل)' },
         { text: 'عَلِيمٌ', role: 'خَبَرٌ اَوَّلٌ (1er predicat)', meaning: 'est Omniscient' },
         { text: 'حَكِيمٌ', role: 'خَبَرٌ ثَانٍ (2e predicat)', meaning: 'est Sage' },
       ],
-      fullMeaning: 'Allah est Omniscient et Sage.',
+      fullMeaning: 'Allah (عز وجل) est Omniscient et Sage.',
     },
     {
       arabic: 'ذَلِكَ الْكِتَابُ لَا رَيْبَ فِيهِ',
@@ -194,7 +194,7 @@ export const NOMINAL_SENTENCE = {
     {
       arabic: 'وَاللَّهُ عَلَى كُلِّ شَيْءٍ قَدِيرٌ',
       parts: [
-        { text: 'اللَّهُ', role: 'مُبْتَدَأٌ (sujet)', meaning: 'Allah' },
+        { text: 'اللَّهُ', role: 'مُبْتَدَأٌ (sujet)', meaning: 'Allah (عز وجل)' },
         {
           text: 'عَلَى كُلِّ شَيْءٍ',
           role: 'شِبْهُ جُمْلَةٍ (semi-phrase)',
@@ -202,12 +202,12 @@ export const NOMINAL_SENTENCE = {
         },
         { text: 'قَدِيرٌ', role: 'خَبَرٌ (predicat)', meaning: 'est Omnipotent' },
       ],
-      fullMeaning: 'Et Allah est Omnipotent sur toute chose.',
+      fullMeaning: 'Et Allah (عز وجل) est Omnipotent sur toute chose.',
     },
     {
       arabic: 'وَاللَّهُ غَفُورٌ رَحِيمٌ',
       parts: [
-        { text: 'اللَّهُ', role: 'مُبْتَدَأٌ (sujet)', meaning: 'Allah' },
+        { text: 'اللَّهُ', role: 'مُبْتَدَأٌ (sujet)', meaning: 'Allah (عز وجل)' },
         { text: 'غَفُورٌ', role: 'خَبَرٌ اَوَّلٌ (1er predicat)', meaning: 'est Pardonneur' },
         {
           text: 'رَحِيمٌ',
@@ -215,7 +215,7 @@ export const NOMINAL_SENTENCE = {
           meaning: 'est Misericordieux',
         },
       ],
-      fullMeaning: 'Et Allah est Pardonneur et Misericordieux.',
+      fullMeaning: 'Et Allah (عز وجل) est Pardonneur et Misericordieux.',
     },
   ],
 };
@@ -240,14 +240,14 @@ export const VERBAL_SENTENCE = {
       arabic: 'خَلَقَ اللَّهُ السَّمَاوَاتِ وَالْأَرْضَ',
       parts: [
         { text: 'خَلَقَ', role: 'فِعْلٌ (verbe)', meaning: 'a cree' },
-        { text: 'اللَّهُ', role: 'فَاعِلٌ (sujet)', meaning: 'Allah' },
+        { text: 'اللَّهُ', role: 'فَاعِلٌ (sujet)', meaning: 'Allah (عز وجل)' },
         {
           text: 'السَّمَاوَاتِ وَالْأَرْضَ',
           role: "مَفْعُولٌ بِهِ (complement d'objet)",
           meaning: 'les cieux et la terre',
         },
       ],
-      fullMeaning: 'Allah a cree les cieux et la terre.',
+      fullMeaning: 'Allah (عز وجل) a cree les cieux et la terre.',
     },
     {
       arabic: 'قَالَ رَبُّكَ لِلْمَلَائِكَةِ',
@@ -266,20 +266,20 @@ export const VERBAL_SENTENCE = {
       arabic: 'أَنْزَلَ اللَّهُ الْكِتَابَ',
       parts: [
         { text: 'أَنْزَلَ', role: 'فِعْلٌ (verbe)', meaning: 'a fait descendre / a revele' },
-        { text: 'اللَّهُ', role: 'فَاعِلٌ (sujet)', meaning: 'Allah' },
+        { text: 'اللَّهُ', role: 'فَاعِلٌ (sujet)', meaning: 'Allah (عز وجل)' },
         {
           text: 'الْكِتَابَ',
           role: "مَفْعُولٌ بِهِ (complement d'objet)",
           meaning: 'le Livre',
         },
       ],
-      fullMeaning: 'Allah a revele le Livre.',
+      fullMeaning: 'Allah (عز وجل) a revele le Livre.',
     },
     {
       arabic: 'جَعَلَ اللَّهُ الْكَعْبَةَ قِيَامًا لِلنَّاسِ',
       parts: [
         { text: 'جَعَلَ', role: 'فِعْلٌ (verbe)', meaning: 'a fait / a etabli' },
-        { text: 'اللَّهُ', role: 'فَاعِلٌ (sujet)', meaning: 'Allah' },
+        { text: 'اللَّهُ', role: 'فَاعِلٌ (sujet)', meaning: 'Allah (عز وجل)' },
         {
           text: 'الْكَعْبَةَ',
           role: "مَفْعُولٌ بِهِ اَوَّلٌ (1er complement)",
@@ -291,33 +291,33 @@ export const VERBAL_SENTENCE = {
           meaning: 'un lieu de rassemblement pour les gens',
         },
       ],
-      fullMeaning: 'Allah a fait de la Kaaba un lieu de rassemblement pour les gens.',
+      fullMeaning: 'Allah (عز وجل) a fait de la Kaaba un lieu de rassemblement pour les gens.',
     },
     {
       arabic: 'كَتَبَ اللَّهُ لَأَغْلِبَنَّ أَنَا وَرُسُلِي',
       parts: [
         { text: 'كَتَبَ', role: 'فِعْلٌ (verbe)', meaning: 'a decrete' },
-        { text: 'اللَّهُ', role: 'فَاعِلٌ (sujet)', meaning: 'Allah' },
+        { text: 'اللَّهُ', role: 'فَاعِلٌ (sujet)', meaning: 'Allah (عز وجل)' },
         {
           text: 'لَأَغْلِبَنَّ أَنَا وَرُسُلِي',
           role: "مَفْعُولٌ بِهِ (complement d'objet - phrase)",
           meaning: 'que Moi et Mes messagers serons vainqueurs',
         },
       ],
-      fullMeaning: 'Allah a decrete : "Moi et Mes messagers, nous serons certainement vainqueurs."',
+      fullMeaning: 'Allah (عز وجل) a decrete : "Moi et Mes messagers, nous serons certainement vainqueurs."',
     },
     {
       arabic: 'يَغْفِرُ اللَّهُ الذُّنُوبَ جَمِيعًا',
       parts: [
         { text: 'يَغْفِرُ', role: 'فِعْلٌ (verbe)', meaning: 'pardonne' },
-        { text: 'اللَّهُ', role: 'فَاعِلٌ (sujet)', meaning: 'Allah' },
+        { text: 'اللَّهُ', role: 'فَاعِلٌ (sujet)', meaning: 'Allah (عز وجل)' },
         {
           text: 'الذُّنُوبَ جَمِيعًا',
           role: "مَفْعُولٌ بِهِ (complement d'objet)",
           meaning: 'tous les peches',
         },
       ],
-      fullMeaning: 'Allah pardonne tous les peches.',
+      fullMeaning: 'Allah (عز وجل) pardonne tous les peches.',
     },
     {
       arabic: 'فَتَحْنَا أَبْوَابَ السَّمَاءِ بِمَاءٍ مُنْهَمِرٍ',
@@ -366,7 +366,7 @@ export const PREPOSITIONS = [
     examples: [
       'فِي السَّمَاءِ - dans le ciel',
       'فِي الْأَرْضِ - sur la terre',
-      'فِي سَبِيلِ اللَّهِ - dans le chemin d\'Allah',
+      'فِي سَبِيلِ اللَّهِ - dans le chemin d\'Allah (عز وجل)',
     ],
   },
   {
@@ -382,7 +382,7 @@ export const PREPOSITIONS = [
     arabic: 'إِلَى',
     meaning: 'vers / jusqu\'a',
     examples: [
-      'إِلَى اللَّهِ - vers Allah',
+      'إِلَى اللَّهِ - vers Allah (عز وجل)',
       'إِلَى الْمَسْجِدِ - vers la mosquee',
       'إِلَى يَوْمِ الْقِيَامَةِ - jusqu\'au Jour de la Resurrection',
     ],
@@ -400,7 +400,7 @@ export const PREPOSITIONS = [
     arabic: 'بِ',
     meaning: 'par / avec / au moyen de',
     examples: [
-      'بِسْمِ اللَّهِ - au nom d\'Allah',
+      'بِسْمِ اللَّهِ - au nom d\'Allah (عز وجل)',
       'بِالْحَقِّ - avec la verite',
       'بِمَا كُنْتُمْ - a cause de ce que vous faisiez',
     ],
@@ -409,7 +409,7 @@ export const PREPOSITIONS = [
     arabic: 'لِ',
     meaning: 'pour / a / appartenant a',
     examples: [
-      'لِلَّهِ - a/pour Allah',
+      'لِلَّهِ - a/pour Allah (عز وجل)',
       'لِلنَّاسِ - pour les gens',
       'لَكُمْ - pour vous',
     ],
@@ -428,7 +428,7 @@ export const PREPOSITIONS = [
     meaning: 'avec / en compagnie de',
     examples: [
       'مَعَ الصَّابِرِينَ - avec les patients',
-      'مَعَ اللَّهِ - avec Allah',
+      'مَعَ اللَّهِ - avec Allah (عز وجل)',
       'مَعَكُمْ - avec vous',
     ],
   },

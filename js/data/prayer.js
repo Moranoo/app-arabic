@@ -5,7 +5,7 @@ export const PRAYER_STEPS = [
     subtitle: "Entrer en prière",
     arabic: "اللَّهُ أَكْبَرُ",
     phonetic: "Allāhu akbar",
-    meaning: "Allah est le plus grand",
+    meaning: "Allah (عز وجل) est le plus grand",
     description: "C'est la phrase qui marque l'entrée dans la prière (Takbirat al-Ihram). On lève les mains à hauteur des épaules ou des oreilles."
   },
   {
@@ -14,7 +14,7 @@ export const PRAYER_STEPS = [
     subtitle: "Optionnel mais recommandé",
     arabic: "سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، وَتَبَارَكَ اسْمُكَ، وَتَعَالَى جَدُّكَ، وَلَا إِلَٰهَ غَيْرُكَ",
     phonetic: "Subḥānaka Llāhumma wa bi-ḥamdika, wa tabāraka ismuka, wa ta'ālā jadduka, wa lā ilāha ghayruk",
-    meaning: "Gloire et pureté à Toi, ô Allah, et à Toi la louange. Béni soit Ton nom. Exaltée soit Ta majesté. Et il n'y a pas de divinité en dehors de Toi.",
+    meaning: "Gloire et pureté à Toi, ô Allah (عز وجل), et à Toi la louange. Béni soit Ton nom. Exaltée soit Ta majesté. Et il n'y a pas de divinité en dehors de Toi.",
     description: "Se récite silencieusement juste après le premier Takbir, avant la Fatiha."
   },
   {
@@ -23,7 +23,7 @@ export const PRAYER_STEPS = [
     subtitle: "La sourate d'ouverture",
     arabic: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ. الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ. الرَّحْمَٰنِ الرَّحِيمِ. مَالِكِ يَوْمِ الدِّينِ. إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ. اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ. صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ",
     phonetic: "Bismillāhi r-raḥmāni r-raḥīm. Al-ḥamdu lillāhi rabbi l-'ālamīn. Ar-raḥmāni r-raḥīm. Māliki yawmi d-dīn. Iyyāka na'budu wa iyyāka nasta'īn. Ihdinā ṣ-ṣirāṭa l-mustaqīm. Ṣirāṭa lladhīna an'amta 'alayhim ghayri l-maghḍūbi 'alayhim wa lā ḍ-ḍāllīn.",
-    meaning: "Au nom d'Allah, le Tout Miséricordieux, le Très Miséricordieux. Louange à Allah, Seigneur de l'univers. Le Tout Miséricordieux, le Très Miséricordieux, Maître du Jour de la rétribution. C'est Toi [Seul] que nous adorons, et c'est Toi [Seul] dont nous implorons secours. Guide-nous dans le droit chemin, le chemin de ceux que Tu as comblés de faveurs, non pas de ceux qui ont encouru Ta colère, ni des égarés.",
+    meaning: "Au nom d'Allah (عز وجل), le Tout Miséricordieux, le Très Miséricordieux. Louange à Allah (عز وجل), Seigneur de l'univers. Le Tout Miséricordieux, le Très Miséricordieux, Maître du Jour de la rétribution. C'est Toi [Seul] que nous adorons, et c'est Toi [Seul] dont nous implorons secours. Guide-nous dans le droit chemin, le chemin de ceux que Tu as comblés de faveurs, non pas de ceux qui ont encouru Ta colère, ni des égarés.",
     description: "La lecture de la Fatiha est un pilier de la prière. Une prière sans Fatiha n'est pas valide."
   },
   {
@@ -41,7 +41,7 @@ export const PRAYER_STEPS = [
     subtitle: "En se levant",
     arabic: "سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ / رَبَّنَا وَلَكَ الْحَمْدُ",
     phonetic: "Sami'a Llāhu liman ḥamidah / Rabbanā wa laka l-ḥamd",
-    meaning: "Allah entend celui qui Le loue / Ô notre Seigneur, à Toi la louange",
+    meaning: "Allah (عز وجل) entend celui qui Le loue / Ô notre Seigneur, à Toi la louange",
     description: "Le premier est dit en se redressant, le second quand on est totalement debout."
   },
   {
@@ -68,7 +68,7 @@ export const PRAYER_STEPS = [
     subtitle: "L'attestation",
     arabic: "التَّحِيَّاتُ لِلَّهِ، وَالصَّلَوَاتُ وَالطَّيِّبَاتُ، السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ، السَّلَامُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ. أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ",
     phonetic: "At-taḥiyyātu lillāhi, waṣ-ṣalawātu waṭ-ṭayyibātu, as-salāmu 'alayka ayyuhā n-nabiyyu wa raḥmatu Llāhi wa barakātuhu, as-salāmu 'alaynā wa 'alā 'ibādi Llāhi ṣ-ṣāliḥīn. Ash-hadu an lā ilāha illā Llāhu, wa ash-hadu anna Muḥammadan 'abduhu wa rasūluh.",
-    meaning: "Toutes les salutations, les prières et les bonnes œuvres sont à Allah. Que le salut soit sur toi, ô Prophète, ainsi que la miséricorde d'Allah et Ses bénédictions. Que le salut soit sur nous et sur les pieux serviteurs d'Allah. J'atteste qu'il n'y a de divinité digne d'adoration qu'Allah, et j'atteste que Muhammad est Son serviteur et Son Messager.",
+    meaning: "Toutes les salutations, les prières et les bonnes œuvres sont à Allah (عز وجل). Que le salut soit sur toi, ô Prophète, ainsi que la miséricorde d'Allah (عز وجل) et Ses bénédictions. Que le salut soit sur nous et sur les pieux serviteurs d'Allah (عز وجل). J'atteste qu'il n'y a de divinité digne d'adoration qu'Allah (عز وجل), et j'atteste que Muhammad (ﷺ) est Son serviteur et Son Messager.",
     description: "À réciter lors de la position assise (après 2 unités de prière et à la fin de la prière)."
   },
   {
@@ -77,7 +77,7 @@ export const PRAYER_STEPS = [
     subtitle: "Avant le salut final",
     arabic: "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ. اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ",
     phonetic: "Allāhumma ṣalli 'alā Muḥammadin wa 'alā āli Muḥammadin kamā ṣallayta 'alā Ibrāhīma wa 'alā āli Ibrāhīma, innaka Ḥamīdun Majīd. Allāhumma bārik 'alā Muḥammadin wa 'alā āli Muḥammadin kamā bārakta 'alā Ibrāhīma wa 'alā āli Ibrāhīma, innaka Ḥamīdun Majīd.",
-    meaning: "Ô Allah, prie sur Muhammad et sur la famille de Muhammad comme Tu as prié sur Ibrahim et sur la famille d'Ibrahim, Tu es certes Digne de louange et de gloire. Ô Allah, bénis Muhammad et la famille de Muhammad comme Tu as béni Ibrahim et la famille d'Ibrahim, Tu es certes Digne de louange et de gloire.",
+    meaning: "Ô Allah (عز وجل), prie sur Muhammad (ﷺ) et sur la famille de Muhammad (ﷺ) comme Tu as prié sur Ibrahim et sur la famille d'Ibrahim, Tu es certes Digne de louange et de gloire. Ô Allah (عز وجل), bénis Muhammad (ﷺ) et la famille de Muhammad (ﷺ) comme Tu as béni Ibrahim et la famille d'Ibrahim, Tu es certes Digne de louange et de gloire.",
     description: "À réciter à la fin de la prière, après le Tachahhoud, avant de saluer."
   },
   {
@@ -86,7 +86,7 @@ export const PRAYER_STEPS = [
     subtitle: "Pour sortir de la prière",
     arabic: "السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ",
     phonetic: "As-salāmu 'alaykum wa raḥmatu Llāh",
-    meaning: "Que la paix et la miséricorde d'Allah soient sur vous",
+    meaning: "Que la paix et la miséricorde d'Allah (عز وجل) soient sur vous",
     description: "On tourne la tête à droite puis à gauche en prononçant cette phrase pour clôturer la prière."
   }
 ];
@@ -97,7 +97,7 @@ export const COMMON_DUAS = [
     title: "Au réveil",
     arabic: "الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ",
     phonetic: "Al-ḥamdu lillāhi lladhī aḥyānā ba'damā amātanā wa ilayhi n-nushūr",
-    meaning: "Louange à Allah qui nous a rendu la vie après nous avoir fait mourir, et c'est vers Lui que se fera la résurrection.",
+    meaning: "Louange à Allah (عز وجل) qui nous a rendu la vie après nous avoir fait mourir, et c'est vers Lui que se fera la résurrection.",
     tag: "Quotidien"
   },
   {
@@ -137,7 +137,7 @@ export const COMMON_DUAS = [
     title: "En entrant à la Mosquée",
     arabic: "اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ",
     phonetic: "Allāhumma ftaḥ lī abwāba raḥmatik",
-    meaning: "Ô Allah, ouvre-moi les portes de Ta miséricorde.",
+    meaning: "Ô Allah (عز وجل), ouvre-moi les portes de Ta miséricorde.",
     tag: "Quotidien"
   }
 ];
@@ -149,7 +149,7 @@ export const QURAN_VERSES = [
     subtitle: "La Mère du Livre (Oumm Al-Kitab)",
     arabic: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\nالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ\nالرَّحْمَٰنِ الرَّحِيمِ\nمَالِكِ يَوْمِ الدِّينِ\nإِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ\nاهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ\nصِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ",
     phonetic: "Bismillāhi r-raḥmāni r-raḥīm.\nAl-ḥamdu lillāhi rabbi l-'ālamīn.\nAr-raḥmāni r-raḥīm.\nMāliki yawmi d-dīn.\nIyyāka na'budu wa iyyāka nasta'īn.\nIhdinā ṣ-ṣirāṭa l-mustaqīm.\nṢirāṭa lladhīna an'amta 'alayhim ghayri l-maghḍūbi 'alayhim wa lā ḍ-ḍāllīn.",
-    meaning: "Au nom d'Allah, le Tout Miséricordieux, le Très Miséricordieux.\nLouange à Allah, Seigneur de l'univers.\nLe Tout Miséricordieux, le Très Miséricordieux,\nMaître du Jour de la rétribution.\nC'est Toi [Seul] que nous adorons, et c'est Toi [Seul] dont nous implorons secours.\nGuide-nous dans le droit chemin,\nle chemin de ceux que Tu as comblés de faveurs, non pas de ceux qui ont encouru Ta colère, ni des égarés.",
+    meaning: "Au nom d'Allah (عز وجل), le Tout Miséricordieux, le Très Miséricordieux.\nLouange à Allah (عز وجل), Seigneur de l'univers.\nLe Tout Miséricordieux, le Très Miséricordieux,\nMaître du Jour de la rétribution.\nC'est Toi [Seul] que nous adorons, et c'est Toi [Seul] dont nous implorons secours.\nGuide-nous dans le droit chemin,\nle chemin de ceux que Tu as comblés de faveurs, non pas de ceux qui ont encouru Ta colère, ni des égarés.",
     tag: "Coran - Sourate 1",
     audioFile: "audio/Al-Fatiha.mp3"
   },
@@ -159,7 +159,7 @@ export const QURAN_VERSES = [
     subtitle: "Le début de la sourate La Vache",
     arabic: "الم\nذَٰلِكَ الْكِتَابُ لَا رَيْبَ ۛ فِيهِ ۛ هُدًى لِلْمُتَّقِينَ\nالَّذِينَ يُؤْمِنُونَ بِالْغَيْبِ وَيُقِيمُونَ الصَّلَاةَ وَمِمَّا رَزَقْنَاهُمْ يُنْفِقُونَ\nوَالَّذِينَ يُؤْمِنُونَ بِمَا أُنْزِلَ إِلَيْكَ وَمَا أُنْزِلَ مِنْ قَبْلِكَ وَبِالْآخِرَةِ هُمْ يُوقِنُونَ\nأُولَٰئِكَ عَلَىٰ هُدًى مِنْ رَبِّهِمْ ۖ وَأُولَٰئِكَ هُمُ الْمُفْلِحُونَ",
     phonetic: "Alif Lām Mīm.\nDhālika l-kitābu lā rayba fīh, hudan lil-muttaqīn.\nAlladhīna yu'minūna bil-ghaybi wa yuqīmūna ṣ-ṣalāta wa mimmā razaqnāhum yunfiqūn.\nWa lladhīna yu'minūna bimā unzila ilayka wa mā unzila min qablika wa bil-ākhirati hum yūqinūn.\nUlā'ika 'alā hudan min rabbihim wa ulā'ika humu l-mufliḥūn.",
-    meaning: "Alif, Lam, Mim.\nC'est le Livre au sujet duquel il n'y a aucun doute, c'est un guide pour les pieux,\nqui croient à l'invisible et accomplissent la prière et dépensent (dans l'obéissance à Allah), de ce que Nous leur avons attribué,\nceux qui croient à ce qui t'a été descendu (révélé) et à ce qui a été descendu avant toi et qui croient fermement à la vie future.\nCeux-là sont sur le bon chemin de leur Seigneur, et ce sont eux qui réussissent.",
+    meaning: "Alif, Lam, Mim.\nC'est le Livre au sujet duquel il n'y a aucun doute, c'est un guide pour les pieux,\nqui croient à l'invisible et accomplissent la prière et dépensent (dans l'obéissance à Allah (عز وجل)), de ce que Nous leur avons attribué,\nceux qui croient à ce qui t'a été descendu (révélé) et à ce qui a été descendu avant toi et qui croient fermement à la vie future.\nCeux-là sont sur le bon chemin de leur Seigneur, et ce sont eux qui réussissent.",
     tag: "Coran - Sourate 2",
     audioFiles: [
       { name: "Récitateur 1", file: "audio/Bakara Ayat 1-5.mp3" },
