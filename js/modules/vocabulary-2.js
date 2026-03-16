@@ -38,6 +38,26 @@ const THEME_ICONS = {
   body: '\uD83E\uDEC0', emotions: '\u2764\uFE0F'
 };
 
+const THEME_EXPLANATIONS = {
+  divine: 'Les noms et attributs d\'Allah sont parmi les mots les plus frequents du Coran. رَبّ (Seigneur) et اللَّه (Allah) apparaissent des milliers de fois. Connaitre ces mots vous permet de reconnaitre immediatement les passages qui parlent de Dieu.',
+  faith: 'La foi (الإِيمَان) et la mecreance (الكُفْر) sont les deux poles autour desquels s\'articule le message coranique. Ces mots decrivent la relation entre l\'homme et son Createur.',
+  knowledge: 'Le Coran accorde une place centrale au savoir (عِلْم). Le premier mot revele fut اقْرَأْ (Lis !). Ces mots designent la verite, le livre sacre et les signes divins.',
+  creation: 'Le Coran invite a contempler la creation comme preuve de l\'existence de Dieu : le ciel, la terre, l\'humanite. Le verbe خَلَقَ (creer) revient dans des dizaines de sourates.',
+  guidance: 'La guidance (هُدًى) et l\'egarement sont un theme majeur. Le Coran se presente lui-meme comme un guide (هُدًى لِلنَّاسِ). La lumiere (نُور) symbolise la guidance, et les tenebres (ظُلُمَات) l\'egarement.',
+  revelation: 'Ces mots decrivent le processus de revelation : نَزَّلَ (faire descendre/reveler), رَسُول (messager), نَبِيّ (prophete). Ils aident a comprendre comment le Coran a ete transmis.',
+  judgment: 'Le jour du Jugement (يَوْم الدِّين) est un theme recurrent. Le paradis (جَنَّة), l\'enfer (نَار) et le chatiment (عَذَاب) sont des mots cles pour comprendre les passages eschatologiques.',
+  action: 'Ces verbes d\'action tres frequents (dire, faire, venir, entrer, sortir) forment la base de presque tous les recits coraniques. قَالَ (il a dit) est le verbe le plus frequent du Coran.',
+  time: 'Le Coran oppose constamment la vie d\'ici-bas (دُنْيَا) a l\'au-dela (آخِرَة). La vie (حَيَاة) et la mort (مَوْت) sont des themes centraux qui invitent a la reflexion.',
+  people: 'Ces mots decrivent l\'etre humain dans sa dimension interieure : l\'ame (نَفْس), le coeur (قَلْب), le serviteur (عَبْد) et le peuple (قَوْم). Ils apparaissent dans les passages qui parlent de la nature humaine.',
+  nature: 'Le Coran invite a observer la nature comme signe de Dieu : le soleil, la lune, l\'eau, les montagnes, les arbres. Ces mots reviennent dans les passages sur la creation et la gratitude.',
+  family: 'Les liens familiaux sont sacres dans le Coran. Pere, mere, fils, fille, frere, soeur — ces mots apparaissent dans les recits des prophetes et les regles de vie en societe.',
+  body: 'Les organes et sens (oeil, main, visage, ouie, vue) sont mentionnes comme bienfaits divins et seront interroges au Jour du Jugement. "L\'ouie et la vue et le coeur, de tout cela il sera demande compte" (17:36).',
+  emotions: 'La crainte (خَوْف), la patience (صَبْر), la gratitude (شُكْر), le repentir (تَوْبَة) — ce sont les etats du coeur que le Coran encourage ou met en garde. Comprendre ces mots eclaire le message spirituel.',
+  dua: 'Les invocations (دُعَاء) sont des formules que le croyant prononce pour se rapprocher d\'Allah. Beaucoup sont tirees directement du Coran, comme رَبَّنَا (Notre Seigneur !).',
+  mosque: 'Ces expressions sont utilisees dans les sermons du vendredi (خُطْبَة) et la vie communautaire a la mosquee. Les connaitre aide a suivre les discours en arabe.',
+  prayer: 'Les formules de la priere sont recitees quotidiennement par les musulmans. Connaitre leur sens transforme la priere en un acte conscient et non une simple repetition.'
+};
+
 // ─── MAIN EXPORT ─────────────────────────────────────────────────────────────
 
 export function renderVocabulary2Level(container, level, mode, router) {
@@ -98,18 +118,66 @@ function renderLesson(container, level) {
   const view = el('div', {},
     topBar,
     el('div', { className: 'content' },
-      // Intro
+
+      // ── INTRODUCTION PEDAGOGIQUE ──
       el('div', { className: 'section' },
-        el('p', {
-          style: { color: 'var(--color-text-light)', marginBottom: 'var(--space-md)', textAlign: 'center' }
-        }, `Decouvrez les ${QURANIC_WORDS.length} mots coraniques les plus frequents, organises par theme.`),
-        createExplanationCard(VOCABULARY_CATEGORY_EXPLANATIONS['quranic-words'])
+        el('div', {
+          className: 'card',
+          style: { padding: 'var(--space-lg)', marginBottom: 'var(--space-md)' }
+        },
+          el('h3', { style: { textAlign: 'center', marginBottom: 'var(--space-md)', color: 'var(--color-primary)' } },
+            'Le vocabulaire du Coran'
+          ),
+          el('p', {
+            style: { fontSize: 'var(--font-size-sm)', lineHeight: '1.7', marginBottom: 'var(--space-md)' }
+          }, 'Le Coran utilise environ 1 800 mots uniques. Parmi eux, une centaine de mots-cles reviennent si souvent qu\'en les maitrisant, vous comprendrez l\'essentiel du message coranique.'),
+          el('p', {
+            style: { fontSize: 'var(--font-size-sm)', lineHeight: '1.7', marginBottom: 'var(--space-md)' }
+          }, 'Ces mots se repartissent en deux grandes categories :'),
+          el('p', { style: { fontSize: 'var(--font-size-sm)', lineHeight: '1.7', marginBottom: 'var(--space-xs)' } },
+            '\u2022 Les noms (اسم) : ils designent des etres, des concepts ou des choses — comme رَبّ (Seigneur), جَنَّة (paradis), عِلْم (savoir).'
+          ),
+          el('p', { style: { fontSize: 'var(--font-size-sm)', lineHeight: '1.7', marginBottom: 'var(--space-md)' } },
+            '\u2022 Les verbes (فعل) : ils expriment une action — comme خَلَقَ (creer), قَالَ (dire), آمَنَ (croire).'
+          ),
+          el('div', {
+            style: {
+              background: 'var(--color-bg-elevated, #f0f7ff)',
+              borderRadius: 'var(--radius-sm)',
+              padding: 'var(--space-md)',
+              border: '1px solid var(--color-primary)'
+            }
+          },
+            el('p', { style: { fontSize: 'var(--font-size-sm)', fontWeight: '600', marginBottom: 'var(--space-xs)' } },
+              'Comment etudier cette lecon :'
+            ),
+            el('p', { style: { fontSize: 'var(--font-size-sm)', lineHeight: '1.6' } },
+              '\u2022 Lisez l\'explication de chaque theme pour comprendre le contexte\n\u2022 Appuyez sur un mot pour entendre sa prononciation\n\u2022 Appuyez sur un mot pour voir sa racine et ses derives\n\u2022 Concentrez-vous d\'abord sur les themes "Le divin" et "La foi"'
+            )
+          )
+        )
+      ),
+
+      // ── LE SAVIEZ-VOUS ? ──
+      el('div', { className: 'section' },
+        el('div', {
+          className: 'card',
+          style: { padding: 'var(--space-lg)', marginBottom: 'var(--space-md)', borderLeft: '4px solid var(--color-primary)' }
+        },
+          el('h4', { style: { marginBottom: 'var(--space-sm)' } }, 'Le saviez-vous ?'),
+          el('p', {
+            style: { fontSize: 'var(--font-size-sm)', lineHeight: '1.7', marginBottom: 'var(--space-sm)' }
+          }, 'Le mot اللَّه (Allah) apparait 2 698 fois dans le Coran. Le mot رَبّ (Seigneur) apparait 970 fois. Le verbe قَالَ (il a dit) apparait plus de 1 600 fois. Ces trois mots a eux seuls representent une part enorme du texte.'),
+          el('p', {
+            style: { fontSize: 'var(--font-size-sm)', lineHeight: '1.7', fontStyle: 'italic', color: 'var(--color-text-light)' }
+          }, 'En apprenant les 100 mots les plus frequents, vous reconnaissez environ 50% de tous les mots du Coran.')
+        )
       ),
 
       // Sticky detail box
       detailBox,
 
-      // Themes
+      // ── THEMES AVEC EXPLICATIONS ──
       ...Object.keys(wordsByTheme).map(theme =>
         el('div', { className: 'section' },
           el('h3', { className: 'section__title' },
@@ -117,8 +185,19 @@ function renderLesson(container, level) {
             THEME_LABELS[theme] || theme,
             el('span', {
               style: { fontSize: 'var(--font-size-xs)', color: 'var(--color-text-light)', marginLeft: 'var(--space-xs)' }
-            }, `(${wordsByTheme[theme].length})`)
+            }, `(${wordsByTheme[theme].length} mots)`)
           ),
+          // Theme explanation paragraph
+          THEME_EXPLANATIONS[theme] ? el('p', {
+            style: {
+              fontSize: 'var(--font-size-sm)',
+              color: 'var(--color-text-light)',
+              lineHeight: '1.6',
+              marginBottom: 'var(--space-md)',
+              padding: '0 var(--space-sm)'
+            }
+          }, THEME_EXPLANATIONS[theme]) : null,
+          // Word cards
           el('div', {
             style: { display: 'flex', flexWrap: 'wrap', gap: 'var(--space-sm)', justifyContent: 'center' }
           },
@@ -142,6 +221,32 @@ function renderLesson(container, level) {
                 }, w.meaning)
               )
             )
+          )
+        )
+      ),
+
+      // ── RECAPITULATIF ──
+      el('div', { className: 'section' },
+        el('div', {
+          className: 'card',
+          style: {
+            padding: 'var(--space-lg)',
+            background: 'var(--color-bg-elevated, #f0f7ff)',
+            border: '1px solid var(--color-primary)'
+          }
+        },
+          el('h3', { style: { textAlign: 'center', marginBottom: 'var(--space-sm)' } }, 'A retenir'),
+          el('p', { style: { fontSize: 'var(--font-size-sm)', lineHeight: '1.7', marginBottom: 'var(--space-xs)' } },
+            '\u2022 Chaque mot arabe derive d\'une racine de 3 lettres (vous les etudierez au niveau suivant).'
+          ),
+          el('p', { style: { fontSize: 'var(--font-size-sm)', lineHeight: '1.7', marginBottom: 'var(--space-xs)' } },
+            '\u2022 Un meme mot peut avoir des sens varies selon le contexte (ex: نُور = lumiere physique ou guidance divine).'
+          ),
+          el('p', { style: { fontSize: 'var(--font-size-sm)', lineHeight: '1.7', marginBottom: 'var(--space-xs)' } },
+            '\u2022 Les noms et les verbes se declinent et se conjuguent — au contraire des particules qui sont fixes.'
+          ),
+          el('p', { style: { fontSize: 'var(--font-size-sm)', lineHeight: '1.7' } },
+            '\u2022 Essayez de reperer ces mots dans votre prochaine lecture du Coran !'
           )
         )
       ),

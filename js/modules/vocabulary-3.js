@@ -25,52 +25,122 @@ function renderLesson(container, level) {
   const view = el('div', {},
     topBar,
     el('div', { className: 'content' },
-      // Intro
-      el('div', { className: 'section' },
-        el('p', {
-          style: { color: 'var(--color-text-light)', marginBottom: 'var(--space-md)', textAlign: 'center' }
-        }, `En arabe, la plupart des mots derivent de racines de 3 lettres. Decouvrez ${ROOT_FAMILIES.length} familles de racines.`),
-        createExplanationCard(VOCABULARY_CATEGORY_EXPLANATIONS['roots'])
-      ),
 
-      // Concept explanation
+      // ── INTRODUCTION PEDAGOGIQUE ──
       el('div', { className: 'section' },
         el('div', {
           className: 'card',
           style: { padding: 'var(--space-lg)', marginBottom: 'var(--space-md)' }
         },
-          el('h3', { style: { textAlign: 'center', marginBottom: 'var(--space-sm)' } }, 'Comment ca marche ?'),
+          el('h3', { style: { textAlign: 'center', marginBottom: 'var(--space-md)', color: 'var(--color-primary)' } },
+            'Le secret de la langue arabe : les racines'
+          ),
           el('p', {
-            style: { fontSize: 'var(--font-size-sm)', color: 'var(--color-text-light)', textAlign: 'center', lineHeight: '1.6' }
-          }, 'Une racine de 3 lettres (trilittere) genere toute une famille de mots. Par exemple, la racine ك-ت-ب (k-t-b) donne : ecrire, livre, ecrivain, ecrit, bibliotheque...'),
+            style: { fontSize: 'var(--font-size-sm)', lineHeight: '1.7', marginBottom: 'var(--space-md)' }
+          }, 'L\'arabe est une langue fascinante car presque tous ses mots derivent de racines de 3 lettres (parfois 4). C\'est le systeme des racines triliteres (الجُذُور الثُّلاثِيَّة).'),
+          el('p', {
+            style: { fontSize: 'var(--font-size-sm)', lineHeight: '1.7', marginBottom: 'var(--space-md)' }
+          }, 'En apprenant UNE racine, vous comprenez automatiquement toute une famille de mots. C\'est comme avoir une cle qui ouvre plusieurs portes en meme temps.'),
+          el('p', {
+            style: { fontSize: 'var(--font-size-sm)', lineHeight: '1.7', fontStyle: 'italic', color: 'var(--color-text-light)' }
+          }, 'Si vous connaissez les 50 racines les plus frequentes du Coran, vous pouvez reconnaitre et deviner le sens de la majorite des mots coraniques.')
+        )
+      ),
+
+      // ── COMMENT CA MARCHE ──
+      el('div', { className: 'section' },
+        el('div', {
+          className: 'card',
+          style: { padding: 'var(--space-lg)', marginBottom: 'var(--space-md)' }
+        },
+          el('h3', { style: { marginBottom: 'var(--space-md)' } }, 'Comment fonctionne une racine ?'),
+          el('p', {
+            style: { fontSize: 'var(--font-size-sm)', lineHeight: '1.7', marginBottom: 'var(--space-md)' }
+          }, 'Prenons un exemple concret. La racine ك-ت-ب (k-t-b) porte l\'idee d\'"ecrire". A partir de ces 3 lettres, on forme :'),
           el('div', {
-            style: { display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 'var(--space-md)', marginTop: 'var(--space-md)' }
+            style: {
+              background: 'var(--color-bg-elevated, #f5f5f5)',
+              borderRadius: 'var(--radius-sm)',
+              padding: 'var(--space-md)',
+              marginBottom: 'var(--space-md)'
+            }
           },
-            el('div', {
-              className: 'arabic',
-              style: { fontSize: '2rem', color: 'var(--color-primary)', fontWeight: '700' }
-            }, 'ك-ت-ب'),
-            el('div', { style: { fontSize: '1.5rem' } }, '\u2192'),
-            el('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-xs)' } },
-              el('span', { className: 'arabic', style: { fontSize: 'var(--font-size-md)' } }, 'كِتَاب'),
-              el('span', { className: 'arabic', style: { fontSize: 'var(--font-size-md)' } }, 'كَاتِب'),
-              el('span', { className: 'arabic', style: { fontSize: 'var(--font-size-md)' } }, 'مَكْتُوب')
+            el('div', { style: { display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 'var(--space-md)', marginBottom: 'var(--space-md)' } },
+              el('div', { className: 'arabic', style: { fontSize: '2rem', color: 'var(--color-primary)', fontWeight: '700' } }, 'ك-ت-ب'),
+              el('div', { style: { fontSize: '1.5rem' } }, '\u2192')
+            ),
+            el('div', { style: { display: 'flex', flexWrap: 'wrap', gap: 'var(--space-sm)', justifyContent: 'center' } },
+              ...['كَتَبَ = il a ecrit', 'كِتَاب = livre', 'كَاتِب = ecrivain', 'مَكْتُوب = ecrit/destin', 'مَكْتَبَة = bibliotheque'].map(item =>
+                el('div', {
+                  style: {
+                    padding: 'var(--space-xs) var(--space-sm)',
+                    background: 'white',
+                    borderRadius: 'var(--radius-sm)',
+                    border: '1px solid var(--color-border, #e0e0e0)',
+                    fontSize: 'var(--font-size-sm)'
+                  }
+                }, item)
+              )
             )
+          ),
+          el('p', {
+            style: { fontSize: 'var(--font-size-sm)', lineHeight: '1.7', marginBottom: 'var(--space-md)' }
+          }, 'Remarquez que les 3 lettres k-t-b sont toujours presentes, dans le meme ordre. Ce qui change, ce sont les voyelles et les lettres ajoutees autour (prefixes, suffixes, modeles).'),
+
+          el('h4', { style: { marginBottom: 'var(--space-sm)', marginTop: 'var(--space-md)' } }, 'Les modeles (الأَوْزَان)'),
+          el('p', {
+            style: { fontSize: 'var(--font-size-sm)', lineHeight: '1.7', marginBottom: 'var(--space-sm)' }
+          }, 'La grammaire arabe utilise des "modeles" (اوزان) pour transformer une racine en differents types de mots :'),
+          el('p', { style: { fontSize: 'var(--font-size-sm)', lineHeight: '1.7', marginBottom: 'var(--space-xs)' } },
+            '\u2022 فَعَلَ (fa\'ala) = le verbe au passe ("il a fait l\'action")'
+          ),
+          el('p', { style: { fontSize: 'var(--font-size-sm)', lineHeight: '1.7', marginBottom: 'var(--space-xs)' } },
+            '\u2022 فَاعِل (fa\'il) = celui qui fait l\'action (le participe actif)'
+          ),
+          el('p', { style: { fontSize: 'var(--font-size-sm)', lineHeight: '1.7', marginBottom: 'var(--space-xs)' } },
+            '\u2022 مَفْعُول (maf\'ul) = celui qui subit l\'action (le participe passif)'
+          ),
+          el('p', { style: { fontSize: 'var(--font-size-sm)', lineHeight: '1.7' } },
+            '\u2022 فِعَالَة / فُعُول (masdar) = le nom d\'action (l\'acte lui-meme)'
           )
         )
       ),
 
+      // ── ASTUCE ──
+      el('div', { className: 'section' },
+        el('div', {
+          className: 'card',
+          style: { padding: 'var(--space-lg)', borderLeft: '4px solid var(--color-primary)', marginBottom: 'var(--space-md)' }
+        },
+          el('h4', { style: { marginBottom: 'var(--space-sm)' } }, 'Astuce de memorisation'),
+          el('p', {
+            style: { fontSize: 'var(--font-size-sm)', lineHeight: '1.7' }
+          }, 'Quand vous rencontrez un mot inconnu dans le Coran, essayez d\'identifier ses 3 lettres-racines. Puis cherchez si vous connaissez deja un mot de la meme famille. Souvent, le sens general sera proche. Par exemple, si vous connaissez عِلْم (savoir), vous pouvez deviner que عَالِم signifie "savant" et que عَلِيم signifie "Omniscient".')
+        )
+      ),
+
+      // ── LES FAMILLES DE RACINES ──
+      el('div', { className: 'section' },
+        el('h3', { className: 'section__title' }, `Les ${ROOT_FAMILIES.length} familles de racines`),
+        el('p', {
+          style: { fontSize: 'var(--font-size-sm)', color: 'var(--color-text-light)', textAlign: 'center', marginBottom: 'var(--space-md)', lineHeight: '1.6' }
+        }, 'Appuyez sur un mot pour entendre sa prononciation. Les mots de chaque famille partagent toujours les 3 memes lettres-racines.')
+      ),
+
       // Root families
-      ...ROOT_FAMILIES.map(family =>
+      ...ROOT_FAMILIES.map((family, idx) =>
         el('div', { className: 'section' },
           el('div', {
             className: 'card',
             style: { padding: 'var(--space-md)', marginBottom: 'var(--space-sm)' }
           },
-            // Root header
+            // Root header with number
             el('div', {
-              style: { display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 'var(--space-sm)', marginBottom: 'var(--space-md)' }
+              style: { display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 'var(--space-sm)', marginBottom: 'var(--space-sm)' }
             },
+              el('span', {
+                style: { fontSize: 'var(--font-size-xs)', color: 'var(--color-text-light)', background: 'var(--color-bg-elevated, #f0f0f0)', padding: '2px 8px', borderRadius: '50%' }
+              }, `${idx + 1}`),
               el('span', {
                 className: 'arabic',
                 style: { fontSize: 'var(--arabic-exercise-size)', fontWeight: '700', color: 'var(--color-primary)' }
@@ -79,7 +149,10 @@ function renderLesson(container, level) {
                 style: { fontSize: 'var(--font-size-sm)', color: 'var(--color-text-light)' }
               }, `(${family.meaning})`)
             ),
-            // Derived words tree
+            el('p', {
+              style: { fontSize: 'var(--font-size-xs)', color: 'var(--color-text-light)', textAlign: 'center', marginBottom: 'var(--space-sm)' }
+            }, `${family.words.length} mots derives`),
+            // Derived words
             el('div', {
               style: { display: 'flex', flexWrap: 'wrap', gap: 'var(--space-xs)', justifyContent: 'center' }
             },
@@ -100,6 +173,32 @@ function renderLesson(container, level) {
                 )
               )
             )
+          )
+        )
+      ),
+
+      // ── RECAPITULATIF ──
+      el('div', { className: 'section' },
+        el('div', {
+          className: 'card',
+          style: {
+            padding: 'var(--space-lg)',
+            background: 'var(--color-bg-elevated, #f0f7ff)',
+            border: '1px solid var(--color-primary)'
+          }
+        },
+          el('h3', { style: { textAlign: 'center', marginBottom: 'var(--space-sm)' } }, 'A retenir'),
+          el('p', { style: { fontSize: 'var(--font-size-sm)', lineHeight: '1.7', marginBottom: 'var(--space-xs)' } },
+            '\u2022 Une racine = 3 lettres qui portent un sens fondamental.'
+          ),
+          el('p', { style: { fontSize: 'var(--font-size-sm)', lineHeight: '1.7', marginBottom: 'var(--space-xs)' } },
+            '\u2022 Les modeles (اوزان) transforment la racine en verbe, nom, adjectif, etc.'
+          ),
+          el('p', { style: { fontSize: 'var(--font-size-sm)', lineHeight: '1.7', marginBottom: 'var(--space-xs)' } },
+            '\u2022 Connaitre une racine = comprendre 5 a 10 mots d\'un coup.'
+          ),
+          el('p', { style: { fontSize: 'var(--font-size-sm)', lineHeight: '1.7' } },
+            '\u2022 C\'est LA methode la plus efficace pour elargir votre vocabulaire coranique.'
           )
         )
       ),

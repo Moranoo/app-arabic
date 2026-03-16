@@ -273,12 +273,17 @@ function generateGrammarExercises(count) {
     ...VERBAL_SENTENCE.examples.map(s => ({ ...s, type: 'verbale' }))
   ];
 
+  // Pre-select unique items to avoid repetition
+  const selectedWords = pickRandom(CLASSIFY_WORDS, count);
+  const selectedSentences = pickRandom(allSentences, count);
+  const selectedPreps = pickRandom(PREPOSITIONS, count);
+
   for (let i = 0; i < count; i++) {
     const type = i % 5;
 
     if (type === 0) {
       // Type 0: 3-way classify (Nom / Verbe / Particule)
-      const word = CLASSIFY_WORDS[Math.floor(Math.random() * CLASSIFY_WORDS.length)];
+      const word = selectedWords[i % selectedWords.length];
       exercises.push({
         render: (container, onAnswer) => {
           renderClassify3Way(container, word, onAnswer);
@@ -286,7 +291,7 @@ function generateGrammarExercises(count) {
       });
     } else if (type === 1) {
       // Type 1: Quiz - Phrase nominale ou verbale?
-      const sentence = allSentences[Math.floor(Math.random() * allSentences.length)];
+      const sentence = selectedSentences[i % selectedSentences.length];
       const choices = shuffle([
         { label: 'Phrase nominale', correct: sentence.type === 'nominale' },
         { label: 'Phrase verbale', correct: sentence.type === 'verbale' }
@@ -323,7 +328,7 @@ function generateGrammarExercises(count) {
       });
     } else if (type === 3) {
       // Type 3: Fill-blank - blank one word in a sentence
-      const sentence = allSentences[Math.floor(Math.random() * allSentences.length)];
+      const sentence = selectedSentences[i % selectedSentences.length];
       const sentenceWords = sentence.parts.map(p => p.text);
       const blankIndex = Math.floor(Math.random() * sentenceWords.length);
       const correctWord = sentenceWords[blankIndex];
@@ -353,7 +358,7 @@ function generateGrammarExercises(count) {
       });
     } else {
       // Type 4: Sentence reader - word-by-word discovery
-      const sentence = allSentences[Math.floor(Math.random() * allSentences.length)];
+      const sentence = selectedSentences[i % selectedSentences.length];
       const words = sentence.parts.map(p => ({
         arabic: p.text,
         phonetic: p.meaning,
