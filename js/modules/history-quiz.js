@@ -27,10 +27,33 @@ export function renderHistoryQuizLevel(container, level, mode, router) {
   }
 }
 
+function renderLessonItem(item) {
+  if (typeof item === 'string') {
+    return el('p', { style: { marginBottom: 'var(--space-sm)', lineHeight: '1.7' } }, item);
+  }
+  if (item.section) {
+    return el('h3', { style: { marginTop: 'var(--space-lg)', marginBottom: 'var(--space-sm)', color: 'var(--color-primary)', fontSize: 'var(--font-size-lg)' } }, item.section);
+  }
+  if (item.subtitle) {
+    return el('h4', { style: { marginTop: 'var(--space-md)', marginBottom: 'var(--space-xs)', color: 'var(--color-text)', fontSize: 'var(--font-size-md)', fontWeight: '600' } }, item.subtitle);
+  }
+  if (item.list) {
+    return el('ul', { style: { marginBottom: 'var(--space-sm)', paddingInlineStart: '1.5em', lineHeight: '1.7' } },
+      ...item.list.map(li => el('li', { style: { marginBottom: '4px' } }, li))
+    );
+  }
+  if (item.highlight) {
+    return el('div', { style: { background: 'var(--color-surface, #f0f4ff)', border: '1px solid var(--color-primary-light, #c5d5ff)', borderRadius: '8px', padding: 'var(--space-md)', marginBottom: 'var(--space-md)', fontStyle: 'italic', lineHeight: '1.7' } }, item.highlight);
+  }
+  if (item.quote) {
+    return el('blockquote', { style: { borderInlineStart: '4px solid var(--color-primary)', paddingInlineStart: 'var(--space-md)', margin: 'var(--space-sm) 0 var(--space-md)', fontStyle: 'italic', color: 'var(--color-text-light)', lineHeight: '1.7' } }, item.quote);
+  }
+  return el('p', {}, '');
+}
+
 function renderLesson(container, level, themeId) {
   const theme = HISTORY_THEMES.find(t => t.id === themeId);
   if (!theme || !theme.lesson) {
-    // Falback to exercise if no lesson
     window.location.hash = `#/level/history-quiz/exercise?theme=${themeId}`;
     return;
   }
@@ -45,9 +68,7 @@ function renderLesson(container, level, themeId) {
         className: 'card',
         style: { padding: 'var(--space-lg)', marginBottom: 'var(--space-xl)', lineHeight: '1.6', fontSize: 'var(--font-size-md)' }
       },
-        ...theme.lesson.map(paragraph => 
-          el('p', { style: { marginBottom: 'var(--space-sm)' } }, paragraph)
-        )
+        ...theme.lesson.map(renderLessonItem)
       ),
       el('button', {
         className: 'btn btn--primary btn--large',

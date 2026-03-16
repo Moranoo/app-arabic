@@ -4,12 +4,53 @@ export const HISTORY_THEMES = [
     title: 'Les Piliers de l\'Islam',
     description: 'Les fondements de la religion et les pratiques essentielles.',
     lesson: [
-      'L\'Islam repose sur 5 piliers fondamentaux qui structurent la vie du croyant.',
-      '1. L\'Attestation de foi (Chahada) : Croire en un Dieu unique (Allah) et en Son messager (Muhammad). C\'est le socle de tout le reste.',
-      '2. La Prière (Salat) : Les 5 prières quotidiennes, lien direct entre le créateur et sa créature.',
-      '3. L\'Aumône (Zakat) : L\'impôt purificateur donné aux pauvres.',
-      '4. Le Jeûne du Ramadan (Siyam) : Un mois de jeûne, de spiritualité et de maîtrise de soi.',
-      '5. Le Pèlerinage (Hajj) : À faire une fois dans sa vie pour ceux qui en ont les moyens physiques et financiers.'
+      { section: '1 — Introduction : les fondements de la pratique religieuse' },
+      'Dans la tradition sunnite, la religion repose sur des fondations appelées les cinq piliers de l\'Islam. Ces piliers représentent les actes essentiels qui structurent la pratique du croyant et organisent sa relation avec Dieu et avec la société. Ils constituent les bases visibles de la foi et de la pratique religieuse.',
+      { quote: 'Le Prophète (ﷺ) a dit : « L\'Islam est bâti sur cinq piliers : la profession de foi, la prière, l\'aumône obligatoire, le jeûne du Ramadan et le pèlerinage à La Mecque. » — Sahih al-Bukhari et Muslim' },
+      'Ces piliers représentent la dimension pratique de la religion, c\'est-à-dire les actes que le musulman accomplit dans sa vie quotidienne pour manifester sa foi.',
+
+      { section: '2 — Premier pilier : la Shahada (profession de foi)' },
+      'La Shahada est la déclaration fondamentale de l\'Islam :',
+      { highlight: '« Il n\'y a de divinité digne d\'adoration qu\'Allah et Muhammad est le messager d\'Allah. »' },
+      'Cette phrase résume l\'essence du monothéisme islamique, appelé Tawhid, qui affirme l\'unicité absolue de Dieu. Elle affirme également que Muhammad est le dernier messager envoyé pour transmettre la révélation divine.',
+      { subtitle: 'La Shahada est prononcée dans plusieurs moments importants :' },
+      { list: ['Lors de la conversion à l\'Islam', 'Dans l\'appel à la prière (Adhan)', 'Dans les prières quotidiennes', 'Parfois dans les derniers moments de la vie'] },
+      { subtitle: 'Dimension spirituelle' },
+      'La Shahada ne se limite pas à une simple phrase prononcée. Elle implique une conviction du cœur, une affirmation par la parole, et une mise en pratique dans les actions. Elle constitue la base de toute la foi islamique.',
+
+      { section: '3 — Deuxième pilier : la Salat (les cinq prières quotidiennes)' },
+      'La Salat correspond aux cinq prières obligatoires que les musulmans accomplissent chaque jour à des moments précis :',
+      { list: ['Fajr (aube)', 'Dhuhr (midi)', 'Asr (après-midi)', 'Maghrib (coucher du soleil)', 'Isha (soir)'] },
+      'Ces prières sont réalisées en direction de la Kaaba à La Mecque, qui représente le centre spirituel de la communauté musulmane.',
+      'La prière comporte plusieurs étapes physiques : station debout, inclinaison (Ruku\'), prosternation (Sujud) et position assise. Ces gestes symbolisent l\'humilité et la soumission devant Dieu.',
+      { subtitle: 'Rôle spirituel' },
+      'La prière joue plusieurs rôles : rappeler constamment la présence de Dieu, structurer la journée du croyant, et purifier l\'âme. Dans la tradition islamique, la prière est souvent décrite comme le lien direct entre le croyant et son Seigneur.',
+
+      { section: '4 — Troisième pilier : la Zakat (aumône obligatoire)' },
+      'La Zakat est une contribution obligatoire destinée à aider les personnes dans le besoin. Elle correspond généralement à 2,5 % de certaines formes de richesse détenues pendant une année.',
+      'Le mot Zakat signifie littéralement « purification » et « croissance ». L\'idée est que le partage d\'une partie de la richesse permet de purifier les biens, de réduire les inégalités sociales, et d\'aider les membres les plus vulnérables de la société.',
+      { subtitle: 'Destinataires de la Zakat' },
+      { list: ['Les pauvres', 'Les nécessiteux', 'Les personnes endettées', 'Les voyageurs en difficulté'] },
+      'La Zakat n\'est donc pas seulement un acte spirituel : elle constitue également un mécanisme de solidarité sociale.',
+
+      { section: '5 — Quatrième pilier : le Sawm (jeûne du Ramadan)' },
+      'Le Sawm est le jeûne observé pendant le mois de Ramadan, neuvième mois du calendrier islamique. Pendant cette période, les musulmans s\'abstiennent de manger, boire et de relations conjugales, du lever de l\'aube jusqu\'au coucher du soleil.',
+      { highlight: 'Le Ramadan est particulièrement important car il commémore la période durant laquelle les premières révélations du Coran ont été transmises au Prophète (ﷺ).' },
+      { subtitle: 'Objectifs du jeûne' },
+      { list: ['Développer la maîtrise de soi', 'Renforcer la conscience de Dieu (Taqwa)', 'Se rappeler la situation des pauvres', 'Purifier le cœur et les intentions'] },
+      'Le Ramadan est également un moment de prière intense, de lecture du Coran et de solidarité.',
+
+      { section: '6 — Cinquième pilier : le Hajj (pèlerinage à La Mecque)' },
+      'Le Hajj est le pèlerinage à La Mecque que chaque musulman doit accomplir au moins une fois dans sa vie, s\'il en a les moyens physiques et financiers. Il se déroule pendant le dernier mois du calendrier islamique.',
+      { subtitle: 'Les rites symboliques du Hajj' },
+      { list: ['Tourner autour de la Kaaba (Tawaf)', 'Parcourir la distance entre Safa et Marwa (Sa\'i)', 'Se tenir sur la plaine d\'Arafat', 'Lancer des pierres symboliques contre les stèles représentant la tentation'] },
+      'Ces rites commémorent les événements liés au prophète Abraham (Ibrahim) et à sa famille.',
+      'Le Hajj symbolise l\'unité des musulmans du monde entier, l\'égalité entre les croyants et la soumission à Dieu. Pendant le pèlerinage, tous les participants portent des vêtements simples (Ihram), rappelant l\'égalité entre les êtres humains.',
+
+      { section: '7 — Les piliers dans la vision globale de l\'Islam' },
+      'Dans un célèbre hadith appelé Hadith de Jibril, l\'ange Gabriel vient interroger le Prophète devant ses compagnons afin d\'enseigner les bases de la religion. Ce hadith résume la religion en trois dimensions :',
+      { list: ['Islam — les actes extérieurs (les cinq piliers)', 'Iman — les croyances du cœur (foi)', 'Ihsan — l\'excellence spirituelle (adorer Dieu comme si tu Le voyais)'] },
+      'Cette structure montre que les piliers ne sont qu\'une partie d\'un ensemble plus large qui inclut également la foi intérieure et l\'excellence morale.'
     ],
     questions: [
       {
@@ -99,9 +140,59 @@ export const HISTORY_THEMES = [
     title: 'Pratiques et Quotidien',
     description: 'Les règles et actes recommandés de la vie de tous les jours.',
     lesson: [
-      'Le quotidien du musulman est rythmé par de petites actions (Sunnah) qui le lient au divin.',
-      'Manger de la main droite est une obligation de politesse spirituelle, car le Prophète a enseigné que Satan mangeait de la gauche.',
-      'Avant toute chose importante (quitter sa maison, manger, lire), prononcer "Bismillah" (Au nom d\'Allah) permet d\'appeler la bénédiction (Baraka).'
+      { section: '1 — Comprendre la Sunnah dans la vie quotidienne' },
+      'Dans l\'Islam sunnite, la Sunnah désigne l\'ensemble des paroles, actions et habitudes du prophète Muhammad (ﷺ) qui servent de modèle pour les musulmans. Elle complète le Coran et guide les croyants dans les actes de la vie quotidienne.',
+      'La Sunnah ne concerne pas uniquement les actes religieux comme la prière ou le jeûne. Elle englobe aussi les comportements ordinaires : manger, dormir, parler, se comporter avec les autres, et maintenir l\'hygiène.',
+      { highlight: 'Dans la tradition islamique, suivre la Sunnah permet au croyant de transformer les actes quotidiens en actes spirituels.' },
+
+      { section: '2 — Les pratiques quotidiennes du matin' },
+      'La journée d\'un musulman commence souvent par des actes recommandés inspirés de la pratique du Prophète (ﷺ).',
+      { subtitle: 'Remercier Dieu au réveil' },
+      'Selon un hadith, le Prophète prononçait une invocation lorsqu\'il se réveillait :',
+      { quote: '« Louange à Allah qui nous a redonné la vie après nous avoir fait mourir. » — Sahih al-Bukhari' },
+      'Cette invocation rappelle que le sommeil est comparé à une forme de mort et que chaque réveil est un nouveau commencement.',
+      { subtitle: 'Se laver les mains' },
+      'Dans plusieurs hadiths rapportés par les compagnons, il est recommandé de laver les mains après le réveil avant de toucher l\'eau ou la nourriture. Cette pratique souligne l\'importance de l\'hygiène dans la tradition islamique.',
+      { subtitle: 'Prière du matin' },
+      'La première prière obligatoire de la journée est Salat al-Fajr, accomplie à l\'aube. Elle marque le début de la journée spirituelle et rappelle au croyant de placer Dieu au centre de ses activités.',
+
+      { section: '3 — Les pratiques liées à l\'alimentation' },
+      'L\'Islam comporte un ensemble de règles de comportement appelées Adab, qui incluent les manières de manger et de boire.',
+      { subtitle: 'Commencer par le nom de Dieu' },
+      'Avant de manger, il est recommandé de dire « Bismillah » (au nom de Dieu). Cette pratique rappelle que la nourriture est considérée comme une bénédiction divine.',
+      { subtitle: 'Utiliser la main droite' },
+      'Le Prophète (ﷺ) encourageait à manger avec la main droite et à prendre la nourriture située devant soi. Cette règle vise à instaurer des habitudes d\'ordre et de respect.',
+      { subtitle: 'Ne pas critiquer la nourriture' },
+      'Selon plusieurs traditions, le Prophète évitait de critiquer un plat. S\'il l\'aimait, il en mangeait ; sinon il le laissait sans commentaire. Cette attitude encourage la gratitude.',
+      { subtitle: 'Manger avec modération' },
+      { highlight: 'Un principe souvent cité recommande de remplir un tiers de l\'estomac avec la nourriture, un tiers avec la boisson, et de laisser un tiers pour respirer. Cette recommandation vise à préserver la santé et la modération.' },
+
+      { section: '4 — L\'importance de la propreté et de l\'hygiène' },
+      'L\'hygiène occupe une place centrale dans la pratique islamique.',
+      { subtitle: 'Les ablutions (Wudu)' },
+      'Avant la prière, les musulmans effectuent les ablutions, qui comprennent :',
+      { list: ['Laver les mains', 'Laver le visage', 'Laver les bras jusqu\'aux coudes', 'Passer les mains sur la tête', 'Laver les pieds jusqu\'aux chevilles'] },
+      'Ces gestes ont une double dimension : purification physique et préparation spirituelle à la prière.',
+      { subtitle: 'Purification en absence d\'eau (Tayammum)' },
+      'Lorsque l\'eau n\'est pas disponible, l\'Islam permet une purification symbolique appelée Tayammum, réalisée avec de la terre ou de la poussière propre. Cette règle montre la flexibilité de la pratique religieuse face aux difficultés.',
+
+      { section: '5 — Les règles de comportement social' },
+      'Dans la tradition islamique, les relations sociales sont guidées par des principes de respect et de courtoisie.',
+      { subtitle: 'Le salut' },
+      'La formule traditionnelle est « As-salāmu ʿalaykum » (Que la paix soit sur vous). La réponse recommandée est « Wa ʿalaykum as-salām ». Ce salut exprime un souhait de paix et de bénédiction.',
+      { subtitle: 'Sourire et bienveillance' },
+      'Plusieurs hadiths rapportent que le Prophète encourageait la gentillesse et le sourire. Dans la tradition islamique, même un geste simple comme sourire à quelqu\'un peut être considéré comme un acte de charité (Sadaqa).',
+      { subtitle: 'Aider les autres' },
+      { list: ['Aider les personnes dans le besoin', 'Retirer les obstacles des chemins', 'Soutenir les voisins'] },
+      'Ces actions sont considérées comme des actes méritoires.',
+
+      { section: '6 — Les pratiques avant de dormir' },
+      'La journée se termine par plusieurs pratiques recommandées : réciter certaines invocations ou versets du Coran avant de dormir, dormir sur le côté droit selon la Sunnah, et secouer son lit avant de se coucher par précaution.',
+
+      { section: '7 — Les valeurs derrière ces pratiques' },
+      'Les pratiques quotidiennes ne sont pas seulement des gestes rituels. Elles poursuivent plusieurs objectifs :',
+      { list: ['Développer la conscience de Dieu (Taqwa)', 'Instaurer une discipline personnelle', 'Encourager la propreté', 'Promouvoir la bienveillance envers les autres'] },
+      'Dans l\'éthique islamique, ces comportements font partie de ce que l\'on appelle Adab, c\'est-à-dire l\'ensemble des règles de bonne conduite et de moralité.'
     ],
     questions: [
       {
@@ -191,10 +282,47 @@ export const HISTORY_THEMES = [
     title: 'Histoires des Prophètes',
     description: 'Connaître la vie des envoyés d\'Allah.',
     lesson: [
-      'Les Prophètes sont des hommes choisis par Dieu pour transmettre Son message. Ils sont tous venus avec le même fondement : l\'Unicité (Tawhid).',
-      'Ibrahim (Abraham) et son fils Ismail ont bâti la Kaaba à la Mecque bien avant le Prophète Muhammad.',
-      'Yunus (Jonas) fut sauvé du ventre d\'un poisson grâce à son invocation sincère.',
-      'Souleyman (Salomon) a reçu un don unique : comprendre le langage des animaux et diriger à la fois les hommes et les djinns pacifiques.'
+      { section: '1 — Les Prophètes dans l\'Islam' },
+      'Les Prophètes (Anbiya) sont des hommes choisis par Dieu pour transmettre Son message à l\'humanité. Ils sont tous venus avec le même fondement : l\'appel à l\'Unicité de Dieu (Tawhid). Selon la tradition islamique, Dieu a envoyé un prophète à chaque peuple pour les guider.',
+      { highlight: 'Le Coran mentionne 25 prophètes par leur nom, mais la tradition rapporte qu\'il y en a eu bien plus — certaines sources évoquent 124 000 prophètes au total.' },
+      'Chaque prophète a été envoyé avec un message adapté à son peuple et à son époque, mais le cœur du message est toujours le même : adorer Dieu seul et vivre avec justice.',
+
+      { section: '2 — Adam : le premier homme et le premier prophète' },
+      'Adam est considéré comme le premier être humain et le premier prophète. Dieu l\'a créé de terre (Tin) et lui a insufflé de Son esprit. Tous les anges se sont prosternés devant lui, sauf Iblis (Satan) qui a refusé par orgueil.',
+      'Adam et son épouse Hawwa (Ève) vivaient au Paradis, mais après avoir mangé du fruit interdit — trompés par Iblis — ils furent envoyés sur Terre.',
+      { quote: '« Notre Seigneur, nous nous sommes fait du tort à nous-mêmes. Si Tu ne nous pardonnes pas et ne nous fais pas miséricorde, nous serons du nombre des perdants. » — Coran 7:23' },
+      'Ce récit enseigne que l\'être humain peut fauter, mais que le repentir sincère (Tawba) est toujours accepté par Dieu.',
+
+      { section: '3 — Nuh (Noé) : la patience face au rejet' },
+      'Le prophète Nuh a prêché pendant 950 ans à son peuple, les appelant à abandonner l\'idolâtrie. Malgré cette durée extraordinaire, seule une poignée de personnes l\'a suivi.',
+      'Dieu lui ordonna de construire un immense bateau (l\'Arche) et d\'y embarquer les croyants ainsi qu\'un couple de chaque espèce animale. Puis vint le Déluge qui engloutit les incrédules.',
+      { highlight: 'La leçon de Nuh : la patience (Sabr) dans la prédication et la confiance totale en Dieu, même quand les résultats semblent impossibles.' },
+
+      { section: '4 — Ibrahim (Abraham) : le père du monothéisme' },
+      'Ibrahim est l\'un des prophètes les plus importants de l\'Islam. Il est surnommé Khalil Allah (l\'Ami intime de Dieu). Jeune, il a remis en question l\'idolâtrie de son peuple et de son propre père.',
+      'Ibrahim a traversé de nombreuses épreuves :',
+      { list: ['Jeté dans un feu par le roi Nemrod — Dieu a rendu le feu frais et paisible', 'Ordonné de sacrifier son fils Ismaïl — épreuve suprême de soumission, remplacée par un bélier (origine de l\'Aïd al-Adha)', 'Construction de la Kaaba à La Mecque avec son fils Ismaïl'] },
+      'Sa femme Hajar, laissée seule dans le désert avec le bébé Ismaïl, a couru entre les monts Safa et Marwa cherchant de l\'eau, jusqu\'à ce que la source de Zamzam jaillisse. Ce parcours est reproduit chaque année lors du Hajj.',
+
+      { section: '5 — Musa (Moïse) : la libération des opprimés' },
+      'Musa est le prophète le plus fréquemment mentionné dans le Coran. Il a grandi dans le palais du Pharaon, puis a été envoyé par Dieu pour libérer les fils d\'Israël de l\'esclavage.',
+      'Dieu lui a accordé plusieurs miracles :',
+      { list: ['Son bâton se transformait en serpent', 'Sa main brillait d\'une lumière blanche', 'L\'ouverture de la mer pour fuir Pharaon', 'La réception de la Torah (Tawrat) sur le mont Sinaï'] },
+      'Le récit de Musa enseigne la lutte contre l\'oppression et la confiance en Dieu face aux puissants.',
+
+      { section: '6 — Yunus (Jonas) : le repentir dans les ténèbres' },
+      'Yunus fut envoyé au peuple de Ninive. Frustré par leur incrédulité, il quitta son peuple sans la permission de Dieu. Il embarqua sur un navire, fut jeté à la mer et avalé par un énorme poisson.',
+      { quote: '« Il n\'y a de divinité que Toi ! Gloire à Toi ! J\'ai été du nombre des injustes. » — Coran 21:87' },
+      'Cette invocation, prononcée dans les ténèbres du ventre du poisson, fut exaucée. Yunus enseigne que nul n\'est à l\'abri de l\'erreur, mais que le retour sincère vers Dieu ouvre toujours une issue.',
+
+      { section: '7 — Issa (Jésus) et Muhammad : les deux derniers grands prophètes' },
+      'Issa (Jésus), fils de Maryam (Marie), est né miraculeusement sans père. Il est un prophète majeur de l\'Islam et a reçu l\'Évangile (Injil). Il a accompli de nombreux miracles par la permission de Dieu : guérir les aveugles, ressusciter les morts, et parler au berceau.',
+      { highlight: 'En Islam, Issa n\'est pas le fils de Dieu mais un prophète et messager très honoré. Les musulmans croient en son retour à la fin des temps.' },
+      'Muhammad (ﷺ) est le dernier prophète, envoyé à l\'humanité entière avec le Coran comme dernière révélation. Il est le « sceau des prophètes » (Khatam al-Nabiyyin), ce qui signifie qu\'aucun prophète ne viendra après lui.',
+
+      { section: '8 — Souleyman (Salomon) : le roi prophète' },
+      'Souleyman, fils du prophète Dawud (David), a reçu un don unique de Dieu : comprendre le langage des animaux, commander le vent, et diriger à la fois les hommes et les djinns.',
+      'Malgré son immense pouvoir et sa richesse, il restait un serviteur humble et reconnaissant envers Dieu. Son histoire rappelle que tout pouvoir vient de Dieu et doit être utilisé avec justice et gratitude.'
     ],
     questions: [
       {
@@ -304,9 +432,48 @@ export const HISTORY_THEMES = [
     title: 'Le Coran et la Révélation',
     description: 'Faits et Mythes sur le Livre Sacré.',
     lesson: [
-      'Le Coran est la Parole littérale de Dieu, considérée comme l\'ultime révélation pour l\'humanité.',
-      'La révélation a débuté dans la grotte de Hira. L\'Ange Jibril descendit dire "Iqra" (Lis), qui devint la toute première injonction divine.',
-      'Contrairement à d\'autres livres, le Coran n\'est pas descendu en une seule fois, mais s\'est étalé sur environ 23 années de la vie du Prophète Muhammad (ﷺ).'
+      { section: '1 — Introduction : le Coran, Parole de Dieu' },
+      'Le Coran (القُرْآن) est le texte sacré de l\'Islam. Les musulmans le considèrent comme la Parole littérale de Dieu, révélée en langue arabe au Prophète Muhammad (ﷺ) par l\'intermédiaire de l\'ange Jibril (Gabriel).',
+      'Le mot « Coran » vient de la racine arabe « qara\'a » qui signifie « lire » ou « réciter ». C\'est un livre destiné à être récité à voix haute, mémorisé et médité.',
+      { highlight: 'Le Coran est considéré par les musulmans comme la dernière révélation divine, confirmant et complétant les messages des livres précédents : les Feuillets d\'Ibrahim, la Torah de Moussa, les Psaumes de Dawud et l\'Évangile de Issa.' },
+
+      { section: '2 — Les circonstances de la première Révélation' },
+      'Le Prophète Muhammad (ﷺ) avait l\'habitude de se retirer dans la grotte de Hira, sur le mont Nour près de La Mecque, pour méditer. C\'est là, à l\'âge de 40 ans, durant le mois de Ramadan, que la première révélation eut lieu.',
+      'L\'ange Jibril apparut et lui dit : « Iqra ! » (Lis !). Le Prophète, qui ne savait ni lire ni écrire, répondit : « Je ne sais pas lire. » L\'ange le serra contre lui trois fois avant de lui révéler les premiers versets :',
+      { quote: '« Lis, au nom de ton Seigneur qui a créé, qui a créé l\'homme d\'une adhérence. Lis ! Ton Seigneur est le Très Noble, qui a enseigné par la plume, a enseigné à l\'homme ce qu\'il ne savait pas. » — Coran 96:1-5' },
+      'Le Prophète rentra chez lui tremblant. Sa femme Khadija le réconforta et l\'emmena voir son cousin Waraqa ibn Nawfal, un érudit chrétien qui confirma la nature prophétique de cette expérience.',
+
+      { section: '3 — Une révélation progressive sur 23 ans' },
+      'Contrairement aux livres précédents, le Coran n\'a pas été révélé en une seule fois. Il est descendu progressivement sur environ 23 années :',
+      { list: ['13 ans à La Mecque (610-622) : versets centrés sur la foi, l\'Unicité de Dieu, les récits des prophètes', '10 ans à Médine (622-632) : versets sur la législation, la vie en société, les relations internationales'] },
+      'Cette révélation progressive avait une sagesse : les versets répondaient aux situations vécues par le Prophète et sa communauté, ce qui facilitait la compréhension et l\'application.',
+      { subtitle: 'La Nuit du Destin (Laylat al-Qadr)' },
+      'La tradition enseigne que le Coran fut d\'abord descendu « en bloc » au ciel le plus bas lors de Laylat al-Qadr, puis révélé progressivement au Prophète. Cette nuit, située dans les dix dernières nuits de Ramadan, est décrite dans le Coran comme « meilleure que mille mois » (Coran 97:3).',
+
+      { section: '4 — Structure et organisation du Coran' },
+      'Le Coran est composé de 114 sourates (chapitres) et environ 6 236 versets (ayat). Les sourates sont classées approximativement de la plus longue à la plus courte, et non dans l\'ordre chronologique de la révélation.',
+      { subtitle: 'Quelques sourates remarquables' },
+      { list: ['Al-Fatiha (L\'Ouverture) : 7 versets, récitée dans chaque unité de prière', 'Al-Baqara (La Vache) : 286 versets, la plus longue sourate', 'Yasin : appelée « le cœur du Coran »', 'Al-Ikhlas : résume le monothéisme en 4 versets, équivaut au tiers du Coran en récompense', 'Al-Kawthar : la plus courte sourate (3 versets)'] },
+      { subtitle: 'La division en 30 Juz\'' },
+      'Pour faciliter la lecture sur un mois (notamment pendant Ramadan), le Coran est divisé en 30 parties appelées Juz\'. Cela permet de lire un Juz\' par jour et de terminer le Coran entier en 30 jours.',
+
+      { section: '5 — La préservation du Coran' },
+      'Le Coran est le seul livre sacré dont la préservation est garantie par Dieu Lui-même :',
+      { quote: '« C\'est Nous qui avons fait descendre le Rappel et c\'est Nous qui en sommes les gardiens. » — Coran 15:9' },
+      'Cette préservation s\'est faite par deux voies simultanées :',
+      { list: ['La mémorisation orale : des milliers de compagnons connaissaient le Coran par cœur. Aujourd\'hui encore, des millions de personnes (Huffaz) le mémorisent intégralement.', 'L\'écriture : les versets étaient consignés sur des supports variés (cuir, os, feuilles de palmier) par des scribes désignés par le Prophète.'] },
+      { subtitle: 'La compilation officielle' },
+      'Sous le calife Abu Bakr, le Coran fut rassemblé en un seul manuscrit après la bataille de Yamama. Sous le calife Uthman, des copies standardisées furent envoyées dans les principales villes du monde musulman pour unifier la récitation.',
+
+      { section: '6 — L\'art de la récitation : le Tajwid' },
+      'Le Tajwid (تَجْوِيد) est la science de la récitation correcte du Coran. Il comporte des règles précises de prononciation, d\'allongement des voyelles, de nasalisation et de pauses.',
+      'Cette science garantit que le Coran est récité exactement comme le Prophète (ﷺ) l\'a transmis. L\'apprentissage se fait toujours de maître à élève, dans une chaîne ininterrompue (Isnad) remontant au Prophète lui-même.',
+      { highlight: 'Le Coran est le livre le plus mémorisé au monde. Des enfants de 7-8 ans parviennent à le mémoriser en entier (plus de 600 pages). Une personne ayant mémorisé tout le Coran est appelée Hafiz (حافظ).' },
+
+      { section: '7 — Les sciences du Coran' },
+      'Autour du Coran se sont développées de nombreuses disciplines :',
+      { list: ['Tafsir : l\'exégèse et l\'interprétation du Coran', 'Asbab an-Nuzul : les circonstances de révélation de chaque verset', 'I\'jaz : l\'étude du caractère inimitable du Coran (linguistique, scientifique, numérique)', 'Qira\'at : les différentes lectures canoniques du Coran (il en existe 10 principales)'] },
+      'Le Coran reste le texte fondateur de la civilisation islamique, ayant inspiré la littérature, l\'art, le droit et la science pendant plus de 14 siècles.'
     ],
     questions: [
       {
@@ -386,9 +553,51 @@ export const HISTORY_THEMES = [
     title: 'Concepts et Idées Reçues',
     description: 'Vrai ou faux sur ce qu\'on entend souvent.',
     lesson: [
-      'Beaucoup de termes islamiques sont souvent mal compris ou détournés de leur sens originel.',
-      'Le mot "Jihad" signifie d\'abord et avant tout "L\'effort". Le plus grand Jihad est l\'effort sur soi-même pour devenir meilleur et résister à ses passions.',
-      'De nombreuses traditions (comme la pudeur ou l\'aumône) ont existé dans les messages précédents (Christianisme, Judaïsme) avant même la Révélation du Coran.'
+      { section: '1 — Pourquoi clarifier les concepts islamiques ?' },
+      'De nombreux termes islamiques sont mal compris, parfois détournés de leur sens original, que ce soit par méconnaissance ou par instrumentalisation. Comprendre leur vrai sens est essentiel pour tout étudiant de l\'Islam.',
+      { highlight: 'L\'Islam encourage la pensée critique et la recherche de la vérité. Le Coran interpelle fréquemment : « Ne réfléchissez-vous donc pas ? » (أَفَلَا تَعْقِلُونَ). Comprendre les concepts dans leur contexte évite les confusions.' },
+
+      { section: '2 — Le Tawhid : le concept le plus fondamental' },
+      'Le Tawhid (التَّوْحِيد) est l\'affirmation de l\'Unicité absolue de Dieu. C\'est le message central de tous les prophètes, d\'Adam à Muhammad. Il se décline en trois dimensions :',
+      { list: ['Tawhid ar-Rububiyyah : Dieu est le seul Créateur, Pourvoyeur et Maître de l\'univers', 'Tawhid al-Uluhiyyah : Dieu seul mérite l\'adoration, sans aucun intermédiaire', 'Tawhid al-Asma\' wa as-Sifat : les Noms et Attributs de Dieu sont uniques et parfaits'] },
+      'Le Shirk (associer des divinités à Dieu) est son opposé et constitue le péché le plus grave en Islam — le seul impardonnable si l\'on meurt sans s\'en repentir.',
+
+      { section: '3 — Le Jihad : un mot souvent mal interprété' },
+      'Le mot « Jihad » (جِهَاد) vient de la racine « jahada » qui signifie « fournir un effort intense ». Dans la tradition islamique, il existe plusieurs formes de Jihad :',
+      { subtitle: 'Le Grand Jihad (al-Jihad al-Akbar)' },
+      'C\'est le combat intérieur contre ses propres défauts : l\'ego, les passions, la paresse, la colère. Le Prophète (ﷺ), en revenant d\'une bataille, a dit :',
+      { quote: '« Nous revenons du petit Jihad vers le grand Jihad — le combat contre soi-même. »' },
+      { subtitle: 'Le Jihad par le savoir' },
+      'Diffuser la connaissance, enseigner, combattre l\'ignorance. Le Prophète a dit : « L\'encre du savant est plus précieuse que le sang du martyr. »',
+      { subtitle: 'Le Jihad défensif' },
+      'Le combat armé en Islam est strictement encadré : il n\'est autorisé qu\'en légitime défense, interdit contre les civils, les femmes, les enfants, les personnes âgées, les religieux et même les arbres et récoltes.',
+      { highlight: 'Réduire le Jihad à la seule dimension guerrière est une erreur grave. La grande majorité des textes islamiques parlent de l\'effort spirituel et intellectuel.' },
+
+      { section: '4 — Halal et Haram : au-delà de l\'alimentation' },
+      'Les termes Halal (حَلَال - licite) et Haram (حَرَام - illicite) sont les qualifications juridiques fondamentales en Islam. Ils ne concernent pas uniquement la nourriture :',
+      { list: ['Alimentation : l\'animal doit être abattu selon le rite islamique, l\'alcool et le porc sont interdits', 'Transactions : l\'usure (Riba) est interdite, le commerce honnête est encouragé', 'Comportement : le mensonge, la médisance (Ghiba) et la calomnie sont Haram', 'Relations : le mariage est Halal, les relations hors mariage sont Haram'] },
+      'Entre Halal et Haram, il existe des catégories intermédiaires : Makrouh (déconseillé), Moustahab (recommandé) et Moubah (neutre).',
+
+      { section: '5 — La Charia : un concept souvent déformé' },
+      'Le mot « Charia » (شَرِيعَة) signifie littéralement « la voie », « le chemin vers la source d\'eau ». Elle englobe l\'ensemble des principes qui guident la vie du musulman.',
+      'La Charia n\'est pas un code pénal figé. Elle repose sur 5 objectifs fondamentaux (Maqasid) :',
+      { list: ['Préserver la religion', 'Préserver la vie', 'Préserver la raison', 'Préserver la descendance', 'Préserver les biens'] },
+      'La grande majorité de la Charia concerne la prière, le jeûne, l\'aumône, les bonnes relations et l\'éthique — et non les châtiments corporels souvent mis en avant par les médias.',
+
+      { section: '6 — Islam, Iman, Ihsan : les trois dimensions' },
+      'Le célèbre Hadith de Jibril distingue trois niveaux de la religion :',
+      { subtitle: 'Islam (la pratique extérieure)' },
+      'Les actes visibles : les 5 piliers (Chahada, prière, aumône, jeûne, pèlerinage).',
+      { subtitle: 'Iman (la foi intérieure)' },
+      'Les croyances du cœur : croire en Dieu, les anges, les livres, les prophètes, le Jour Dernier et le destin (Qadar).',
+      { subtitle: 'Ihsan (l\'excellence)' },
+      { quote: '« Adorer Allah comme si tu Le voyais, car si tu ne Le vois pas, Lui te voit. » — Hadith de Jibril (Muslim)' },
+      'L\'Ihsan représente le sommet de la spiritualité : vivre chaque instant avec la conscience de la présence divine.',
+
+      { section: '7 — Le voile, la Sunnah et les traditions culturelles' },
+      'Il est important de distinguer ce qui relève de l\'Islam (textes du Coran et de la Sunnah) et ce qui relève des traditions culturelles locales :',
+      { list: ['Le voile (Hijab) est mentionné dans le Coran, mais il existait déjà dans les traditions judéo-chrétiennes', 'Certaines pratiques attribuées à l\'Islam sont en réalité des coutumes régionales (mariages forcés, crimes d\'honneur) que l\'Islam condamne', 'La Sunnah elle-même distingue les actes d\'adoration (obligatoires) des habitudes culturelles arabes du Prophète'] },
+      'Comprendre cette distinction permet d\'éviter de confondre religion et culture.'
     ],
     questions: [
       {
@@ -476,10 +685,47 @@ export const HISTORY_THEMES = [
     title: 'Valeurs et Comportement',
     description: 'L\'éthique et le bon caractère dans l\'Islam.',
     lesson: [
-      'Le Prophète Muhammad (ﷺ) a dit : "J\'ai été envoyé pour parfaire les nobles caractères." L\'Islam accorde une importance capitale au comportement (Akhlaq).',
-      'La véracité (Sidq) est l\'une des qualités les plus valorisées. Le Prophète était surnommé "Al-Amin" (le digne de confiance) avant même la Révélation.',
-      'Le respect des parents est une obligation juste après l\'adoration d\'Allah. Le Coran dit : "Ton Seigneur a décrété que vous n\'adoriez que Lui et que vous soyez bienfaisants envers vos parents."',
-      'La générosité, la patience (Sabr), la gratitude (Shukr) et la douceur sont des vertus constamment encouragées dans le Coran et la Sunnah.'
+      { section: '1 — L\'éthique au cœur de l\'Islam' },
+      'L\'Islam ne se limite pas aux actes rituels (prière, jeûne, pèlerinage). Le comportement moral (Akhlaq - أَخْلَاق) occupe une place centrale, au point que le Prophète (ﷺ) a résumé sa mission ainsi :',
+      { quote: '« J\'ai été envoyé pour parfaire les nobles caractères. » — Hadith rapporté par Al-Bukhari dans Al-Adab Al-Mufrad' },
+      'Dans la vision islamique, la piété sans bon caractère est incomplète, et le bon caractère sans piété manque de fondement. Les deux sont indissociables.',
+
+      { section: '2 — La véracité (As-Sidq) et l\'honnêteté (Al-Amana)' },
+      'La véracité est l\'une des qualités les plus valorisées en Islam. Le Prophète (ﷺ) était surnommé « Al-Amin » (le digne de confiance) et « As-Sadiq » (le véridique) bien avant de recevoir la Révélation. Même ses ennemis lui confiaient leurs biens en dépôt.',
+      { quote: '« La véracité guide vers la piété, et la piété guide vers le Paradis. L\'homme ne cesse de dire la vérité jusqu\'à être inscrit auprès d\'Allah comme véridique. » — Sahih Muslim' },
+      'Le mensonge, au contraire, est considéré comme l\'un des signes de l\'hypocrisie. Le Prophète a identifié trois signes de l\'hypocrite :',
+      { list: ['Quand il parle, il ment', 'Quand il promet, il ne tient pas sa promesse', 'Quand on lui fait confiance, il trahit'] },
+
+      { section: '3 — Le respect des parents (Birr al-Walidayn)' },
+      'Le respect et la bienfaisance envers les parents est placé dans le Coran immédiatement après l\'adoration de Dieu :',
+      { quote: '« Ton Seigneur a décrété que vous n\'adoriez que Lui et que vous soyez bienfaisants envers vos parents. Si l\'un d\'eux ou tous deux atteignent la vieillesse auprès de toi, alors ne leur dis point "Fi !" et ne les brusque pas, mais adresse-leur des paroles respectueuses. » — Coran 17:23-24' },
+      'Le Prophète a enseigné que la mère mérite trois fois plus de dévouement que le père. Un homme vint lui demander : « Qui mérite le plus ma bonne compagnie ? » Il répondit : « Ta mère. » L\'homme demanda encore deux fois, et trois fois le Prophète répondit « Ta mère », avant de dire « Puis ton père. »',
+      { highlight: 'Un homme vint demander au Prophète la permission de partir au Jihad. Le Prophète lui demanda : « Tes parents sont-ils vivants ? » L\'homme répondit oui. Le Prophète dit : « Alors ton Jihad est auprès d\'eux. » (Bukhari)' },
+
+      { section: '4 — La patience (As-Sabr) et la gratitude (Ash-Shukr)' },
+      'La patience (Sabr - صَبْر) est mentionnée plus de 90 fois dans le Coran. Elle se manifeste sous trois formes :',
+      { list: ['Patience face aux épreuves et aux difficultés de la vie', 'Patience dans l\'obéissance à Dieu (maintenir ses obligations)', 'Patience face aux tentations (résister aux péchés)'] },
+      { quote: '« En vérité, Allah est avec les patients. » — Coran 2:153' },
+      'La gratitude (Shukr - شُكْر) est son complément : remercier Dieu dans les moments de facilité comme dans les épreuves. Le Prophète (ﷺ) a dit : « L\'affaire du croyant est étonnante : tout est un bien pour lui. S\'il lui arrive un bonheur, il remercie et c\'est un bien. S\'il lui arrive un malheur, il patiente et c\'est un bien. »',
+
+      { section: '5 — La générosité et la solidarité' },
+      'L\'Islam encourage fortement la générosité sous toutes ses formes :',
+      { list: ['La Zakat : l\'aumône obligatoire (2,5% de l\'épargne)', 'La Sadaqa : l\'aumône volontaire, qui inclut même un sourire ou une bonne parole', 'Le Waqf : la donation pieuse (terrain, bâtiment, puits) dont les bénéfices profitent à la communauté', 'Nourrir les affamés, aider les veuves et les orphelins'] },
+      'Le Prophète (ﷺ) était décrit comme « plus généreux que le vent porteur de pluie ». Il ne refusait jamais une demande et donnait parfois tout ce qu\'il possédait.',
+      { highlight: 'Le Prophète a dit : « Celui qui s\'occupe de la veuve et du pauvre est comme celui qui combat dans le sentier d\'Allah, ou comme celui qui prie toute la nuit et jeûne tout le jour. » (Bukhari)' },
+
+      { section: '6 — La douceur, la miséricorde et le pardon' },
+      'Le Prophète (ﷺ) était caractérisé par une douceur exceptionnelle :',
+      { quote: '« C\'est par une miséricorde d\'Allah que tu as été doux envers eux. Si tu avais été rude et dur de cœur, ils se seraient dispersés autour de toi. Pardonne-leur. » — Coran 3:159' },
+      'Lors de la conquête de La Mecque, après 20 ans de persécution, le Prophète a pardonné à tous ses anciens ennemis en disant : « Allez, vous êtes libres. » C\'est l\'un des plus grands exemples de pardon de l\'Histoire.',
+      'Le pardon n\'est pas une faiblesse dans l\'Islam, c\'est une force. Le Coran dit : « Celui qui pardonne et se réconcilie, sa récompense incombe à Allah. » (Coran 42:40)',
+
+      { section: '7 — Le bon voisinage et les droits d\'autrui' },
+      'Le Prophète (ﷺ) a insisté sur les droits des voisins avec une force remarquable :',
+      { quote: '« Jibril n\'a cessé de me recommander le voisin, au point que j\'ai cru qu\'il allait en faire un héritier. » — Bukhari et Muslim' },
+      'Ces droits s\'appliquent à tout voisin, quelle que soit sa religion ou son origine. Le Prophète a également enseigné :',
+      { list: ['Ne pas nuire à son voisin', 'Partager sa nourriture avec lui', 'Ne pas manger à satiété quand le voisin a faim', 'Supporter ses défauts avec patience'] },
+      'Plus largement, l\'Islam enseigne que chaque personne a des droits : le chemin a un droit (ne pas obstruer), l\'animal a un droit (ne pas maltraiter), même l\'environnement a un droit (ne pas gaspiller l\'eau ni détruire la nature).'
     ],
     questions: [
       {
@@ -569,10 +815,50 @@ export const HISTORY_THEMES = [
     title: 'Sciences et Civilisation',
     description: 'La contribution de la civilisation islamique aux sciences.',
     lesson: [
-      'L\'âge d\'or islamique (VIIIe-XIVe siècle) a vu d\'immenses avancées en mathématiques, astronomie, médecine, chimie et philosophie.',
-      'Le mot "algèbre" vient de l\'arabe "Al-Jabr", titre du livre du mathématicien Al-Khwarizmi. Le mot "algorithme" vient aussi de son nom !',
-      'Ibn Sina (Avicenne) a écrit "Le Canon de la médecine", référence médicale en Europe pendant 600 ans.',
-      'Le Coran lui-même encourage la recherche du savoir : "Lis, au nom de ton Seigneur qui a créé" fut la toute première révélation.'
+      { section: '1 — L\'Islam et la quête du savoir' },
+      'L\'Islam a placé le savoir au sommet de ses valeurs dès la première Révélation. Le tout premier mot révélé au Prophète (ﷺ) fut « Iqra ! » (Lis !) — un commandement d\'apprendre et de chercher la connaissance.',
+      { quote: '« Cherchez le savoir, même jusqu\'en Chine. » — Hadith souvent cité, montrant l\'importance accordée à la recherche du savoir, quel que soit l\'effort nécessaire.' },
+      'Le Coran lui-même interroge : « Sont-ils égaux, ceux qui savent et ceux qui ne savent pas ? » (39:9). Le Prophète a également dit : « Celui qui prend un chemin pour chercher le savoir, Allah lui facilite un chemin vers le Paradis. »',
+      { highlight: 'L\'Islam ne fait pas de distinction entre savoir religieux et savoir profane. Les sciences de la nature, les mathématiques, la médecine et la philosophie sont toutes considérées comme des voies vers la connaissance de Dieu à travers Sa création.' },
+
+      { section: '2 — L\'Âge d\'Or islamique (VIIIe-XIVe siècle)' },
+      'Pendant que l\'Europe traversait le Moyen-Âge, le monde musulman connaissait un extraordinaire essor scientifique et culturel. De Bagdad à Cordoue, de Samarcande au Caire, des savants musulmans ont fait des découvertes qui ont changé le cours de l\'Histoire.',
+      { subtitle: 'Les Maisons de la Sagesse (Bayt al-Hikma)' },
+      'Fondées à Bagdad sous le califat abbasside (IXe siècle), ces institutions étaient de véritables centres de recherche pluridisciplinaires. On y traduisait les œuvres grecques, persanes, indiennes et chinoises en arabe, et on y menait des recherches originales.',
+      'Ces centres réunissaient des savants de toutes confessions — musulmans, chrétiens, juifs — travaillant ensemble dans un esprit de collaboration intellectuelle.',
+
+      { section: '3 — Les mathématiques : Al-Jabr et les algorithmes' },
+      'La contribution des savants musulmans aux mathématiques est considérable :',
+      { subtitle: 'Al-Khwarizmi (780-850)' },
+      'Considéré comme le père de l\'algèbre, il a écrit « Al-Kitab al-Mukhtasar fi Hisab al-Jabr wal-Muqabala » (Abrégé du calcul par la restauration et la comparaison). Le mot « algèbre » vient directement de « al-Jabr » dans ce titre.',
+      { highlight: 'Le mot « algorithme » dérive du nom latinisé d\'Al-Khwarizmi (Algoritmi). Chaque fois que vous utilisez un algorithme informatique, vous rendez hommage à ce savant musulman du IXe siècle !' },
+      { subtitle: 'Les chiffres arabes' },
+      'Les chiffres que le monde entier utilise (1, 2, 3, 4...) sont appelés « chiffres arabes » car ce sont les savants arabes qui les ont transmis à l\'Europe. Le système décimal positionnel (incluant le zéro, emprunté aux Indiens) a révolutionné le calcul.',
+
+      { section: '4 — La médecine : des pionniers visionnaires' },
+      { subtitle: 'Ibn Sina / Avicenne (980-1037)' },
+      'Médecin et philosophe persan, il a écrit « Al-Qanun fi at-Tibb » (Le Canon de la médecine), une encyclopédie médicale de 5 volumes qui fut la référence en Europe pendant plus de 600 ans. Il y décrit les maladies contagieuses, les quarantaines et les essais cliniques.',
+      { subtitle: 'Al-Razi / Rhazès (865-925)' },
+      'Il fut le premier à distinguer la variole de la rougeole, et il a écrit « Al-Hawi » (Le Continens), une encyclopédie médicale de 23 volumes.',
+      { subtitle: 'Al-Zahrawi / Abulcasis (936-1013)' },
+      'Chirurgien d\'Al-Andalus (Espagne musulmane), il a inventé plus de 200 instruments chirurgicaux et écrit « Al-Tasrif », une encyclopédie de 30 volumes. Il est considéré comme le père de la chirurgie moderne.',
+      { list: ['Il a inventé le fil de suture résorbable (en catgut)', 'Il a décrit des opérations de la cataracte et des césariennes', 'Ses instruments sont les ancêtres de ceux utilisés aujourd\'hui'] },
+
+      { section: '5 — L\'optique et la physique' },
+      { subtitle: 'Ibn Al-Haytham / Alhazen (965-1040)' },
+      'Considéré comme le père de l\'optique moderne, il a révolutionné la compréhension de la vision et de la lumière. Contrairement à la théorie grecque d\'Aristote (l\'œil émet des rayons), Ibn Al-Haytham a prouvé que c\'est la lumière qui entre dans l\'œil.',
+      'Il a inventé la chambre noire (camera obscura), ancêtre de l\'appareil photo, et sa méthode scientifique basée sur l\'expérimentation a été adoptée bien avant la Renaissance européenne.',
+      { quote: '« Le chercheur de vérité n\'est pas celui qui étudie les écrits des anciens et suit sa nature crédule, mais celui qui doute de ce qu\'il en tire et questionne ce qu\'il comprend. » — Ibn Al-Haytham' },
+
+      { section: '6 — L\'astronomie et la géographie' },
+      'Les savants musulmans ont cartographié le ciel et la Terre avec une précision remarquable :',
+      { list: ['Al-Battani a calculé l\'année solaire avec une précision de 2 minutes', 'Al-Idrisi a créé en 1154 la plus détaillée carte du monde de l\'époque (la Tabula Rogeriana)', 'Les astrolabes perfectionnés par les savants musulmans servaient à déterminer l\'heure, la direction de la prière (Qibla) et les positions des étoiles', 'Ibn Majid, navigateur arabe, a guidé Vasco de Gama à travers l\'Océan Indien'] },
+      'L\'astronomie était encouragée par la nécessité religieuse de déterminer les heures de prière, la direction de La Mecque et le début des mois lunaires.',
+
+      { section: '7 — L\'héritage et la transmission à l\'Europe' },
+      'L\'Andalousie (Espagne musulmane, 711-1492) a été le pont principal par lequel le savoir arabo-musulman a atteint l\'Europe :',
+      { list: ['L\'Université d\'Al-Qarawiyyin à Fès (fondée en 859 par Fatima Al-Fihri) est la plus ancienne université au monde encore en activité', 'Des étudiants européens venaient étudier à Cordoue, Tolède et Grenade', 'De nombreux mots scientifiques français/anglais viennent de l\'arabe : algèbre, algorithme, alchimie, almanach, zénith, nadir, azimut'] },
+      { highlight: 'La Renaissance européenne a été en grande partie rendue possible par la traduction des œuvres arabes en latin, notamment à Tolède (XIIe-XIIIe siècle). Les savants musulmans ont préservé et enrichi l\'héritage grec avant de le transmettre à l\'Europe.' }
     ],
     questions: [
       {
