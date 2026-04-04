@@ -1,6 +1,6 @@
 import { el, render, createTopBar } from '../ui/renderer.js';
 import { PARTICLES, PRONOUNS, QURANIC_WORDS, ROOT_FAMILIES, VOCABULARY_LEVEL_EXPLANATION, VOCABULARY_CATEGORY_EXPLANATIONS } from '../data/vocabulary.js';
-import { ExerciseEngine, shuffle, pickRandom, buildChoices } from '../engine/exercise-engine.js';
+import { ExerciseEngine, shuffle, pickRandom, buildChoices } from '../engine/exercise-engine.js?v=2';
 import { renderQuiz } from '../engine/quiz.js';
 import { renderFlashcard } from '../engine/flashcard.js';
 import { renderMatching } from '../engine/matching.js';

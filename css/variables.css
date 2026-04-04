@@ -2,6 +2,7 @@
   /* Colors — Light theme (défaut) */
   --color-bg: #F5F0EB;
   --color-surface: #FFFFFF;
+  --color-bg-elevated: #F0F4F8;
   --color-border: rgba(0,0,0,0.1);
   --color-border-input: #E0E0E0;
   --color-text: #2D2D2D;
@@ -84,6 +85,7 @@
 [data-theme="dark"] {
   --color-bg: #1A1A2E;
   --color-surface: #16213E;
+  --color-bg-elevated: #283759;
   --color-border: rgba(255,255,255,0.1);
   --color-border-input: #3A4A6B;
   --color-text: #E8E8F0;

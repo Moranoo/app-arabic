@@ -1,5 +1,5 @@
-import { el, render, icons } from '../ui/renderer.js';
-import { CURRICULUM } from '../data/curriculum.js';
+import { el, render, icons } from '../ui/renderer.js?v=3';
+import { CURRICULUM } from '../data/curriculum.js?v=5';
 import { toggleTheme, isDark } from '../theme.js';
 import { getLevelProgress } from '../progress.js';
 
@@ -44,14 +44,14 @@ function renderMentionsLegales() {
 
     <h3 style="font-size:0.9rem;font-weight:700;color:var(--color-primary);margin:0.75rem 0 0.25rem">Éditeur</h3>
     <p style="font-size:0.85rem;line-height:1.6;color:var(--color-text)">
-      Ce site est édité à titre personnel par <strong>Mourad</strong>.<br>
+      Ce site est édité à titre personnel par <strong><a href="https://github.com/Moranoo" target="_blank" rel="noopener noreferrer" style="color:var(--color-primary);text-decoration:none;">Mourad</a></strong>.<br>
       Hébergement : <strong>GitHub Pages</strong> — GitHub, Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, USA.
     </p>
 
     <h3 style="font-size:0.9rem;font-weight:700;color:var(--color-primary);margin:0.75rem 0 0.25rem">Propriété intellectuelle</h3>
     <p style="font-size:0.85rem;line-height:1.6;color:var(--color-text)">
       L'ensemble du contenu de ce site (code source, textes, données pédagogiques, structure et organisation) constitue une œuvre originale protégée par le droit d'auteur.<br>
-      © 2025 Mourad — Apprenons l'Arabe Coranique. Tous droits réservés.<br>
+      © 2026 <a href="https://github.com/Moranoo" target="_blank" rel="noopener noreferrer" style="color:var(--color-text);text-decoration:underline;">Mourad</a> — Apprenons l'Arabe Coranique. Tous droits réservés.<br>
       Toute reproduction, représentation ou diffusion, même partielle, sans autorisation écrite préalable est interdite.
     </p>
 
@@ -147,7 +147,11 @@ export function renderLevelSelect(container, levels, router) {
       lineHeight: '1.8'
     }
   },
-    el('p', {}, '© 2025 Mourad — Apprenons l\'Arabe Coranique'),
+    el('p', {}, 
+      '© 2026 ', 
+      el('a', { href: 'https://github.com/Moranoo', target: '_blank', rel: 'noopener noreferrer', style: { color: 'inherit', textDecoration: 'underline' } }, 'Mourad'), 
+      ' — Apprenons l\'Arabe Coranique'
+    ),
     el('p', {}, 'Tous droits réservés · Œuvre originale'),
     el('button', {
       style: {

@@ -1,6 +1,6 @@
 import { el, render, createTopBar } from '../ui/renderer.js';
 import { HISTORY_THEMES } from '../data/history-quiz.js';
-import { ExerciseEngine, shuffle, buildChoices } from '../engine/exercise-engine.js';
+import { ExerciseEngine, shuffle, buildChoices } from '../engine/exercise-engine.js?v=2';
 import { renderQuizWithExplanation } from '../engine/quiz-explanation.js';
 
 export function renderHistoryQuizLevel(container, level, mode, router) {

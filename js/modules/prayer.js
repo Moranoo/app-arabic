@@ -1,6 +1,6 @@
 import { el, render, createTopBar } from '../ui/renderer.js';
 import { PRAYER_STEPS, COMMON_DUAS, QURAN_VERSES } from '../data/prayer.js?v=4';
-import { ExerciseEngine, shuffle, pickRandom, buildChoices } from '../engine/exercise-engine.js';
+import { ExerciseEngine, shuffle, pickRandom, buildChoices } from '../engine/exercise-engine.js?v=2';
 import { renderQuiz } from '../engine/quiz.js';
 import { playArabicSound } from '../engine/audio-player.js';
 
@@ -101,7 +101,7 @@ function renderLesson(container, level) {
         if (hasMultipleAudios && verse.audioFiles.length > 1) {
             reciterSelect = el('select', {
                 className: 'select-input',
-                style: { width: '100%', marginBottom: 'var(--space-sm)', padding: '8px', borderRadius: '4px', border: '1px solid var(--color-border)', backgroundColor: '#fff', fontSize: '0.9rem', cursor: 'pointer' },
+                style: { width: '100%', marginBottom: 'var(--space-sm)', padding: '8px', borderRadius: '4px', border: '1px solid var(--color-border)', backgroundColor: 'var(--color-surface)', color: 'var(--color-text)', fontSize: '0.9rem', cursor: 'pointer' },
                 onChange: (e) => { 
                   audioEl.src = e.target.value; 
                   audioEl.play();

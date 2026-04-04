@@ -1,7 +1,7 @@
 // Vocabulary Level 3 : Racines et derivation
 import { el, render, createTopBar } from '../ui/renderer.js';
 import { ROOT_FAMILIES, QURANIC_WORDS, VOCABULARY_CATEGORY_EXPLANATIONS } from '../data/vocabulary.js';
-import { ExerciseEngine, shuffle, pickRandom, buildChoices } from '../engine/exercise-engine.js';
+import { ExerciseEngine, shuffle, pickRandom, buildChoices } from '../engine/exercise-engine.js?v=2';
 import { renderQuiz } from '../engine/quiz.js';
 import { renderMatching } from '../engine/matching.js';
 import { playArabicSound } from '../engine/audio-player.js';
@@ -59,7 +59,7 @@ function renderLesson(container, level) {
           }, 'Prenons un exemple concret. La racine ك-ت-ب (k-t-b) porte l\'idee d\'"ecrire". A partir de ces 3 lettres, on forme :'),
           el('div', {
             style: {
-              background: 'var(--color-bg-elevated, #f5f5f5)',
+              background: 'var(--color-bg-elevated)',
               borderRadius: 'var(--radius-sm)',
               padding: 'var(--space-md)',
               marginBottom: 'var(--space-md)'
@@ -74,9 +74,9 @@ function renderLesson(container, level) {
                 el('div', {
                   style: {
                     padding: 'var(--space-xs) var(--space-sm)',
-                    background: 'white',
+                    background: 'var(--color-surface)',
                     borderRadius: 'var(--radius-sm)',
-                    border: '1px solid var(--color-border, #e0e0e0)',
+                    border: '1px solid var(--color-border)',
                     fontSize: 'var(--font-size-sm)'
                   }
                 }, item)

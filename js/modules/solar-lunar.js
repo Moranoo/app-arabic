@@ -1,7 +1,7 @@
 import { el, render, createTopBar } from '../ui/renderer.js';
 import { SOLAR_LETTERS, LUNAR_LETTERS, AL_RULES, AL_WORDS, SOLAR_LUNAR_LEVEL_EXPLANATION, SOLAR_LUNAR_EXPLANATIONS } from '../data/solar-lunar.js';
 import { createExplanationCard } from '../ui/explanation.js';
-import { ExerciseEngine, shuffle, pickRandom, buildChoices } from '../engine/exercise-engine.js';
+import { ExerciseEngine, shuffle, pickRandom, buildChoices } from '../engine/exercise-engine.js?v=2';
 import { renderQuiz } from '../engine/quiz.js';
 
 export function renderSolarLunarLevel(container, level, mode, router) {

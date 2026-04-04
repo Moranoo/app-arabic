@@ -1,7 +1,7 @@
 // Vocabulary Level 1 : Mots-outils (Particules + Pronoms)
 import { el, render, createTopBar } from '../ui/renderer.js';
 import { PARTICLES, PRONOUNS, VOCABULARY_CATEGORY_EXPLANATIONS } from '../data/vocabulary.js';
-import { ExerciseEngine, shuffle, pickRandom, buildChoices } from '../engine/exercise-engine.js';
+import { ExerciseEngine, shuffle, pickRandom, buildChoices } from '../engine/exercise-engine.js?v=2';
 import { renderQuiz } from '../engine/quiz.js';
 import { renderMatching } from '../engine/matching.js';
 import { playArabicSound } from '../engine/audio-player.js';

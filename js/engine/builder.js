@@ -1,5 +1,5 @@
 import { el } from '../ui/renderer.js';
-import { shuffle } from './exercise-engine.js';
+import { shuffle } from './exercise-engine.js?v=2';
 
 /**
  * Render a builder exercise (tap words/letters in the correct order)

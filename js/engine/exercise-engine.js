@@ -1,4 +1,4 @@
-import { el, render, icons, createTopBar } from '../ui/renderer.js';
+import { el, render, icons, createTopBar } from '../ui/renderer.js?v=3';
 import { saveLevelProgress } from '../progress.js';
 
 /**

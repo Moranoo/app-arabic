@@ -1,19 +1,19 @@
 import { Router } from './router.js?v=2';
-import { render, el } from './ui/renderer.js?v=2';
-import { renderLevelSelect } from './modules/level-select.js?v=2';
-import { renderAlphabetLevel } from './modules/alphabet.js?v=2';
-import { renderLetterFormsLevel } from './modules/letter-forms.js?v=2';
-import { renderVowelsLevel } from './modules/vowels.js?v=2';
-import { renderSolarLunarLevel } from './modules/solar-lunar.js?v=2';
-import { renderReadingLevel } from './modules/reading.js?v=2';
-import { renderTajwidLevel } from './modules/tajwid.js?v=2';
-import { renderVocabulary1Level } from './modules/vocabulary-1.js?v=1';
-import { renderVocabulary2Level } from './modules/vocabulary-2.js?v=1';
-import { renderVocabulary3Level } from './modules/vocabulary-3.js?v=1';
-import { renderGrammarLevel } from './modules/grammar.js?v=2';
-import { renderPrayerLevel } from './modules/prayer.js?v=8';
-import { renderHistoryQuizLevel } from './modules/history-quiz.js?v=2';
-import { CURRICULUM } from './data/curriculum.js?v=4';
+import { render, el } from './ui/renderer.js?v=3';
+import { renderLevelSelect } from './modules/level-select.js?v=3';
+import { renderAlphabetLevel } from './modules/alphabet.js?v=3';
+import { renderLetterFormsLevel } from './modules/letter-forms.js?v=3';
+import { renderVowelsLevel } from './modules/vowels.js?v=3';
+import { renderSolarLunarLevel } from './modules/solar-lunar.js?v=3';
+import { renderReadingLevel } from './modules/reading.js?v=3';
+import { renderTajwidLevel } from './modules/tajwid.js?v=3';
+import { renderVocabulary1Level } from './modules/vocabulary-1.js?v=2';
+import { renderVocabulary2Level } from './modules/vocabulary-2.js?v=2';
+import { renderVocabulary3Level } from './modules/vocabulary-3.js?v=2';
+import { renderGrammarLevel } from './modules/grammar.js?v=3';
+import { renderPrayerLevel } from './modules/prayer.js?v=9';
+import { renderHistoryQuizLevel } from './modules/history-quiz.js?v=3';
+import { CURRICULUM } from './data/curriculum.js?v=5';
 
 // Niveaux issus du curriculum global
 export const LEVELS = CURRICULUM.levels.filter(level => level.enabled !== false);
