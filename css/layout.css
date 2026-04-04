@@ -4,10 +4,13 @@ body {
   color: var(--color-text);
   font-size: var(--font-size-md);
   overflow-x: hidden;
+  /* Transition douce pour le changement de thème */
+  transition: background-color var(--transition-normal), color var(--transition-normal);
 }
 
 #app {
   min-height: 100vh;
+  min-height: 100svh;
   max-width: var(--max-width);
   margin: 0 auto;
   position: relative;
@@ -17,14 +20,16 @@ body {
 .top-bar {
   display: flex;
   align-items: center;
-  height: var(--top-bar-height);
-  padding: 0 var(--space-md);
+  height: calc(var(--top-bar-height) + env(safe-area-inset-top, 0px));
+  padding: env(safe-area-inset-top, 0px) var(--space-md) 0;
   background: var(--color-surface);
   box-shadow: var(--shadow-sm);
   position: sticky;
   top: 0;
   z-index: 100;
   gap: var(--space-sm);
+  /* Transition thème */
+  transition: background-color var(--transition-normal);
 }
 
 .top-bar__back {
@@ -106,6 +111,7 @@ body {
 /* Exercise view */
 .exercise-view {
   min-height: 100vh;
+  min-height: 100svh;
 }
 
 .exercise__display--name {
@@ -119,7 +125,10 @@ body {
 /* Summary view */
 .summary-view {
   min-height: 100vh;
+  min-height: 100svh;
   background: var(--color-surface);
+  /* Ajout padding bas pour le bouton home d'iPhone */
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 /* Responsive */

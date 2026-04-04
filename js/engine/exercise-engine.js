@@ -1,4 +1,5 @@
 import { el, render, icons, createTopBar } from '../ui/renderer.js';
+import { saveLevelProgress } from '../progress.js';
 
 /**
  * Fisher-Yates shuffle
@@ -134,6 +135,11 @@ export class ExerciseEngine {
     let starCount = 1;
     if (percentage >= 80) starCount = 3;
     else if (percentage >= 50) starCount = 2;
+
+    // Sauvegarder la progression
+    if (this.levelId) {
+      saveLevelProgress(this.levelId, this.score, this.totalQuestions);
+    }
 
     const starsEl = el('div', { className: 'stars' },
       ...[1, 2, 3].map(i => {

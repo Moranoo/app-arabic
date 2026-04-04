@@ -1,26 +1,119 @@
 import { el, render, icons } from '../ui/renderer.js';
 import { CURRICULUM } from '../data/curriculum.js';
+import { toggleTheme, isDark } from '../theme.js';
+import { getLevelProgress } from '../progress.js';
+
+function renderStarsBadge(levelId) {
+  const p = getLevelProgress(levelId);
+  if (!p) return null;
+  const starChar = p.stars === 3 ? '★★★' : p.stars === 2 ? '★★☆' : '★☆☆';
+  const color = p.stars === 3 ? '#FFD700' : p.stars === 2 ? '#4A90D9' : '#9A9AB0';
+  return el('span', {
+    style: {
+      fontSize: '0.75rem',
+      color,
+      marginLeft: '4px',
+      letterSpacing: '1px',
+      flexShrink: '0'
+    }
+  }, starChar);
+}
+
+function renderThemeToggle() {
+  const dark = isDark();
+  const btn = el('button', {
+    className: 'top-bar__action',
+    'aria-label': dark ? 'Passer en mode clair' : 'Passer en mode sombre',
+    html: dark ? icons.sun : icons.moon,
+    style: { cursor: 'pointer', color: 'var(--color-text-light)' }
+  });
+  btn.addEventListener('click', () => {
+    const next = toggleTheme();
+    btn.innerHTML = next === 'dark' ? icons.sun : icons.moon;
+    btn.setAttribute('aria-label', next === 'dark' ? 'Passer en mode clair' : 'Passer en mode sombre');
+  });
+  return btn;
+}
+
+function renderMentionsLegales() {
+  const overlay = el('div', { className: 'overlay', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Mentions légales' });
+  const modal = el('div', { className: 'modal', style: { textAlign: 'left', maxWidth: '480px', maxHeight: '80vh', overflowY: 'auto' } });
+
+  modal.innerHTML = `
+    <h2 style="font-size:1.25rem;font-weight:700;margin-bottom:1rem;text-align:center">Mentions légales</h2>
+
+    <h3 style="font-size:0.9rem;font-weight:700;color:var(--color-primary);margin:0.75rem 0 0.25rem">Éditeur</h3>
+    <p style="font-size:0.85rem;line-height:1.6;color:var(--color-text)">
+      Ce site est édité à titre personnel par <strong>Mourad</strong>.<br>
+      Hébergement : <strong>GitHub Pages</strong> — GitHub, Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, USA.
+    </p>
+
+    <h3 style="font-size:0.9rem;font-weight:700;color:var(--color-primary);margin:0.75rem 0 0.25rem">Propriété intellectuelle</h3>
+    <p style="font-size:0.85rem;line-height:1.6;color:var(--color-text)">
+      L'ensemble du contenu de ce site (code source, textes, données pédagogiques, structure et organisation) constitue une œuvre originale protégée par le droit d'auteur.<br>
+      © 2025 Mourad — Apprenons l'Arabe Coranique. Tous droits réservés.<br>
+      Toute reproduction, représentation ou diffusion, même partielle, sans autorisation écrite préalable est interdite.
+    </p>
+
+    <h3 style="font-size:0.9rem;font-weight:700;color:var(--color-primary);margin:0.75rem 0 0.25rem">Données personnelles &amp; RGPD</h3>
+    <p style="font-size:0.85rem;line-height:1.6;color:var(--color-text)">
+      Ce site <strong>ne collecte aucune donnée personnelle</strong>. Aucun cookie n'est déposé. Aucun traceur analytics n'est utilisé. Aucun appel réseau vers un serveur tiers n'est effectué lors de la navigation.<br>
+      Les seules données stockées le sont localement dans votre navigateur (<code>localStorage</code>) : préférence de thème (clair/sombre) et progression dans les exercices. Ces données ne quittent jamais votre appareil.
+    </p>
+
+    <h3 style="font-size:0.9rem;font-weight:700;color:var(--color-primary);margin:0.75rem 0 0.25rem">Polices de caractères</h3>
+    <p style="font-size:0.85rem;line-height:1.6;color:var(--color-text)">
+      Les polices utilisées (Inter, Amiri, Noto Naskh Arabic) sont auto-hébergées et distribuées sous licence OFL (SIL Open Font License). Aucun appel vers Google Fonts ou tout autre CDN tiers n'est effectué.
+    </p>
+
+    <h3 style="font-size:0.9rem;font-weight:700;color:var(--color-primary);margin:0.75rem 0 0.25rem">Limitation de responsabilité</h3>
+    <p style="font-size:0.85rem;line-height:1.6;color:var(--color-text)">
+      Le contenu de ce site est fourni à titre éducatif et informatif. L'éditeur ne saurait être tenu responsable des erreurs ou omissions dans le contenu pédagogique, ni des dommages résultant de l'utilisation du site.
+    </p>
+  `;
+
+  const closeBtn = el('button', {
+    className: 'btn btn--primary',
+    style: { width: '100%', marginTop: '1rem' },
+    onClick: () => document.body.removeChild(overlay)
+  }, 'Fermer');
+
+  modal.appendChild(closeBtn);
+  overlay.appendChild(modal);
+
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) document.body.removeChild(overlay);
+  });
+
+  // Fermeture au clavier (Escape)
+  const onKeyDown = (e) => {
+    if (e.key === 'Escape') {
+      document.body.removeChild(overlay);
+      document.removeEventListener('keydown', onKeyDown);
+    }
+  };
+  document.addEventListener('keydown', onKeyDown);
+
+  return overlay;
+}
 
 export function renderLevelSelect(container, levels, router) {
-  // Group levels by stage
   const stages = CURRICULUM.stages || [];
-  
   const contentChildren = [];
-  
+
   stages.forEach(stage => {
     const stageLevels = levels.filter(l => l.stage === stage.id);
-    
+
     if (stageLevels.length > 0) {
-      // Add stage header
       contentChildren.push(
         el('div', { className: 'stage-header' },
           el('h2', { className: 'stage-header__title' }, stage.name),
           el('p', { className: 'stage-header__description' }, stage.description)
         )
       );
-      
-      // Add level cards for this stage
+
       const levelCards = stageLevels.map((level) => {
+        const starsBadge = renderStarsBadge(level.id);
         return el('div', {
           className: 'card card--interactive level-card',
           style: { '--level-color': level.color, '--level-color-light': level.color + '18' },
@@ -28,18 +121,59 @@ export function renderLevelSelect(container, levels, router) {
         },
           el('div', { className: 'level-card__icon' }, level.emoji),
           el('div', { className: 'level-card__body' },
-            el('div', { className: 'level-card__title' }, level.title),
+            el('div', { className: 'level-card__title', style: { display: 'flex', alignItems: 'center', gap: '4px', flexWrap: 'wrap' } },
+              level.title,
+              starsBadge
+            ),
             el('div', { className: 'level-card__subtitle' }, level.subtitle)
           ),
           el('div', { className: 'level-card__arrow', html: icons.arrow })
         );
       });
-      
+
       contentChildren.push(el('div', { className: 'level-list stagger-children' }, ...levelCards));
     }
   });
 
+  // Footer
+  const footer = el('footer', {
+    style: {
+      textAlign: 'center',
+      padding: 'var(--space-xl) var(--space-md) var(--space-lg)',
+      borderTop: '1px solid var(--color-border)',
+      marginTop: 'var(--space-xl)',
+      fontSize: 'var(--font-size-xs)',
+      color: 'var(--color-text-light)',
+      lineHeight: '1.8'
+    }
+  },
+    el('p', {}, '© 2025 Mourad — Apprenons l\'Arabe Coranique'),
+    el('p', {}, 'Tous droits réservés · Œuvre originale'),
+    el('button', {
+      style: {
+        background: 'none',
+        border: 'none',
+        color: 'var(--color-primary)',
+        fontSize: 'var(--font-size-xs)',
+        cursor: 'pointer',
+        textDecoration: 'underline',
+        padding: '0',
+        marginTop: '4px'
+      },
+      onClick: () => document.body.appendChild(renderMentionsLegales())
+    }, 'Mentions légales')
+  );
+
+  contentChildren.push(footer);
+
+  // Top bar maison (home n'a pas de back button)
+  const topBar = el('div', { className: 'top-bar' },
+    el('span', { className: 'top-bar__title', style: { paddingLeft: 'var(--space-xs)' } }, "Apprenons l'Arabe"),
+    renderThemeToggle()
+  );
+
   const view = el('div', { className: 'home' },
+    topBar,
     el('div', { className: 'hero' },
       el('div', { className: 'hero__arabic' }, '\u0628\u0650\u0633\u0652\u0645\u0650 \u0627\u0644\u0644\u0651\u064E\u0647\u0650'),
       el('h1', { className: 'hero__title' }, "Apprenons l'Arabe Coranique"),

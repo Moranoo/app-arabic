@@ -1,7 +1,9 @@
 :root {
-  /* Colors */
+  /* Colors — Light theme (défaut) */
   --color-bg: #F5F0EB;
   --color-surface: #FFFFFF;
+  --color-border: rgba(0,0,0,0.1);
+  --color-border-input: #E0E0E0;
   --color-text: #2D2D2D;
   --color-text-light: #6B6B6B;
   --color-text-inverse: #FFFFFF;
@@ -76,4 +78,26 @@
   /* Layout */
   --max-width: 600px;
   --top-bar-height: 56px;
+}
+
+/* Dark theme */
+[data-theme="dark"] {
+  --color-bg: #1A1A2E;
+  --color-surface: #16213E;
+  --color-border: rgba(255,255,255,0.1);
+  --color-border-input: #3A4A6B;
+  --color-text: #E8E8F0;
+  --color-text-light: #9A9AB0;
+  --color-text-inverse: #1A1A2E;
+  --color-primary: #6BA8E5;
+  --color-primary-dark: #4A90D9;
+  --color-success: #5DBF61;
+  --color-success-light: #1E3A20;
+  --color-error: #EF5350;
+  --color-error-light: #3A1515;
+  --color-warning: #FFB74D;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+  --shadow-card: 0 2px 8px rgba(0,0,0,0.4);
+  --shadow-elevated: 0 4px 16px rgba(0,0,0,0.5);
+  --shadow-button: 0 2px 4px rgba(0,0,0,0.4);
 }

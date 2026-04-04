@@ -7,10 +7,13 @@
 html {
   -webkit-text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
+  /* Empêche le rebond de défilement sur iOS */
+  overscroll-behavior: none;
 }
 
 body {
   min-height: 100vh;
+  min-height: 100svh; /* Correctif iOS Safari — exclut la barre d'adresse */
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
