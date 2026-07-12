@@ -1,7 +1,7 @@
 // Vocabulary Level 3 : Racines et derivation
 import { el, render, createTopBar } from '../ui/renderer.js';
 import { ROOT_FAMILIES, QURANIC_WORDS, VOCABULARY_CATEGORY_EXPLANATIONS } from '../data/vocabulary.js';
-import { ExerciseEngine, shuffle, pickRandom, buildChoices } from '../engine/exercise-engine.js?v=2';
+import { ExerciseEngine, shuffle, pickRandom, pickWithoutImmediateRepeat, buildChoices } from '../engine/exercise-engine.js?v=2';
 import { renderQuiz } from '../engine/quiz.js';
 import { renderMatching } from '../engine/matching.js';
 import { playArabicSound } from '../engine/audio-player.js';
@@ -234,7 +234,7 @@ function renderExercises(container, level) {
 function generateExercises(count) {
   const families = ROOT_FAMILIES.filter(f => f.words.length > 0);
   const allDerivedWords = families.flatMap(f => f.words.map(w => ({ ...w, root: f.root, rootMeaning: f.meaning })));
-  const selected = pickRandom(families, count);
+  const selected = pickWithoutImmediateRepeat(families, count);
   const exercises = [];
 
   for (let i = 0; i < selected.length; i++) {

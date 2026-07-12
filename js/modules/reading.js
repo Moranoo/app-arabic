@@ -1,6 +1,6 @@
 import { el, render, createTopBar } from '../ui/renderer.js';
 import { SYLLABLES, WORDS, SENTENCES } from '../data/reading.js';
-import { ExerciseEngine, shuffle, pickRandom, buildChoices } from '../engine/exercise-engine.js?v=2';
+import { ExerciseEngine, shuffle, pickRandom, pickWithoutImmediateRepeat, buildChoices } from '../engine/exercise-engine.js?v=2';
 import { renderQuiz } from '../engine/quiz.js';
 import { renderBuilder } from '../engine/builder.js';
 import { playArabicSound } from '../engine/audio-player.js';
@@ -110,19 +110,19 @@ function renderExercises(container, level) {
 function generateReadingExercises(count) {
   const exercises = [];
 
-  // Pre-select unique items to avoid repetition
-  const selectedSyllables = pickRandom(SYLLABLES, count);
-  const selectedWords = pickRandom(WORDS, count);
-  const selectedSentences = pickRandom(SENTENCES, count);
+  // Pre-select items so nothing repeats until the whole pool has been seen once
+  const selectedSyllables = pickWithoutImmediateRepeat(SYLLABLES, count);
+  const selectedWords = pickWithoutImmediateRepeat(WORDS, count);
+  const selectedSentences = pickWithoutImmediateRepeat(SENTENCES, count);
   const buildableWords = WORDS.filter(w => w.text.length >= 3 && w.text.length <= 6);
-  const selectedBuildable = pickRandom(buildableWords, count);
+  const selectedBuildable = pickWithoutImmediateRepeat(buildableWords, count);
 
   for (let i = 0; i < count; i++) {
     const type = i % 5;
 
     if (type === 0) {
       // Read syllable: show syllable, pick phonetic
-      const syllable = selectedSyllables[i % selectedSyllables.length];
+      const syllable = selectedSyllables[i];
       const distractorPool = SYLLABLES.filter(s => s.phonetic !== syllable.phonetic);
       const distractors = pickRandom(distractorPool, 3);
       const choices = buildChoices(syllable.phonetic, distractors.map(d => d.phonetic));
@@ -140,7 +140,7 @@ function generateReadingExercises(count) {
       });
     } else if (type === 1) {
       // Read word: show word, pick phonetic
-      const word = selectedWords[i % selectedWords.length];
+      const word = selectedWords[i];
       const distractorPool = WORDS.filter(w => w.phonetic !== word.phonetic);
       const distractors = pickRandom(distractorPool, 3);
       const choices = buildChoices(word.phonetic, distractors.map(d => d.phonetic));
@@ -158,7 +158,7 @@ function generateReadingExercises(count) {
       });
     } else if (type === 2) {
       // Read word: show phonetic, find the Arabic word
-      const word = selectedWords[i % selectedWords.length];
+      const word = selectedWords[i];
       const distractorPool = WORDS.filter(w => w.text !== word.text);
       const distractors = pickRandom(distractorPool, 3);
       const choices = buildChoices(word.text, distractors.map(d => d.text));
@@ -176,7 +176,7 @@ function generateReadingExercises(count) {
       });
     } else if (type === 3) {
       // Sentence: show sentence, pick the correct meaning
-      const sentence = selectedSentences[i % selectedSentences.length];
+      const sentence = selectedSentences[i];
       const distractorPool = SENTENCES.filter(s => s.meaning !== sentence.meaning);
       const distractors = pickRandom(distractorPool, 3);
       const choices = buildChoices(sentence.meaning, distractors.map(d => d.meaning));
@@ -194,7 +194,7 @@ function generateReadingExercises(count) {
       });
     } else {
       // Builder: Order syllables/letters to form the word
-      const word = selectedBuildable[i % selectedBuildable.length];
+      const word = selectedBuildable[i];
       
       const characters = Array.from(word.text);
       let parts = [];

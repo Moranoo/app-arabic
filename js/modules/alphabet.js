@@ -1,6 +1,6 @@
 import { el, render, createTopBar } from '../ui/renderer.js';
 import { LETTERS, LETTER_GROUPS, CONFUSION_SETS } from '../data/alphabet.js';
-import { ExerciseEngine, shuffle, pickRandom, generateDistractors, buildChoices } from '../engine/exercise-engine.js?v=2';
+import { ExerciseEngine, shuffle, pickRandom, pickWithoutImmediateRepeat, generateDistractors, buildChoices } from '../engine/exercise-engine.js?v=2';
 import { renderQuiz } from '../engine/quiz.js';
 import { playArabicSound } from '../engine/audio-player.js';
 
@@ -93,7 +93,7 @@ function renderExercises(container, level) {
 }
 
 function generateAlphabetExercises(count) {
-  const selectedLetters = pickRandom(LETTERS, count);
+  const selectedLetters = pickWithoutImmediateRepeat(LETTERS, count);
   const exercises = [];
 
   selectedLetters.forEach((letter, i) => {

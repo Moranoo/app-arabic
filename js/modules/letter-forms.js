@@ -1,6 +1,6 @@
 import { el, render, createTopBar } from '../ui/renderer.js';
 import { LETTERS, NON_CONNECTING } from '../data/alphabet.js';
-import { ExerciseEngine, shuffle, pickRandom, generateDistractors, buildChoices } from '../engine/exercise-engine.js?v=2';
+import { ExerciseEngine, shuffle, pickRandom, pickWithoutImmediateRepeat, generateDistractors, buildChoices } from '../engine/exercise-engine.js?v=2';
 import { renderQuiz } from '../engine/quiz.js';
 import { renderMatching } from '../engine/matching.js';
 
@@ -87,7 +87,7 @@ function renderExercises(container, level) {
 function generateFormExercises(count) {
   // Only use connectable letters (they have 4 distinct forms)
   const connectableLetters = LETTERS.filter(l => l.connectable);
-  const selectedLetters = pickRandom(connectableLetters, count);
+  const selectedLetters = pickWithoutImmediateRepeat(connectableLetters, count);
   const exercises = [];
   const positions = ['initial', 'medial', 'final'];
 

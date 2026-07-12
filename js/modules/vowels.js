@@ -1,6 +1,6 @@
 import { el, render, createTopBar } from '../ui/renderer.js';
 import { TASHKEEL, BASE_LETTERS_FOR_TASHKEEL } from '../data/vowels.js';
-import { ExerciseEngine, shuffle, pickRandom, generateDistractors, buildChoices } from '../engine/exercise-engine.js?v=2';
+import { ExerciseEngine, shuffle, pickRandom, pickWithoutImmediateRepeat, generateDistractors, buildChoices } from '../engine/exercise-engine.js?v=2';
 import { renderQuiz } from '../engine/quiz.js';
 
 export function renderVowelsLevel(container, level, mode, router) {
@@ -88,7 +88,7 @@ function generateVowelExercises(count) {
       allCombinations.push({ tashkeel: t, baseLetter: b });
     }
   }
-  const selectedCombos = pickRandom(allCombinations, count);
+  const selectedCombos = pickWithoutImmediateRepeat(allCombinations, count);
 
   for (let i = 0; i < selectedCombos.length; i++) {
     const { tashkeel, baseLetter } = selectedCombos[i];

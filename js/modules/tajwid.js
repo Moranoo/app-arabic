@@ -3,7 +3,7 @@ import {
   MAKHAARIJ, CONFUSION_PAIRS, MADD_RULES,
   NUN_SAKINAH_RULES, MIM_SAKINAH_RULES, QALQALAH
 } from '../data/tajwid.js';
-import { ExerciseEngine, shuffle, pickRandom, buildChoices } from '../engine/exercise-engine.js?v=2';
+import { ExerciseEngine, shuffle, pickRandom, pickWithoutImmediateRepeat, buildChoices } from '../engine/exercise-engine.js?v=2';
 import { renderQuiz } from '../engine/quiz.js';
 import { renderFlashcard } from '../engine/flashcard.js';
 import { renderMatching } from '../engine/matching.js';
@@ -268,6 +268,8 @@ function renderExercises(container, level) {
 
 function generateTajwidExercises(count) {
   const exercises = [];
+  const numTypes = 6;
+  const neededPerType = Math.ceil(count / numTypes);
 
   // Collect all letters with their zone info for type 1
   const allLettersWithZone = [];
@@ -276,25 +278,32 @@ function generateTajwidExercises(count) {
       allLettersWithZone.push({ letter: l.letter, name: l.name, zoneFr: zone.nameFr, zoneId: zone.id });
     });
   });
-
-  // All zone names for type 1 distractors
   const allZoneNames = MAKHAARIJ.map(z => z.nameFr);
+  const allArabicLetters = [...new Set(allLettersWithZone.map(l => l.letter))];
+  const nonQalqalahLetters = allArabicLetters.filter(l => !QALQALAH.letters.includes(l));
 
-  // All letters in the alphabet for type 3
-  const allArabicLetters = allLettersWithZone.map(l => l.letter);
+  // Pre-select everything up front (no repeat until each pool is fully seen once)
+  const selectedNunRules = pickWithoutImmediateRepeat(NUN_SAKINAH_RULES, neededPerType);
+  const selectedMimRules = pickWithoutImmediateRepeat(MIM_SAKINAH_RULES, neededPerType);
+  const selectedZoneLetters = pickWithoutImmediateRepeat(allLettersWithZone, neededPerType);
+  const selectedConfusionPairs = pickWithoutImmediateRepeat(CONFUSION_PAIRS, neededPerType);
+  const qalqalahPool = [
+    ...QALQALAH.letters.map(letter => ({ letter, isQalqalah: true })),
+    ...pickRandom(nonQalqalahLetters, QALQALAH.letters.length).map(letter => ({ letter, isQalqalah: false }))
+  ];
+  const selectedQalqalahItems = pickWithoutImmediateRepeat(qalqalahPool, neededPerType);
+
+  let nunIdx = 0, mimIdx = 0, zoneIdx = 0, confusionIdx = 0, qalqalahIdx = 0;
 
   for (let i = 0; i < count; i++) {
-    const type = i % 5;
+    const type = i % numTypes;
 
     if (type === 0) {
       // Quiz: show Arabic example from NUN_SAKINAH_RULES, pick the rule name
-      const rule = NUN_SAKINAH_RULES[Math.floor(Math.random() * NUN_SAKINAH_RULES.length)];
+      const rule = selectedNunRules[nunIdx++ % selectedNunRules.length];
       const example = rule.examples[Math.floor(Math.random() * rule.examples.length)];
       const distractorRules = NUN_SAKINAH_RULES.filter(r => r.id !== rule.id);
-      const choices = buildChoices(
-        rule.nameFr,
-        distractorRules.map(r => r.nameFr)
-      );
+      const choices = buildChoices(rule.nameFr, pickRandom(distractorRules, 3).map(r => r.nameFr));
 
       exercises.push({
         render: (container, onAnswer) => {
@@ -309,7 +318,7 @@ function generateTajwidExercises(count) {
 
     } else if (type === 1) {
       // Quiz: show a letter, pick its articulation zone
-      const item = allLettersWithZone[Math.floor(Math.random() * allLettersWithZone.length)];
+      const item = selectedZoneLetters[zoneIdx++ % selectedZoneLetters.length];
       const distractorZones = allZoneNames.filter(z => z !== item.zoneFr);
       const choices = buildChoices(item.zoneFr, pickRandom(distractorZones, 3));
 
@@ -325,7 +334,7 @@ function generateTajwidExercises(count) {
 
     } else if (type === 2) {
       // Flashcard: show confusion pair front, hint on back
-      const pair = CONFUSION_PAIRS[Math.floor(Math.random() * CONFUSION_PAIRS.length)];
+      const pair = selectedConfusionPairs[confusionIdx++ % selectedConfusionPairs.length];
 
       exercises.push({
         render: (container, onAnswer) => {
@@ -339,32 +348,42 @@ function generateTajwidExercises(count) {
 
     } else if (type === 3) {
       // Quiz: show letter, "Est-ce une lettre de qalqalah ?" Oui/Non
-      const isQalqalah = Math.random() < 0.5;
-      let letter;
-      if (isQalqalah) {
-        letter = QALQALAH.letters[Math.floor(Math.random() * QALQALAH.letters.length)];
-      } else {
-        const nonQalqalah = allArabicLetters.filter(l => !QALQALAH.letters.includes(l));
-        letter = nonQalqalah[Math.floor(Math.random() * nonQalqalah.length)];
-      }
-      const correctAnswer = QALQALAH.letters.includes(letter) ? 'Oui' : 'Non';
+      const item = selectedQalqalahItems[qalqalahIdx++ % selectedQalqalahItems.length];
       const choices = shuffle([
-        { label: 'Oui', correct: correctAnswer === 'Oui' },
-        { label: 'Non', correct: correctAnswer === 'Non' }
+        { label: 'Oui', correct: item.isQalqalah },
+        { label: 'Non', correct: !item.isQalqalah }
       ]);
 
       exercises.push({
         render: (container, onAnswer) => {
           renderQuiz(container, {
             prompt: 'Est-ce une lettre de qalqalah ?',
-            display: letter,
+            display: item.letter,
             choices
           }, onAnswer);
         }
       });
 
+    } else if (type === 4) {
+      // Quiz: show Arabic example from MIM_SAKINAH_RULES, pick the rule name
+      const rule = selectedMimRules[mimIdx++ % selectedMimRules.length];
+      const example = rule.examples[Math.floor(Math.random() * rule.examples.length)];
+      const distractorRules = MIM_SAKINAH_RULES.filter(r => r.id !== rule.id);
+      const choices = buildChoices(rule.nameFr, pickRandom(distractorRules, Math.min(3, distractorRules.length)).map(r => r.nameFr));
+
+      exercises.push({
+        render: (container, onAnswer) => {
+          renderQuiz(container, {
+            prompt: 'Quelle regle du Mim sakinah s\'applique ici ?',
+            display: example.text,
+            displayClass: 'exercise__display--with-tashkeel',
+            choices: choices.map(c => ({ label: c.value, correct: c.correct }))
+          }, onAnswer);
+        }
+      });
+
     } else {
-      // Matching: match 4 NUN_SAKINAH trigger letters to their rule names
+      // Matching: match NUN_SAKINAH trigger letters to their rule names
       const pairs = NUN_SAKINAH_RULES.map(rule => {
         const triggerSample = rule.triggerLetters[Math.floor(Math.random() * rule.triggerLetters.length)];
         return {

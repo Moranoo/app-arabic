@@ -1,6 +1,6 @@
 import { el, render, createTopBar } from '../ui/renderer.js';
 import { PRAYER_STEPS, COMMON_DUAS, QURAN_VERSES } from '../data/prayer.js?v=4';
-import { ExerciseEngine, shuffle, pickRandom, buildChoices } from '../engine/exercise-engine.js?v=2';
+import { ExerciseEngine, shuffle, pickRandom, pickWithoutImmediateRepeat, buildChoices } from '../engine/exercise-engine.js?v=2';
 import { renderQuiz } from '../engine/quiz.js';
 import { playArabicSound } from '../engine/audio-player.js';
 
@@ -204,24 +204,53 @@ function renderExercises(container, level) {
   engine.start();
 }
 
+/**
+ * Pick distractors preferring the same category (step/dua/verse) as the
+ * correct item, so options stay topically close; falls back to the wider
+ * pool only if the category alone doesn't have enough items.
+ */
+function pickCategoryAwareDistractors(item, pool, count = 3) {
+  const sameCategory = pool.filter(x => x.id !== item.id && x.category === item.category);
+  const distractors = pickRandom(sameCategory, count);
+  if (distractors.length < count) {
+    const usedIds = new Set(distractors.map(d => d.id));
+    const rest = pool.filter(x => x.id !== item.id && !usedIds.has(x.id));
+    distractors.push(...pickRandom(rest, count - distractors.length));
+  }
+  return distractors;
+}
+
 function generatePrayerExercises(count) {
   const exercises = [];
-  const allItems = [...PRAYER_STEPS, ...COMMON_DUAS, ...QURAN_VERSES];
+  const allItems = [
+    ...PRAYER_STEPS.map(x => ({ ...x, category: 'step' })),
+    ...COMMON_DUAS.map(x => ({ ...x, category: 'dua' })),
+    ...QURAN_VERSES.map(x => ({ ...x, category: 'verse' }))
+  ];
+  const numTypes = 3;
+  const neededPerType = Math.ceil(count / numTypes);
+
+  // Pre-select items per type so nothing repeats until the whole pool has been seen once
+  const selectedForTitle = pickWithoutImmediateRepeat(allItems, neededPerType);
+  const selectedForAudio = pickWithoutImmediateRepeat(allItems, neededPerType);
+  const selectedForPhonetic = pickWithoutImmediateRepeat(allItems, neededPerType);
+
+  let titleIdx = 0, audioIdx = 0, phoneticIdx = 0;
 
   for (let i = 0; i < count; i++) {
-    const type = Math.floor(Math.random() * 3); // 3 types d'exercices aléatoires
+    const type = i % numTypes;
 
     if (type === 0) {
       // Quiz: Show Title/Description -> Pick the right Arabic phrase
-      const item = pickRandom(allItems, 1)[0];
-      const distractors = pickRandom(allItems.filter(x => x.id !== item.id), 3);
+      const item = selectedForTitle[titleIdx++ % selectedForTitle.length];
+      const distractors = pickCategoryAwareDistractors(item, allItems, 3);
       const choices = buildChoices(item.arabic, distractors.map(d => d.arabic));
 
       exercises.push({
         render: (container, onAnswer) => {
           renderQuiz(container, {
             prompt: `Que dit-on : ${item.title} ?`,
-            display: '🔊', 
+            display: '🔊',
             choices: choices.map(c => ({ label: c.value, correct: c.correct })),
             isArabicChoice: true,
             audioText: item.arabic
@@ -231,8 +260,8 @@ function generatePrayerExercises(count) {
 
     } else if (type === 1) {
       // Quiz: Show Arabic (Audio) -> Pick meaning
-      const item = pickRandom(allItems, 1)[0];
-      const distractors = pickRandom(allItems.filter(x => x.id !== item.id), 3);
+      const item = selectedForAudio[audioIdx++ % selectedForAudio.length];
+      const distractors = pickCategoryAwareDistractors(item, allItems, 3);
       const choices = buildChoices(item.meaning, distractors.map(d => d.meaning));
 
       exercises.push({
@@ -249,8 +278,8 @@ function generatePrayerExercises(count) {
 
     } else {
       // Quiz: Show phonetic -> Pick meaning
-      const item = pickRandom(allItems, 1)[0];
-      const distractors = pickRandom(allItems.filter(x => x.id !== item.id), 3);
+      const item = selectedForPhonetic[phoneticIdx++ % selectedForPhonetic.length];
+      const distractors = pickCategoryAwareDistractors(item, allItems, 3);
       const choices = buildChoices(item.meaning, distractors.map(d => d.meaning));
 
       exercises.push({

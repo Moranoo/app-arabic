@@ -1,7 +1,7 @@
 import { el, render, createTopBar } from '../ui/renderer.js';
 import { HISTORY_THEMES } from '../data/history-quiz.js';
-import { ExerciseEngine, shuffle, buildChoices } from '../engine/exercise-engine.js?v=2';
-import { renderQuizWithExplanation } from '../engine/quiz-explanation.js';
+import { ExerciseEngine, shuffle, pickWithoutImmediateRepeat, buildChoices } from '../engine/exercise-engine.js?v=2';
+import { renderQuiz } from '../engine/quiz.js';
 
 export function renderHistoryQuizLevel(container, level, mode, router) {
   if (mode === 'exercise') {
@@ -140,8 +140,8 @@ function renderExercises(container, level, themeId) {
     });
   }
 
-  // Shuffle and limit to max 10 questions per run
-  questionsPool = shuffle(questionsPool).slice(0, 10);
+  // Pick 10 questions, avoiding repeats until the whole theme pool has been seen once
+  questionsPool = pickWithoutImmediateRepeat(questionsPool, 10);
 
   const exercises = questionsPool.map(q => {
     // Shuffle choices using buildChoices but preserving full choice object (feedback, etc)
@@ -149,9 +149,10 @@ function renderExercises(container, level, themeId) {
 
     return {
       render: (exContainer, onAnswer, onNext) => {
-        renderQuizWithExplanation(exContainer, {
+        renderQuiz(exContainer, {
           prompt: 'Trouve la bonne réponse :',
           display: q.question,
+          displayClass: 'exercise__display--text',
           choices: shuffledChoices,
           globalExplanation: q.explanation
         }, onAnswer, onNext);

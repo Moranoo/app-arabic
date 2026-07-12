@@ -1,7 +1,7 @@
 // Vocabulary Level 2 : Mots du Coran (noms et verbes par theme)
 import { el, render, createTopBar } from '../ui/renderer.js';
 import { QURANIC_WORDS, VOCABULARY_CATEGORY_EXPLANATIONS } from '../data/vocabulary.js';
-import { ExerciseEngine, shuffle, pickRandom, buildChoices } from '../engine/exercise-engine.js?v=2';
+import { ExerciseEngine, shuffle, pickRandom, pickWithoutImmediateRepeat, buildChoices } from '../engine/exercise-engine.js?v=2';
 import { renderQuiz } from '../engine/quiz.js';
 import { renderFlashcard } from '../engine/flashcard.js';
 import { renderMatching } from '../engine/matching.js';
@@ -281,7 +281,8 @@ function renderExercises(container, level) {
 
 function generateExercises(count) {
   const pool = QURANIC_WORDS.filter(w => w.category !== 'expression');
-  const selected = pickRandom(pool, count);
+  const selected = pickWithoutImmediateRepeat(pool, count);
+  const wordsWithExamples = pickWithoutImmediateRepeat(pool.filter(w => w.derived && w.derived.length > 0), count);
   const exercises = [];
 
   for (let i = 0; i < selected.length; i++) {
@@ -353,9 +354,8 @@ function generateExercises(count) {
 
     } else if (type === 4) {
       // Fill in the blank: use word's example context
-      const wordsWithExamples = pool.filter(w => w.derived && w.derived.length > 0);
       if (wordsWithExamples.length > 0) {
-        const w = wordsWithExamples[i % wordsWithExamples.length];
+        const w = wordsWithExamples[i];
         const distractors = pickRandom(pool.filter(x => x.meaning !== w.meaning), 3);
         const choices = buildChoices(w.meaning, distractors.map(d => d.meaning));
         exercises.push({

@@ -125,6 +125,14 @@ body {
   line-height: 1.4;
 }
 
+.exercise__display--text {
+  font-family: var(--font-ui);
+  font-size: var(--font-size-md);
+  direction: ltr;
+  text-align: center;
+  line-height: 1.5;
+}
+
 /* Summary view */
 .summary-view {
   min-height: 100vh;

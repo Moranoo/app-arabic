@@ -6,11 +6,12 @@ import {
   PREPOSITIONS,
   CLASSIFY_WORDS
 } from '../data/grammar.js';
-import { ExerciseEngine, shuffle, pickRandom, buildChoices } from '../engine/exercise-engine.js?v=2';
+import { ExerciseEngine, shuffle, pickRandom, pickWithoutImmediateRepeat, buildChoices } from '../engine/exercise-engine.js?v=2';
 import { renderQuiz } from '../engine/quiz.js';
 import { renderFillBlank } from '../engine/fill-blank.js';
 import { renderMatching } from '../engine/matching.js';
 import { renderSentenceReader } from '../engine/sentence-reader.js';
+import { renderClassify } from '../engine/classify.js';
 
 // ============================================================
 // Grammar Level Module
@@ -273,25 +274,36 @@ function generateGrammarExercises(count) {
     ...VERBAL_SENTENCE.examples.map(s => ({ ...s, type: 'verbale' }))
   ];
 
-  // Pre-select unique items to avoid repetition
-  const selectedWords = pickRandom(CLASSIFY_WORDS, count);
-  const selectedSentences = pickRandom(allSentences, count);
-  const selectedPreps = pickRandom(PREPOSITIONS, count);
+  // Pre-select items so nothing repeats until the whole pool has been seen once
+  const selectedWords = pickWithoutImmediateRepeat(CLASSIFY_WORDS, count);
+  const selectedSentences = pickWithoutImmediateRepeat(allSentences, count);
+  const selectedPreps = pickWithoutImmediateRepeat(PREPOSITIONS, count);
 
   for (let i = 0; i < count; i++) {
     const type = i % 5;
 
     if (type === 0) {
       // Type 0: 3-way classify (Nom / Verbe / Particule)
-      const word = selectedWords[i % selectedWords.length];
+      const word = selectedWords[i];
       exercises.push({
         render: (container, onAnswer) => {
-          renderClassify3Way(container, word, onAnswer);
+          renderClassify(container, {
+            prompt: 'Quelle est la categorie de ce mot ?',
+            display: word.arabic,
+            subtitle: word.meaning,
+            options: ['ism', 'fil', 'harf'].map(catId => ({
+              label: CATEGORY_LABELS[catId].label,
+              labelAr: CATEGORY_LABELS[catId].labelAr,
+              color: CATEGORY_LABELS[catId].color,
+              value: catId
+            })),
+            correctValue: word.category
+          }, onAnswer);
         }
       });
     } else if (type === 1) {
       // Type 1: Quiz - Phrase nominale ou verbale?
-      const sentence = selectedSentences[i % selectedSentences.length];
+      const sentence = selectedSentences[i];
       const choices = shuffle([
         { label: 'Phrase nominale', correct: sentence.type === 'nominale' },
         { label: 'Phrase verbale', correct: sentence.type === 'verbale' }
@@ -328,7 +340,7 @@ function generateGrammarExercises(count) {
       });
     } else if (type === 3) {
       // Type 3: Fill-blank - blank one word in a sentence
-      const sentence = selectedSentences[i % selectedSentences.length];
+      const sentence = selectedSentences[i];
       const sentenceWords = sentence.parts.map(p => p.text);
       const blankIndex = Math.floor(Math.random() * sentenceWords.length);
       const correctWord = sentenceWords[blankIndex];
@@ -358,7 +370,7 @@ function generateGrammarExercises(count) {
       });
     } else {
       // Type 4: Sentence reader - word-by-word discovery
-      const sentence = selectedSentences[i % selectedSentences.length];
+      const sentence = selectedSentences[i];
       const words = sentence.parts.map(p => ({
         arabic: p.text,
         phonetic: p.meaning,
@@ -381,89 +393,3 @@ function generateGrammarExercises(count) {
   return exercises;
 }
 
-/**
- * Render a 3-way classify exercise (Nom / Verbe / Particule)
- */
-function renderClassify3Way(container, word, onAnswer) {
-  let answered = false;
-
-  container.appendChild(
-    el('div', { className: 'exercise__prompt' }, 'Quelle est la categorie de ce mot ?')
-  );
-
-  container.appendChild(
-    el('div', { className: 'exercise__display' }, word.arabic)
-  );
-
-  container.appendChild(
-    el('div', {
-      style: {
-        fontSize: 'var(--font-size-md)',
-        color: 'var(--color-text-light)',
-        textAlign: 'center',
-        marginBottom: 'var(--space-md)'
-      }
-    }, word.meaning)
-  );
-
-  const btnsContainer = el('div', {
-    className: 'classify-btns',
-    style: { gridTemplateColumns: '1fr 1fr 1fr' }
-  });
-
-  const categories = ['ism', 'fil', 'harf'];
-
-  const buttons = categories.map(catId => {
-    const info = CATEGORY_LABELS[catId];
-
-    const btn = el('button', {
-      className: 'classify-btn',
-      style: {
-        background: `${info.color}18`,
-        border: `2px solid ${info.color}`,
-        color: info.color,
-        fontWeight: '600',
-        borderRadius: 'var(--radius-md)',
-        padding: 'var(--space-md)',
-        cursor: 'pointer',
-        fontSize: 'var(--font-size-md)',
-        transition: 'opacity 0.3s, transform 0.15s'
-      }
-    },
-      info.label,
-      ' ',
-      el('span', { className: 'arabic' }, info.labelAr)
-    );
-
-    btn.addEventListener('click', () => {
-      if (answered) return;
-      answered = true;
-
-      const correct = word.category === catId;
-
-      // Dim all buttons first
-      buttons.forEach(b => { b.el.style.opacity = '0.4'; });
-      btn.style.opacity = '1';
-
-      if (correct) {
-        btn.classList.add('answer-correct');
-      } else {
-        btn.classList.add('answer-incorrect');
-        // Highlight the correct button
-        const correctBtn = buttons.find(b => b.catId === word.category);
-        if (correctBtn) {
-          correctBtn.el.style.opacity = '1';
-          correctBtn.el.classList.add('answer-correct');
-        }
-      }
-
-      if (navigator.vibrate) navigator.vibrate(correct ? 10 : [10, 50, 10]);
-      onAnswer({ correct });
-    });
-
-    return { el: btn, catId };
-  });
-
-  buttons.forEach(b => btnsContainer.appendChild(b.el));
-  container.appendChild(btnsContainer);
-}

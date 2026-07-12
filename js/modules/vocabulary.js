@@ -1,6 +1,6 @@
 import { el, render, createTopBar } from '../ui/renderer.js';
 import { PARTICLES, PRONOUNS, QURANIC_WORDS, ROOT_FAMILIES, VOCABULARY_LEVEL_EXPLANATION, VOCABULARY_CATEGORY_EXPLANATIONS } from '../data/vocabulary.js';
-import { ExerciseEngine, shuffle, pickRandom, buildChoices } from '../engine/exercise-engine.js?v=2';
+import { ExerciseEngine, shuffle, pickRandom, pickWithoutImmediateRepeat, buildChoices } from '../engine/exercise-engine.js?v=2';
 import { renderQuiz } from '../engine/quiz.js';
 import { renderFlashcard } from '../engine/flashcard.js';
 import { renderMatching } from '../engine/matching.js';
@@ -668,10 +668,10 @@ function generateVocabularyExercises(count) {
   // Build a pool of root families that have words
   const rootFamilies = ROOT_FAMILIES.filter(f => f.words.length > 0);
 
-  // Pre-select unique items to avoid repetition
-  const selectedWords = pickRandom(allWords, count);
-  const selectedQuranic = pickRandom(QURANIC_WORDS, count);
-  const selectedFamilies = pickRandom(rootFamilies, count);
+  // Pre-select items so nothing repeats until the whole pool has been seen once
+  const selectedWords = pickWithoutImmediateRepeat(allWords, count);
+  const selectedQuranic = pickWithoutImmediateRepeat(QURANIC_WORDS, count);
+  const selectedFamilies = pickWithoutImmediateRepeat(rootFamilies, count);
 
   for (let i = 0; i < Math.min(count, selectedWords.length); i++) {
     const type = i % 6;
@@ -735,7 +735,7 @@ function generateVocabularyExercises(count) {
 
     } else if (type === 3) {
       // Flashcard: Arabic on front, meaning + root + example on back (self-grade)
-      const qw = selectedQuranic[i % selectedQuranic.length];
+      const qw = selectedQuranic[i];
       const backParts = [qw.meaning];
       if (qw.root) backParts.push(`Racine : ${qw.root}`);
       if (qw.derived && qw.derived.length > 0) backParts.push(`Derives : ${qw.derived.join(' - ')}`);
@@ -754,7 +754,7 @@ function generateVocabularyExercises(count) {
 
     } else if (type === 4) {
       // Quiz (root): show a root, ask which word belongs to this root family
-      const family = selectedFamilies[i % selectedFamilies.length];
+      const family = selectedFamilies[i];
       const correctWord = family.words[Math.floor(Math.random() * family.words.length)];
 
       // Build distractors from other root families

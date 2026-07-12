@@ -1,8 +1,9 @@
 import { el, render, createTopBar } from '../ui/renderer.js';
 import { SOLAR_LETTERS, LUNAR_LETTERS, AL_RULES, AL_WORDS, SOLAR_LUNAR_LEVEL_EXPLANATION, SOLAR_LUNAR_EXPLANATIONS } from '../data/solar-lunar.js';
 import { createExplanationCard } from '../ui/explanation.js';
-import { ExerciseEngine, shuffle, pickRandom, buildChoices } from '../engine/exercise-engine.js?v=2';
+import { ExerciseEngine, shuffle, pickRandom, pickWithoutImmediateRepeat, buildChoices } from '../engine/exercise-engine.js?v=2';
 import { renderQuiz } from '../engine/quiz.js';
+import { renderClassify } from '../engine/classify.js';
 
 export function renderSolarLunarLevel(container, level, mode, router) {
   if (mode === 'exercise') {
@@ -107,24 +108,33 @@ function generateSolarLunarExercises(count) {
   ];
   const exercises = [];
 
-  // Pre-select unique items to avoid repetition
-  const selectedLetters = pickRandom(allLetters, count);
-  const selectedWords = pickRandom(AL_WORDS, count);
+  // Pre-select items so no letter/word repeats until the whole pool has been seen once
+  const selectedLetters = pickWithoutImmediateRepeat(allLetters, count);
+  const selectedWords = pickWithoutImmediateRepeat(AL_WORDS, count);
 
   for (let i = 0; i < count; i++) {
     const type = i % 3;
 
     if (type === 0) {
       // Classify: show a letter, solar or lunar?
-      const letter = selectedLetters[i % selectedLetters.length];
+      const letter = selectedLetters[i];
       exercises.push({
         render: (container, onAnswer) => {
-          renderClassify(container, letter, onAnswer);
+          renderClassify(container, {
+            prompt: 'Cette lettre est-elle solaire ou lunaire ?',
+            display: letter.letter,
+            subtitle: letter.name,
+            options: [
+              { label: 'Solaire', icon: '☀️', variantClass: 'classify-btn--solar', value: 'solar' },
+              { label: 'Lunaire', icon: '🌙', variantClass: 'classify-btn--lunar', value: 'lunar' }
+            ],
+            correctValue: letter.type
+          }, onAnswer);
         }
       });
     } else if (type === 1) {
       // Quiz: Show word with al-, pick pronunciation
-      const word = selectedWords[i % selectedWords.length];
+      const word = selectedWords[i];
       const wrongWords = AL_WORDS.filter(w => w.type !== word.type);
       const distractors = pickRandom(wrongWords, 2);
       const sameTypeWrong = AL_WORDS.filter(w => w !== word && w.type === word.type);
@@ -147,7 +157,7 @@ function generateSolarLunarExercises(count) {
       });
     } else {
       // Quiz: Show word, is it solar or lunar?
-      const word = selectedWords[i % selectedWords.length];
+      const word = selectedWords[i];
       const choices = shuffle([
         { label: `Solaire \u2600\uFE0F`, correct: word.type === 'solar' },
         { label: `Lunaire \uD83C\uDF19`, correct: word.type === 'lunar' }
@@ -169,65 +179,3 @@ function generateSolarLunarExercises(count) {
   return exercises;
 }
 
-/**
- * Render a classify (solar/lunar) exercise with two big buttons
- */
-function renderClassify(container, letter, onAnswer) {
-  let answered = false;
-
-  container.appendChild(
-    el('div', { className: 'exercise__prompt' }, 'Cette lettre est-elle solaire ou lunaire ?')
-  );
-
-  container.appendChild(
-    el('div', { className: 'exercise__display' }, letter.letter)
-  );
-
-  container.appendChild(
-    el('div', { style: { fontSize: 'var(--font-size-md)', color: 'var(--color-text-light)', textAlign: 'center', marginBottom: 'var(--space-md)' } }, letter.name)
-  );
-
-  const btnsContainer = el('div', { className: 'classify-btns' });
-
-  const solarBtn = el('button', { className: 'classify-btn classify-btn--solar' },
-    el('span', { className: 'classify-btn__icon' }, '\u2600\uFE0F'),
-    'Solaire'
-  );
-
-  const lunarBtn = el('button', { className: 'classify-btn classify-btn--lunar' },
-    el('span', { className: 'classify-btn__icon' }, '\uD83C\uDF19'),
-    'Lunaire'
-  );
-
-  solarBtn.addEventListener('click', () => {
-    if (answered) return;
-    answered = true;
-    const correct = letter.type === 'solar';
-    solarBtn.style.opacity = '1';
-    lunarBtn.style.opacity = '0.4';
-    if (!correct) {
-      solarBtn.classList.add('answer-incorrect');
-      lunarBtn.style.opacity = '1';
-    }
-    if (navigator.vibrate) navigator.vibrate(correct ? 10 : [10, 50, 10]);
-    onAnswer({ correct });
-  });
-
-  lunarBtn.addEventListener('click', () => {
-    if (answered) return;
-    answered = true;
-    const correct = letter.type === 'lunar';
-    lunarBtn.style.opacity = '1';
-    solarBtn.style.opacity = '0.4';
-    if (!correct) {
-      lunarBtn.classList.add('answer-incorrect');
-      solarBtn.style.opacity = '1';
-    }
-    if (navigator.vibrate) navigator.vibrate(correct ? 10 : [10, 50, 10]);
-    onAnswer({ correct });
-  });
-
-  btnsContainer.appendChild(solarBtn);
-  btnsContainer.appendChild(lunarBtn);
-  container.appendChild(btnsContainer);
-}

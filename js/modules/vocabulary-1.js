@@ -1,7 +1,7 @@
 // Vocabulary Level 1 : Mots-outils (Particules + Pronoms)
 import { el, render, createTopBar } from '../ui/renderer.js';
 import { PARTICLES, PRONOUNS, VOCABULARY_CATEGORY_EXPLANATIONS } from '../data/vocabulary.js';
-import { ExerciseEngine, shuffle, pickRandom, buildChoices } from '../engine/exercise-engine.js?v=2';
+import { ExerciseEngine, shuffle, pickRandom, pickWithoutImmediateRepeat, buildChoices } from '../engine/exercise-engine.js?v=2';
 import { renderQuiz } from '../engine/quiz.js';
 import { renderMatching } from '../engine/matching.js';
 import { playArabicSound } from '../engine/audio-player.js';
@@ -293,7 +293,8 @@ function generateExercises(count) {
     ...PRONOUNS.map(p => ({ arabic: p.arabic, meaning: p.meaning, id: p.id, category: 'pronom' }))
   ];
 
-  const selected = pickRandom(pool, count);
+  const selected = pickWithoutImmediateRepeat(pool, count);
+  const wordsWithExamples = pickWithoutImmediateRepeat(PARTICLES.filter(p => p.example), count);
   const exercises = [];
 
   for (let i = 0; i < selected.length; i++) {
@@ -349,9 +350,8 @@ function generateExercises(count) {
 
     } else if (type === 3) {
       // Context: show example sentence, find meaning of the highlighted word
-      const wordsWithExamples = PARTICLES.filter(p => p.example);
       if (wordsWithExamples.length > 0) {
-        const item = wordsWithExamples[i % wordsWithExamples.length];
+        const item = wordsWithExamples[i];
         const distractors = pickRandom(pool.filter(w => w.meaning !== item.meaning), 3);
         const choices = buildChoices(item.meaning, distractors.map(d => d.meaning));
         exercises.push({

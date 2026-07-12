@@ -21,6 +21,35 @@ export function pickRandom(array, count) {
 }
 
 /**
+ * Pick exactly `count` items from a pool, cycling through fresh reshuffled
+ * "laps" once the pool is exhausted instead of wrapping with a fixed modulo.
+ * Guarantees no item repeats until every other item has appeared at least
+ * once, and never places the same item twice in a row across a lap boundary.
+ * Use this (instead of `pickRandom` + `array[i % array.length]`) whenever an
+ * exercise generator needs more items than the underlying data pool has.
+ */
+export function pickWithoutImmediateRepeat(pool, count) {
+  if (pool.length === 0) return [];
+  const result = [];
+  let lap = [];
+  let lastItem = null;
+
+  while (result.length < count) {
+    if (lap.length === 0) {
+      lap = shuffle(pool);
+      if (lap.length > 1 && lap[0] === lastItem) {
+        [lap[0], lap[1]] = [lap[1], lap[0]];
+      }
+    }
+    const item = lap.shift();
+    result.push(item);
+    lastItem = item;
+  }
+
+  return result;
+}
+
+/**
  * Generate distractor choices from a pool
  */
 export function generateDistractors(correctItem, pool, count = 3, key = 'id') {
