@@ -13,6 +13,7 @@ import { renderVocabulary3Level } from './modules/vocabulary-3.js?v=2';
 import { renderGrammarLevel } from './modules/grammar.js?v=3';
 import { renderPrayerLevel } from './modules/prayer.js?v=9';
 import { renderHistoryQuizLevel } from './modules/history-quiz.js?v=3';
+import { renderConjugationLevel } from './modules/conjugation.js?v=1';
 import { CURRICULUM } from './data/curriculum.js?v=5';
 
 // Niveaux issus du curriculum global
@@ -31,6 +32,7 @@ const LEVEL_RENDERERS = {
   'vocabulary-3': renderVocabulary3Level,
   'prayer': renderPrayerLevel,
   'grammar': renderGrammarLevel,
+  'conjugation': renderConjugationLevel,
   'history-quiz': renderHistoryQuizLevel,
 };
 

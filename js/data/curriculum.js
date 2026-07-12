@@ -160,6 +160,17 @@ export const CURRICULUM = {
       track: 'grammar',
       enabled: true,
     },
+    {
+      id: 'conjugation',
+      title: 'Conjugaison',
+      subtitle: 'Verbes, temps et phrases utiles',
+      icon: 'grammar',
+      color: 'var(--color-level-9)',
+      emoji: 'يَفْعَلُ',
+      stage: 4,
+      track: 'grammar',
+      enabled: true,
+    },
     // --- Niveau Bonus : Culture ---
     {
       id: 'history-quiz',
