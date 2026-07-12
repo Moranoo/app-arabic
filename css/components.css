@@ -20,8 +20,10 @@
   box-shadow: var(--shadow-button);
 }
 
-.btn--primary:hover {
-  background: var(--color-primary-dark);
+@media (hover: hover) and (pointer: fine) {
+  .btn--primary:hover {
+    background: var(--color-primary-dark);
+  }
 }
 
 .btn--primary:active {
@@ -41,8 +43,10 @@
   background: transparent;
 }
 
-.btn--outline:hover {
-  background: rgba(74, 144, 217, 0.08);
+@media (hover: hover) and (pointer: fine) {
+  .btn--outline:hover {
+    background: rgba(74, 144, 217, 0.08);
+  }
 }
 
 .btn--ghost {
@@ -50,8 +54,10 @@
   background: transparent;
 }
 
-.btn--ghost:hover {
-  background: rgba(0,0,0,0.05);
+@media (hover: hover) and (pointer: fine) {
+  .btn--ghost:hover {
+    background: rgba(0,0,0,0.05);
+  }
 }
 
 /* Cards */
@@ -67,8 +73,10 @@
   transform: scale(0.98);
 }
 
-.card--interactive:hover {
-  box-shadow: var(--shadow-elevated);
+@media (hover: hover) and (pointer: fine) {
+  .card--interactive:hover {
+    box-shadow: var(--shadow-elevated);
+  }
 }
 
 /* Level card */
@@ -242,8 +250,10 @@
   text-align: left;
 }
 
-.explanation-card__toggle:hover {
-  background: linear-gradient(135deg, rgba(74, 144, 217, 0.15) 0%, rgba(74, 144, 217, 0.1) 100%);
+@media (hover: hover) and (pointer: fine) {
+  .explanation-card__toggle:hover {
+    background: linear-gradient(135deg, rgba(74, 144, 217, 0.15) 0%, rgba(74, 144, 217, 0.1) 100%);
+  }
 }
 
 .explanation-card__icon {

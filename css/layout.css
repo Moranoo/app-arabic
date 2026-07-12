@@ -43,8 +43,10 @@ body {
   flex-shrink: 0;
 }
 
-.top-bar__back:hover {
-  background: rgba(0,0,0,0.05);
+@media (hover: hover) and (pointer: fine) {
+  .top-bar__back:hover {
+    background: rgba(0,0,0,0.05);
+  }
 }
 
 .top-bar__back svg,

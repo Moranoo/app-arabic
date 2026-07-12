@@ -94,9 +94,11 @@
   justify-content: center;
 }
 
-.choice-btn:hover {
-  border-color: var(--color-primary);
-  background: rgba(74,144,217,0.04);
+@media (hover: hover) and (pointer: fine) {
+  .choice-btn:hover {
+    border-color: var(--color-primary);
+    background: rgba(74,144,217,0.04);
+  }
 }
 
 .choice-btn:active {
@@ -390,9 +392,11 @@
   gap: 2px;
 }
 
-.letter-cell:hover {
-  border-color: var(--color-primary);
-  box-shadow: var(--shadow-sm);
+@media (hover: hover) and (pointer: fine) {
+  .letter-cell:hover {
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-sm);
+  }
 }
 
 .letter-cell:active {
