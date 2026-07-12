@@ -132,6 +132,56 @@ export const HISTORY_THEMES = [
           { label: 'Ce qu\'on veut, il n\'y a pas de montant fixe', correct: false, feedback: 'Ça c\'est la Sadaqa (aumône volontaire). La Zakat a un taux précis de 2.5%.' },
           { label: '50% de ses biens', correct: false, feedback: 'L\'Islam est une religion de facilité. 2.5% est un montant accessible qui purifie la richesse sans appauvrir.' }
         ]
+      },
+      {
+        question: 'Dans quel ordre se succèdent les 5 prières quotidiennes ?',
+        explanation: 'Les 5 prières rythment la journée du lever au coucher, chacune dans une fenêtre horaire précise.',
+        choices: [
+          { label: 'Fajr, Dhuhr, Asr, Maghrib, Isha', correct: true, feedback: 'Exact ! Fajr (aube), Dhuhr (midi), Asr (après-midi), Maghrib (coucher du soleil), Isha (nuit).' },
+          { label: 'Dhuhr, Fajr, Isha, Asr, Maghrib', correct: false, feedback: 'L\'ordre ne correspond pas au cycle du jour. Fajr est toujours la première, avant le lever du soleil.' },
+          { label: 'Maghrib, Isha, Fajr, Dhuhr, Asr', correct: false, feedback: 'Presque le bon cycle mais mal ordonné : Fajr ouvre la journée, Isha la clôture.' },
+          { label: 'Il n\'y a pas d\'ordre fixe', correct: false, feedback: 'Si, l\'ordre est fixe et suit le mouvement du soleil dans la journée.' }
+        ]
+      },
+      {
+        question: 'Vers quelle direction les musulmans se tournent-ils pour prier ?',
+        explanation: 'Cette direction s\'appelle la Qibla. Elle a d\'abord été Jérusalem avant d\'être changée vers la Kaaba.',
+        choices: [
+          { label: 'Vers la Kaaba, à La Mecque (la Qibla)', correct: true, feedback: 'Exact ! Où qu\'il soit dans le monde, le musulman s\'oriente vers la Kaaba pour prier.' },
+          { label: 'Vers le soleil levant', correct: false, feedback: 'Non, la direction de prière ne dépend pas du soleil mais d\'un point fixe : la Kaaba.' },
+          { label: 'Vers Médine', correct: false, feedback: 'Médine est une ville sainte, mais la direction de la prière est La Mecque, pas Médine.' },
+          { label: 'Chacun choisit sa propre direction', correct: false, feedback: 'Non, tous les musulmans du monde s\'orientent vers le même point : la Kaaba.' }
+        ]
+      },
+      {
+        question: 'Qu\'est-ce que la Zakat al-Fitr ?',
+        explanation: 'À ne pas confondre avec la Zakat annuelle sur l\'épargne : celle-ci est due une fois par an, avant la prière de l\'Aïd.',
+        choices: [
+          { label: 'Une aumône obligatoire versée avant la prière de l\'Aïd al-Fitr', correct: true, feedback: 'Exact ! Elle purifie le jeûneur et permet aux plus démunis de fêter l\'Aïd dignement.' },
+          { label: 'Un autre nom pour la Zakat annuelle sur l\'épargne', correct: false, feedback: 'Non, ce sont deux aumônes différentes : la Zakat al-Fitr est liée au Ramadan, pas à l\'épargne annuelle.' },
+          { label: 'Une aumône réservée aux plus riches', correct: false, feedback: 'Au contraire, la Zakat al-Fitr est due par (presque) tout musulman qui en a les moyens, quel que soit son niveau de richesse.' },
+          { label: 'Un jeûne supplémentaire après le Ramadan', correct: false, feedback: 'La Zakat al-Fitr est une aumône, pas un jeûne.' }
+        ]
+      },
+      {
+        question: 'Quelle condition rend le Hajj obligatoire pour un musulman ?',
+        explanation: 'Le Hajj n\'est une obligation que pour ceux qui remplissent cette condition, appelée "istita\'a" (capacité).',
+        choices: [
+          { label: 'En avoir la capacité physique et financière', correct: true, feedback: 'Exact ! L\'Islam n\'impose rien au-delà des moyens d\'une personne : santé, moyens de transport et de subsistance suffisants.' },
+          { label: 'Avoir plus de 60 ans', correct: false, feedback: 'Il n\'y a pas d\'âge minimum lié à l\'obligation ; c\'est la capacité qui compte, pas l\'âge.' },
+          { label: 'Être né en Arabie Saoudite', correct: false, feedback: 'Le lieu de naissance n\'a aucun rapport avec l\'obligation du Hajj.' },
+          { label: 'Avoir déjà fait le pèlerinage une première fois', correct: false, feedback: 'Non, c\'est l\'inverse : le Hajj n\'est obligatoire qu\'une seule fois dans la vie, pas après.' }
+        ]
+      },
+      {
+        question: 'Que peut faire un musulman malade qui ne peut pas jeûner le Ramadan ?',
+        explanation: 'L\'Islam prend en compte les situations de difficulté réelle : maladie, voyage, grossesse, etc.',
+        choices: [
+          { label: 'Rattraper les jours manqués plus tard, ou nourrir un pauvre si la maladie est chronique', correct: true, feedback: 'Exact ! Selon la situation (temporaire ou permanente), on rattrape les jours (Qada) ou on compense (Fidya).' },
+          { label: 'Rien, le jeûne reste obligatoire quoi qu\'il arrive', correct: false, feedback: 'Non, l\'Islam allège les obligations en cas de réelle incapacité : c\'est une religion de facilité, pas de rigueur excessive.' },
+          { label: 'Il doit jeûner deux fois plus l\'année suivante', correct: false, feedback: 'Non, il rattrape simplement le nombre de jours manqués, pas plus.' },
+          { label: 'Il perd définitivement le mérite du Ramadan', correct: false, feedback: 'Non, une excuse valable (comme la maladie) n\'enlève aucun mérite : Allah (عز وجل) tient compte des circonstances.' }
+        ]
       }
     ]
   },
@@ -273,6 +323,46 @@ export const HISTORY_THEMES = [
           { label: '"Assalam alaykoum" à ses voisins', correct: false, feedback: 'Saluer ses voisins c\'est bien, mais l\'invocation prophétique en sortant de chez soi est une formule spécifique.' },
           { label: '"Allahou Akbar" trois fois', correct: false, feedback: 'On dit Allahou Akbar dans d\'autres contextes (prière, appel à la prière), mais pas spécifiquement en sortant de chez soi.' },
           { label: 'On ne dit rien tant qu\'on n\'est pas arrivé à destination', correct: false, feedback: 'Non ! L\'invocation se fait au moment de quitter la maison pour invoquer la protection divine sur le trajet.' }
+        ]
+      },
+      {
+        question: 'Quelle est la Sunnah avant d\'entrer chez quelqu\'un ?',
+        explanation: 'Le Coran (sourate An-Nur) enseigne cette règle de politesse et de respect de l\'intimité d\'autrui.',
+        choices: [
+          { label: 'Dire le Salam et demander la permission avant d\'entrer', correct: true, feedback: 'Exact ! On toque ou sonne, on salue, et on attend la permission avant de pénétrer dans le logement d\'autrui.' },
+          { label: 'Entrer directement si la porte n\'est pas fermée à clé', correct: false, feedback: 'Non, la porte non verrouillée ne donne pas la permission d\'entrer : il faut toujours demander.' },
+          { label: 'Frapper trois fois et entrer sans attendre de réponse', correct: false, feedback: 'Il faut attendre une réponse ou une permission claire, pas seulement frapper.' },
+          { label: 'Appeler au téléphone après être entré', correct: false, feedback: 'La permission doit être demandée avant d\'entrer, pas après.' }
+        ]
+      },
+      {
+        question: 'Combien de fois est-il recommandé (Sunnah, au-delà du minimum obligatoire) de laver chaque membre pendant le Woudou ?',
+        explanation: 'Le Prophète (ﷺ) accomplissait généralement ses ablutions en trois fois par membre, bien qu\'une seule fois suffise à la validité.',
+        choices: [
+          { label: '3 fois', correct: true, feedback: 'Exact ! Une fois suffit pour la validité, mais 3 fois est la pratique complète et recommandée du Prophète (ﷺ).' },
+          { label: '7 fois', correct: false, feedback: 'Non, le nombre recommandé est 3, pas 7.' },
+          { label: '2 fois', correct: false, feedback: 'Presque, mais la pratique la plus complète rapportée est 3 fois.' },
+          { label: 'Une seule fois, jamais plus', correct: false, feedback: 'Une fois est le minimum valide, mais 3 fois est la Sunnah complète — donc "plus" est permis et même recommandé.' }
+        ]
+      },
+      {
+        question: 'Comment le Prophète (ﷺ) recommandait-il de boire de l\'eau ?',
+        explanation: 'Plusieurs hadiths authentiques décrivent la manière de boire recommandée en Islam.',
+        choices: [
+          { label: 'Assis, en trois gorgées, en disant "Bismillah"', correct: true, feedback: 'Exact ! Boire d\'un seul trait ou debout sans raison est déconseillé ; la Sunnah privilégie des gorgées successives, assis.' },
+          { label: 'Debout et d\'un seul trait, le plus vite possible', correct: false, feedback: 'C\'est justement ce que la Sunnah déconseille : mieux vaut boire assis, doucement, en plusieurs gorgées.' },
+          { label: 'Uniquement de l\'eau de Zamzam, jamais d\'autre eau', correct: false, feedback: 'L\'eau de Zamzam est bénie et recommandée, mais boire de l\'eau en général suit simplement les bonnes manières prophétiques.' },
+          { label: 'Sans dire Bismillah, ce n\'est pas nécessaire', correct: false, feedback: 'Au contraire, dire Bismillah avant de boire (comme avant de manger) est une Sunnah recommandée.' }
+        ]
+      },
+      {
+        question: 'Que doit-on faire en cas de bâillement selon la Sunnah ?',
+        explanation: 'Contrairement à l\'éternuement (aimé d\'Allah (عز وجل)), le bâillement est associé à la paresse et vient de Satan selon le hadith.',
+        choices: [
+          { label: 'Couvrir sa bouche avec la main et essayer de le retenir', correct: true, feedback: 'Exact ! Le Prophète (ﷺ) a enseigné de se retenir autant que possible et de couvrir sa bouche par respect.' },
+          { label: 'Bâiller le plus fort possible pour se réveiller', correct: false, feedback: 'Non, la Sunnah recommande au contraire de retenir le bâillement autant que possible.' },
+          { label: 'Dire Alhamdoulillah comme pour l\'éternuement', correct: false, feedback: 'Non, cette formule concerne l\'éternuement. Pour le bâillement, on couvre sa bouche et on essaie de se retenir.' },
+          { label: 'Il n\'y a aucune recommandation particulière', correct: false, feedback: 'Si, il y a bien une Sunnah précise à ce sujet, rapportée dans le Sahih al-Bukhari.' }
         ]
       }
     ]
@@ -424,6 +514,46 @@ export const HISTORY_THEMES = [
           { label: 'Daoud (David)', correct: false, feedback: 'Daoud a reçu les Psaumes et un beau chant, mais le titre de Khalil est réservé à Ibrahim.' },
           { label: 'Issa (Jésus)', correct: false, feedback: 'Issa est "Rouhullah" (l\'esprit d\'Allah (عز وجل)) dans la tradition, mais Khalilullah est Ibrahim.' }
         ]
+      },
+      {
+        question: 'Quel prophète est resté d\'une patience proverbiale face à une longue maladie ?',
+        explanation: 'Ayyub (Job) est cité dans le Coran comme le modèle absolu de la patience (Sabr) face à l\'épreuve.',
+        choices: [
+          { label: 'Ayyub (Job)', correct: true, feedback: 'Exact ! Malgré une longue épreuve physique, Ayyub n\'a jamais cessé de louer Allah (عز وجل), qui l\'a ensuite guéri et récompensé.' },
+          { label: 'Younous (Jonas)', correct: false, feedback: 'Younous est connu pour l\'épisode du poisson, pas pour une maladie prolongée.' },
+          { label: 'Zakariyya (Zacharie)', correct: false, feedback: 'Zakariyya est connu pour avoir imploré un fils dans sa vieillesse, pas pour la patience face à la maladie.' },
+          { label: 'Loth (Lot)', correct: false, feedback: 'Loth est associé à l\'appel de son peuple à la vertu, pas à une épreuve de maladie.' }
+        ]
+      },
+      {
+        question: 'Quel prophète a demandé à Allah (عز وجل) de lui montrer comment Il ressuscite les morts, en observant des oiseaux ?',
+        explanation: 'Cet épisode est rapporté dans la sourate Al-Baqara (2:260), pour renforcer la certitude du cœur, non par doute.',
+        choices: [
+          { label: 'Ibrahim (Abraham)', correct: true, feedback: 'Exact ! Allah (عز وجل) lui a demandé de prendre 4 oiseaux, de les répartir sur des collines, puis de les appeler : ils sont revenus à lui vivants.' },
+          { label: 'Moussa (Moïse)', correct: false, feedback: 'Moussa a d\'autres miracles (le bâton, la mer fendue), mais pas celui des oiseaux.' },
+          { label: 'Issa (Jésus)', correct: false, feedback: 'Issa a créé un oiseau d\'argile par la permission d\'Allah (عز وجل), un miracle différent de celui-ci.' },
+          { label: 'Souleymane (Salomon)', correct: false, feedback: 'Souleymane comprenait le langage des oiseaux, mais l\'épisode de la résurrection observée est celui d\'Ibrahim.' }
+        ]
+      },
+      {
+        question: 'Quel prophète a été envoyé au peuple de Madyan pour les rappeler à l\'honnêteté dans le commerce ?',
+        explanation: 'Shu\'ayb insistait particulièrement sur le fait de ne pas fausser les poids et mesures lors des transactions.',
+        choices: [
+          { label: 'Shu\'ayb (عليه السلام)', correct: true, feedback: 'Exact ! Il est souvent surnommé "l\'orateur des prophètes" pour son éloquence à appeler son peuple à la droiture commerciale.' },
+          { label: 'Houd (عليه السلام)', correct: false, feedback: 'Houd a été envoyé au peuple de \'Ad, pas à Madyan.' },
+          { label: 'Salih (عليه السلام)', correct: false, feedback: 'Salih a été envoyé au peuple de Thamoud, pas à Madyan.' },
+          { label: 'Idriss (عليه السلام)', correct: false, feedback: 'Idriss est mentionné dans le Coran pour sa véracité et son savoir, pas pour cet épisode.' }
+        ]
+      },
+      {
+        question: 'Combien de messagers "Oulou-l-\'Azm" (dotés d\'une détermination exceptionnelle) le Coran distingue-t-il ?',
+        explanation: 'Ce sont les 5 prophètes ayant enduré les plus grandes épreuves dans leur mission : Nouh, Ibrahim, Moussa, Issa et Muhammad (ﷺ).',
+        choices: [
+          { label: '5', correct: true, feedback: 'Exact ! Nouh, Ibrahim, Moussa, Issa et Muhammad (ﷺ) forment ce groupe cité en sourate Al-Ahzab (33:7).' },
+          { label: '25', correct: false, feedback: 'On dénombre environ 25 prophètes cités par leur nom dans le Coran, mais seuls 5 portent le titre "Oulou-l-\'Azm".' },
+          { label: '3', correct: false, feedback: 'Le nombre exact rapporté dans le Coran est 5, pas 3.' },
+          { label: '124 000', correct: false, feedback: 'Ce très grand nombre correspond à une estimation traditionnelle du total des prophètes envoyés à l\'humanité, pas au groupe restreint des Oulou-l-\'Azm.' }
+        ]
       }
     ]
   },
@@ -544,6 +674,46 @@ export const HISTORY_THEMES = [
           { label: 'La nuit du 1er Muharram (Nouvel An islamique)', correct: false, feedback: 'Le 1er Muharram marque le début de l\'année, mais ce n\'est pas la nuit mentionnée dans le Coran comme la plus bénie.' },
           { label: 'La nuit du vendredi', correct: false, feedback: 'Le vendredi est un jour béni, mais la nuit la plus méritoire est Laylat Al-Qadr pendant Ramadan.' },
           { label: 'La nuit du 15 Sha\'ban', correct: false, feedback: 'Certains savants mentionnent des mérites pour cette nuit, mais Laylat Al-Qadr est explicitement citée dans le Coran (sourate 97).' }
+        ]
+      },
+      {
+        question: 'Dans quelle grotte le Prophète (ﷺ) a-t-il reçu la toute première révélation ?',
+        explanation: 'Le Prophète (ﷺ) avait l\'habitude de s\'y retirer pour méditer avant même de recevoir la Révélation.',
+        choices: [
+          { label: 'La grotte de Hira, sur le mont An-Nour', correct: true, feedback: 'Exact ! C\'est là que l\'ange Jibril lui est apparu pour la première fois avec le début de la sourate Al-\'Alaq.' },
+          { label: 'La grotte de Thawr', correct: false, feedback: 'La grotte de Thawr est celle où le Prophète (ﷺ) s\'est caché avec Abou Bakr pendant l\'Hégire, pas celle de la première révélation.' },
+          { label: 'Une grotte à Médine', correct: false, feedback: 'La grotte de Hira se trouve près de La Mecque, pas à Médine.' },
+          { label: 'Il n\'y avait pas de grotte, cela s\'est passé dans la Kaaba', correct: false, feedback: 'Non, c\'est bien dans la grotte de Hira, en dehors de La Mecque, que la première révélation a eu lieu.' }
+        ]
+      },
+      {
+        question: 'Quelle est la sourate la plus courte du Coran ?',
+        explanation: 'Cette sourate ne comporte que 3 versets, mais sa récompense est immense selon les hadiths.',
+        choices: [
+          { label: 'Al-Kawthar', correct: true, feedback: 'Exact ! Avec seulement 3 versets, Al-Kawthar est la plus courte sourate du Coran.' },
+          { label: 'Al-Ikhlas', correct: false, feedback: 'Al-Ikhlas a 4 versets — courte, mais pas la plus courte du Coran.' },
+          { label: 'An-Nasr', correct: false, feedback: 'An-Nasr compte 3 versets mais est plus longue en nombre de mots qu\'Al-Kawthar, qui reste la référence de la plus courte.' },
+          { label: 'Al-Fatiha', correct: false, feedback: 'Al-Fatiha a 7 versets, ce n\'est pas la plus courte sourate.' }
+        ]
+      },
+      {
+        question: 'En combien de "Juz\'" (parties égales) le Coran est-il traditionnellement divisé ?',
+        explanation: 'Ce découpage permet notamment de terminer la lecture complète du Coran en un mois, à raison d\'un Juz\' par jour.',
+        choices: [
+          { label: '30', correct: true, feedback: 'Exact ! 30 Juz\', un pour chaque jour du mois de Ramadan par exemple.' },
+          { label: '114', correct: false, feedback: '114 est le nombre de sourates, pas de Juz\'.' },
+          { label: '12', correct: false, feedback: 'Non, le découpage traditionnel est en 30 parties égales.' },
+          { label: '7', correct: false, feedback: 'Le Coran peut aussi se diviser en 7 "Manzil" pour une lecture hebdomadaire, mais le découpage le plus connu est en 30 Juz\'.' }
+        ]
+      },
+      {
+        question: 'En quelle langue le Coran a-t-il été révélé ?',
+        explanation: 'Le Coran affirme lui-même à plusieurs reprises avoir été révélé "en arabe clair".',
+        choices: [
+          { label: 'En arabe', correct: true, feedback: 'Exact ! Le Coran insiste sur ce point (sourate Yusuf 12:2, entre autres) : "Nous l\'avons fait descendre, un Coran en [langue] arabe."' },
+          { label: 'En araméen', correct: false, feedback: 'L\'araméen est la langue de certains textes bibliques anciens, pas celle du Coran.' },
+          { label: 'En hébreu', correct: false, feedback: 'L\'hébreu est la langue de la Torah, pas celle du Coran.' },
+          { label: 'Dans plusieurs langues à la fois', correct: false, feedback: 'Non, le Coran a été révélé exclusivement en arabe ; les traductions sont postérieures et ne sont pas considérées comme "le Coran" lui-même.' }
         ]
       }
     ]
@@ -677,6 +847,56 @@ export const HISTORY_THEMES = [
           { label: 'Halal = obligatoire, Haram = facultatif', correct: false, feedback: 'Non ! "Obligatoire" se dit "Wajib" en arabe. Halal signifie permis (pas obligatoirement requis).' },
           { label: 'Ce sont des noms de prières', correct: false, feedback: 'Halal et Haram ne sont pas des prières mais des qualifications juridiques (licite vs illicite).' }
         ]
+      },
+      {
+        question: 'Que signifie "Ihsan", le 3ème niveau de la religion selon le hadith de Jibril (après Islam et Iman) ?',
+        explanation: 'Ce hadith célèbre distingue 3 niveaux : les actes (Islam), la foi du cœur (Iman) et l\'excellence spirituelle (Ihsan).',
+        choices: [
+          { label: 'Adorer Allah (عز وجل) comme si on Le voyait', correct: true, feedback: 'Exact ! Et si on ne peut atteindre ce niveau, savoir que Lui nous voit — c\'est le sommet de la sincérité dans l\'adoration.' },
+          { label: 'Donner l\'aumône aux pauvres', correct: false, feedback: 'C\'est la Zakat, un pilier de l\'Islam (les actes), pas la définition d\'Ihsan.' },
+          { label: 'Réciter le Coran parfaitement', correct: false, feedback: 'C\'est une belle pratique, mais Ihsan est un état intérieur d\'excellence dans l\'adoration, pas seulement une compétence de récitation.' },
+          { label: 'Faire le Hajj plusieurs fois', correct: false, feedback: 'Le Hajj est un pilier de l\'Islam (les actes), Ihsan concerne la qualité intérieure de l\'adoration.' }
+        ]
+      },
+      {
+        question: 'Que signifie littéralement le mot "Qur\'an" (Coran) ?',
+        explanation: 'Le nom même du Livre saint renvoie à sa fonction première : être récité.',
+        choices: [
+          { label: 'La récitation / la lecture', correct: true, feedback: 'Exact ! "Qara\'a" signifie lire/réciter en arabe — le Coran est fait pour être récité, pas seulement lu silencieusement.' },
+          { label: 'La parole', correct: false, feedback: 'Non, "Kalam" signifie parole. "Qur\'an" désigne spécifiquement l\'acte de réciter.' },
+          { label: 'Le miracle', correct: false, feedback: '"Mu\'jiza" signifie miracle. Le nom "Qur\'an" lui-même renvoie à la récitation.' },
+          { label: 'Le message final', correct: false, feedback: 'C\'est une description juste du Coran, mais ce n\'est pas la signification littérale du mot.' }
+        ]
+      },
+      {
+        question: 'Qu\'est-ce que la "Oumma" en Islam ?',
+        explanation: 'Ce concept dépasse les frontières nationales, ethniques et linguistiques.',
+        choices: [
+          { label: 'La communauté mondiale de tous les croyants musulmans', correct: true, feedback: 'Exact ! Quelle que soit leur origine ou leur pays, tous les musulmans forment une seule Oumma, unie par la foi.' },
+          { label: 'Le nom d\'une prière collective', correct: false, feedback: 'Non, la Oumma désigne la communauté des croyants, pas une prière.' },
+          { label: 'Un pays musulman en particulier', correct: false, feedback: 'La Oumma n\'est liée à aucun pays précis : c\'est un concept universel, au-delà des frontières.' },
+          { label: 'La famille proche du Prophète (ﷺ)', correct: false, feedback: 'Ça, c\'est "Ahl al-Bayt" (la famille du Prophète). La Oumma est bien plus large : toute la communauté musulmane.' }
+        ]
+      },
+      {
+        question: 'Que signifie le mot "Dou\'a" ?',
+        explanation: 'C\'est l\'un des actes d\'adoration les plus intimes et les plus recommandés en Islam.',
+        choices: [
+          { label: 'Une invocation, une supplication personnelle adressée à Allah (عز وجل)', correct: true, feedback: 'Exact ! Le Prophète (ﷺ) a dit que le Dou\'a est "l\'essence de l\'adoration".' },
+          { label: 'Le nom de la 2ème prière de la journée', correct: false, feedback: 'Non, la 2ème prière du jour s\'appelle Dhuhr. Le Dou\'a est une invocation libre, à tout moment.' },
+          { label: 'Un jeûne surérogatoire', correct: false, feedback: 'Non, cela n\'a rien à voir avec le jeûne. Le Dou\'a est une invocation adressée à Allah (عز وجل).' },
+          { label: 'La profession de foi', correct: false, feedback: 'La profession de foi est la Chahada. Le Dou\'a est une invocation personnelle, différente.' }
+        ]
+      },
+      {
+        question: 'Qu\'est-ce que le "Qadar" en Islam ?',
+        explanation: 'C\'est le 6ème pilier de la foi (Iman), l\'un des sujets les plus profonds de la théologie islamique.',
+        choices: [
+          { label: 'Le destin et la prédestination décrétés par Allah (عز وجل)', correct: true, feedback: 'Exact ! Croire au Qadar, c\'est croire que tout ce qui arrive est connu et décrété par Allah (عز وجل), tout en gardant sa responsabilité et son libre arbitre dans ses actes.' },
+          { label: 'La quantité de Zakat à donner', correct: false, feedback: 'Non, le calcul de la Zakat n\'a pas de nom spécifique lié au "Qadar". Le Qadar est un concept théologique sur le destin.' },
+          { label: 'Une prière effectuée la nuit', correct: false, feedback: 'Une prière nocturne s\'appelle Qiyam al-Layl ou Tahajjud, ce n\'est pas le Qadar.' },
+          { label: 'Le nom d\'une sourate du Coran', correct: false, feedback: 'Il existe bien une sourate "Al-Qadr" (le Destin/la Valeur), mais "Qadar" désigne ici le concept théologique de prédestination.' }
+        ]
       }
     ]
   },
@@ -806,6 +1026,46 @@ export const HISTORY_THEMES = [
           { label: 'On ne doit respecter que les voisins musulmans', correct: false, feedback: 'Faux ! Le hadith parle du voisin en général, sans distinction de religion. Le bon comportement est universel.' },
           { label: 'Les voisins n\'ont aucun droit particulier', correct: false, feedback: 'Au contraire ! Le Prophète (ﷺ) : "Celui qui croit en Allah (عز وجل) et au Jour Dernier, qu\'il soit bon envers son voisin."' },
           { label: 'Il faut les inviter tous les vendredis', correct: false, feedback: 'C\'est une belle initiative mais le hadith parle d\'un devoir de respect et de bienveillance plus global.' }
+        ]
+      },
+      {
+        question: 'Que recommande l\'Islam au sujet des orphelins ?',
+        explanation: 'Le Prophète (ﷺ) lui-même était orphelin, ce qui rend cet enseignement particulièrement fort dans sa vie.',
+        choices: [
+          { label: 'Bien les traiter et gérer leurs biens avec justice', correct: true, feedback: 'Exact ! Le Prophète (ﷺ) a dit : "Moi et celui qui s\'occupe d\'un orphelin serons ainsi au Paradis" en joignant l\'index et le majeur.' },
+          { label: 'Les orphelins n\'ont pas de statut particulier en Islam', correct: false, feedback: 'Faux ! Le Coran consacre plusieurs versets à la protection des orphelins et de leurs biens.' },
+          { label: 'Il faut éviter de s\'en occuper pour ne pas avoir de responsabilité', correct: false, feedback: 'Au contraire, s\'occuper d\'un orphelin est extrêmement valorisé et récompensé en Islam.' },
+          { label: 'Seule leur famille proche peut s\'en occuper', correct: false, feedback: 'Non, prendre soin d\'un orphelin, même sans lien de parenté, est une œuvre très méritoire.' }
+        ]
+      },
+      {
+        question: 'Quel enseignement le Prophète (ﷺ) a-t-il transmis sur la bienveillance envers les animaux ?',
+        explanation: 'Plusieurs hadiths authentiques illustrent l\'importance de la miséricorde envers toute créature.',
+        choices: [
+          { label: 'Une femme a été punie pour avoir affamé un chat, un homme pardonné pour avoir donné à boire à un chien assoiffé', correct: true, feedback: 'Exact ! Ces deux hadiths (Bukhari/Muslim) montrent que la bienveillance envers les animaux est prise très au sérieux en Islam.' },
+          { label: 'Les animaux n\'ont aucune importance en Islam', correct: false, feedback: 'Faux ! Plusieurs hadiths rappellent explicitement le devoir de bienveillance envers les animaux.' },
+          { label: 'Il est recommandé de maltraiter les animaux nuisibles uniquement', correct: false, feedback: 'Non, la miséricorde envers les créatures est un principe général, pas une exception ciblée.' },
+          { label: 'Seuls les animaux domestiques comptent', correct: false, feedback: 'Les hadiths sur la bienveillance envers les animaux ne font pas cette distinction.' }
+        ]
+      },
+      {
+        question: 'Comment l\'Islam qualifie-t-il la médisance (Ghiba, parler dans le dos de quelqu\'un) ?',
+        explanation: 'Le Coran utilise une image très forte pour décourager ce comportement répandu.',
+        choices: [
+          { label: 'C\'est comparé à manger la chair de son frère mort', correct: true, feedback: 'Exact ! Sourate Al-Hujurat (49:12) : "L\'un de vous aimerait-il manger la chair de son frère mort ? Vous en auriez horreur !"' },
+          { label: 'C\'est encouragé si c\'est pour rire', correct: false, feedback: 'Non, la médisance reste interdite même sous forme de plaisanterie si elle porte atteinte à autrui.' },
+          { label: 'Ce n\'est un problème que si la personne l\'apprend', correct: false, feedback: 'Non, la médisance est un péché en soi, indépendamment du fait que la personne concernée l\'apprenne ou non.' },
+          { label: 'C\'est autorisé entre proches amis', correct: false, feedback: 'Non, l\'interdiction de la médisance ne dépend pas du niveau de proximité entre les personnes.' }
+        ]
+      },
+      {
+        question: 'Que recommande l\'Islam pour gérer la colère ?',
+        explanation: 'Plusieurs hadiths donnent des conseils pratiques et progressifs pour désamorcer la colère.',
+        choices: [
+          { label: 'Se retenir, s\'asseoir ou s\'allonger, et faire les ablutions', correct: true, feedback: 'Exact ! Le Prophète (ﷺ) a enseigné : si tu es debout en colère, assieds-toi ; si assis, allonge-toi ; et l\'eau des ablutions apaise, car la colère "vient du feu".' },
+          { label: 'Exprimer sa colère le plus fort possible pour l\'évacuer', correct: false, feedback: 'Non, c\'est l\'inverse : le Prophète (ﷺ) a défini "le fort" comme celui qui se maîtrise en colère, pas celui qui l\'exprime violemment.' },
+          { label: 'La colère est toujours interdite, même face à une injustice', correct: false, feedback: 'Non, la colère n\'est pas interdite en soi (le Prophète (ﷺ) se mettait parfois en colère pour une injustice) ; ce qui est visé, c\'est la maîtrise de soi.' },
+          { label: 'Il n\'y a aucune recommandation à ce sujet', correct: false, feedback: 'Si, plusieurs hadiths authentiques donnent des conseils précis et pratiques pour gérer la colère.' }
         ]
       }
     ]
@@ -939,6 +1199,46 @@ export const HISTORY_THEMES = [
           { label: 'La plus grande mosquée d\'Afrique', correct: false, feedback: 'Al-Qarawiyyin a une mosquée, mais elle est reconnue comme université, pas comme la plus grande mosquée.' },
           { label: 'Un musée d\'art islamique', correct: false, feedback: 'C\'est une université active, pas un musée ! Elle a formé des générations de savants.' },
           { label: 'La bibliothèque personnelle d\'un roi', correct: false, feedback: 'C\'est une fondation pieuse (Waqf) créée par Fatima Al-Fihri, pas une collection royale.' }
+        ]
+      },
+      {
+        question: 'Qui est Al-Khawarizmi, dont le nom a donné naissance au mot "algorithme" ?',
+        explanation: 'Son ouvrage fondateur "Al-Jabr wa\'l-Muqabala" est aussi à l\'origine du mot "algèbre".',
+        choices: [
+          { label: 'Un mathématicien et astronome persan musulman du IXe siècle', correct: true, feedback: 'Exact ! Son nom latinisé "Algoritmi" a donné le mot "algorithme", et son livre a donné le mot "algèbre".' },
+          { label: 'Un philosophe grec de l\'Antiquité', correct: false, feedback: 'Non, Al-Khawarizmi vivait à Bagdad au IXe siècle, pendant l\'âge d\'or islamique, pas dans la Grèce antique.' },
+          { label: 'Un roi de Perse', correct: false, feedback: 'Al-Khawarizmi n\'était pas un roi, mais un savant travaillant notamment à la Maison de la Sagesse de Bagdad.' },
+          { label: 'Un inventeur moderne de l\'informatique', correct: false, feedback: 'Non, Al-Khawarizmi a vécu il y a plus de 1200 ans, bien avant l\'informatique — mais son nom est à l\'origine du mot "algorithme".' }
+        ]
+      },
+      {
+        question: 'Quel instrument astronomique les savants musulmans ont-ils particulièrement perfectionné pour mesurer la position des étoiles et s\'orienter ?',
+        explanation: 'Cet instrument, hérité de l\'Antiquité grecque, a été considérablement amélioré et diffusé par les astronomes musulmans, notamment pour déterminer la Qibla et les heures de prière.',
+        choices: [
+          { label: 'L\'astrolabe', correct: true, feedback: 'Exact ! Les astronomes musulmans ont grandement perfectionné l\'astrolabe, en faisant un outil essentiel de navigation et d\'astronomie pendant des siècles.' },
+          { label: 'Le télescope', correct: false, feedback: 'Le télescope est une invention plus tardive (XVIIe siècle en Europe), pas un instrument de l\'âge d\'or islamique.' },
+          { label: 'La boussole magnétique', correct: false, feedback: 'La boussole a une origine chinoise. L\'instrument phare des astronomes musulmans est l\'astrolabe.' },
+          { label: 'Le microscope', correct: false, feedback: 'Le microscope concerne l\'infiniment petit, pas l\'astronomie. C\'est l\'astrolabe qui a été perfectionné pour observer les astres.' }
+        ]
+      },
+      {
+        question: 'Quelle est la contribution majeure d\'Ibn Khaldoun (XIVe siècle) ?',
+        explanation: 'Son œuvre "Al-Muqaddima" (Les Prolégomènes) est considérée comme fondatrice dans plusieurs sciences sociales.',
+        choices: [
+          { label: 'Précurseur de la sociologie et de la méthodologie historique', correct: true, feedback: 'Exact ! Dans son "Al-Muqaddima", il pose les bases de l\'analyse des sociétés, de l\'économie et de l\'historiographie scientifique.' },
+          { label: 'Inventeur de l\'algèbre', correct: false, feedback: 'C\'est Al-Khawarizmi, quelques siècles avant lui, qui est associé à l\'algèbre.' },
+          { label: 'Pionnier de la chirurgie', correct: false, feedback: 'C\'est Al-Zahrawi qui est reconnu comme pionnier de la chirurgie, pas Ibn Khaldoun.' },
+          { label: 'Fondateur d\'un grand observatoire astronomique', correct: false, feedback: 'C\'est Nasir al-Din al-Tusi qui a fondé l\'observatoire de Maragha. Ibn Khaldoun est reconnu pour ses travaux en sciences sociales.' }
+        ]
+      },
+      {
+        question: 'Qui a fondé le célèbre observatoire astronomique de Maragha au XIIIe siècle ?',
+        explanation: 'Cet observatoire, situé dans l\'actuel Iran, a rassemblé des savants de tout le monde musulman et a influencé l\'astronomie bien au-delà, y compris en Europe.',
+        choices: [
+          { label: 'Nasir al-Din al-Tusi', correct: true, feedback: 'Exact ! Cet astronome et mathématicien a dirigé cet observatoire majeur, où ont été produites des tables astronomiques très précises pour l\'époque.' },
+          { label: 'Ibn Sina (Avicenne)', correct: false, feedback: 'Ibn Sina est surtout connu pour la médecine et la philosophie, pas pour cet observatoire précis.' },
+          { label: 'Al-Zahrawi', correct: false, feedback: 'Al-Zahrawi est le pionnier de la chirurgie, pas un astronome fondateur d\'observatoire.' },
+          { label: 'Ibn Al-Haytham', correct: false, feedback: 'Ibn Al-Haytham est le père de l\'optique moderne, mais ce n\'est pas lui qui a fondé l\'observatoire de Maragha.' }
         ]
       }
     ]

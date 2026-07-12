@@ -139,6 +139,94 @@ export const COMMON_DUAS = [
     phonetic: "Allāhumma ftaḥ lī abwāba raḥmatik",
     meaning: "Ô Allah (عز وجل), ouvre-moi les portes de Ta miséricorde.",
     tag: "Quotidien"
+  },
+  {
+    id: "dua-leaving-mosque",
+    title: "En sortant de la Mosquée",
+    arabic: "اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ",
+    phonetic: "Allāhumma innī as'aluka min faḍlik",
+    meaning: "Ô Allah (عز وجل), je Te demande de Ta faveur.",
+    tag: "Quotidien"
+  },
+  {
+    id: "dua-before-eating",
+    title: "Avant de manger",
+    arabic: "بِسْمِ اللَّهِ",
+    phonetic: "Bismillāh",
+    meaning: "Au nom d'Allah (عز وجل).",
+    tag: "Quotidien"
+  },
+  {
+    id: "dua-after-eating",
+    title: "Après avoir mangé",
+    arabic: "الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ",
+    phonetic: "Al-ḥamdu lillāhi lladhī aṭ'amanī hādhā wa razaqanīhi min ghayri ḥawlin minnī wa lā quwwah",
+    meaning: "Louange à Allah (عز وجل) qui m'a nourri de ceci et me l'a accordé sans force ni pouvoir de ma part.",
+    tag: "Quotidien"
+  },
+  {
+    id: "dua-leaving-home",
+    title: "En sortant de la maison",
+    arabic: "بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
+    phonetic: "Bismillāhi tawakkaltu 'alā Llāhi wa lā ḥawla wa lā quwwata illā billāh",
+    meaning: "Au nom d'Allah (عز وجل), je m'en remets à Allah (عز وجل), il n'y a de force ni de puissance qu'en Allah (عز وجل).",
+    tag: "Quotidien"
+  },
+  {
+    id: "dua-before-sleep",
+    title: "Avant de dormir",
+    arabic: "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا",
+    phonetic: "Bismika Llāhumma amūtu wa aḥyā",
+    meaning: "En Ton nom, ô Allah (عز وجل), je meurs et je vis.",
+    tag: "Quotidien"
+  },
+  {
+    id: "dua-travel",
+    title: "En voyage",
+    arabic: "سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَٰذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ",
+    phonetic: "Subḥāna lladhī sakhkhara lanā hādhā wa mā kunnā lahu muqrinīn",
+    meaning: "Gloire à Celui qui a mis ceci à notre service, alors que nous n'aurions pu le maîtriser par nous-mêmes.",
+    tag: "Coranique"
+  },
+  {
+    id: "dua-anxiety",
+    title: "Face à l'angoisse",
+    arabic: "حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ",
+    phonetic: "Ḥasbunā Llāhu wa ni'ma l-wakīl",
+    meaning: "Allah (عز وجل) nous suffit, Il est le meilleur garant.",
+    tag: "Coranique"
+  },
+  {
+    id: "dua-good-in-both-worlds",
+    title: "Le bien ici-bas et dans l'au-delà",
+    arabic: "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+    phonetic: "Rabbanā ātinā fī d-dunyā ḥasanatan wa fī l-ākhirati ḥasanatan wa qinā 'adhāba n-nār",
+    meaning: "Ô notre Seigneur, accorde-nous belle part ici-bas et belle part dans l'au-delà, et préserve-nous du châtiment du Feu.",
+    tag: "Coranique"
+  },
+  {
+    id: "dua-patience",
+    title: "Pour la patience",
+    arabic: "رَبَّنَا أَفْرِغْ عَلَيْنَا صَبْرًا وَثَبِّتْ أَقْدَامَنَا",
+    phonetic: "Rabbanā afrigh 'alaynā ṣabran wa thabbit aqdāmanā",
+    meaning: "Ô notre Seigneur, déverse sur nous la patience et affermis nos pas.",
+    tag: "Coranique"
+  },
+  {
+    id: "dua-thankfulness",
+    title: "Pour être reconnaissant",
+    arabic: "رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ الَّتِي أَنْعَمْتَ عَلَيَّ",
+    phonetic: "Rabbi awzi'nī an ashkura ni'mataka llatī an'amta 'alayya",
+    meaning: "Ô mon Seigneur, inspire-moi de Te être reconnaissant pour Ton bienfait dont Tu m'as comblé.",
+    tag: "Coranique"
+  },
+  {
+    id: "dua-guidance-truth",
+    title: "Pour reconnaître le vrai du faux",
+    arabic: "رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا",
+    phonetic: "Rabbanā lā tuzigh qulūbanā ba'da idh hadaytanā",
+    meaning: "Ô notre Seigneur, ne laisse pas dévier nos cœurs après nous avoir guidés.",
+    tag: "Coranique"
   }
 ];
 
@@ -165,5 +253,32 @@ export const QURAN_VERSES = [
       { name: "Récitateur 1", file: "audio/Bakara Ayat 1-5.mp3" },
       { name: "Récitateur 2", file: "audio/Surat Baqarah 1-5 .mp3" }
     ]
+  },
+  {
+    id: "ikhlas-full",
+    title: "Sourate Al-Ikhlas (Complète)",
+    subtitle: "Le monothéisme pur",
+    arabic: "قُلْ هُوَ اللَّهُ أَحَدٌ\nاللَّهُ الصَّمَدُ\nلَمْ يَلِدْ وَلَمْ يُولَدْ\nوَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ",
+    phonetic: "Qul huwa Llāhu aḥad.\nAllāhu ṣ-ṣamad.\nLam yalid wa lam yūlad.\nWa lam yakun lahu kufuwan aḥad.",
+    meaning: "Dis : « Il est Allah (عز وجل), Unique.\nAllah (عز وجل), Le Seul à être imploré pour ce que nous désirons.\nIl n'a jamais engendré, n'a pas été engendré non plus.\nEt nul n'est égal à Lui. »",
+    tag: "Coran - Sourate 112"
+  },
+  {
+    id: "falaq-full",
+    title: "Sourate Al-Falaq (Complète)",
+    subtitle: "La protection contre le mal",
+    arabic: "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ\nمِنْ شَرِّ مَا خَلَقَ\nوَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ\nوَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ\nوَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ",
+    phonetic: "Qul a'ūdhu bi-rabbi l-falaq.\nMin sharri mā khalaq.\nWa min sharri ghāsiqin idhā waqab.\nWa min sharri n-naffāthāti fī l-'uqad.\nWa min sharri ḥāsidin idhā ḥasad.",
+    meaning: "Dis : « Je cherche protection auprès du Seigneur de l'aube naissante,\ncontre le mal des êtres qu'Il a créés,\ncontre le mal de l'obscurité quand elle s'étend,\ncontre le mal de celles qui soufflent sur les nœuds,\net contre le mal de l'envieux quand il envie. »",
+    tag: "Coran - Sourate 113"
+  },
+  {
+    id: "nas-full",
+    title: "Sourate An-Nas (Complète)",
+    subtitle: "La protection auprès du Seigneur des hommes",
+    arabic: "قُلْ أَعُوذُ بِرَبِّ النَّاسِ\nمَلِكِ النَّاسِ\nإِلَٰهِ النَّاسِ\nمِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ\nالَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ\nمِنَ الْجِنَّةِ وَالنَّاسِ",
+    phonetic: "Qul a'ūdhu bi-rabbi n-nās.\nMaliki n-nās.\nIlāhi n-nās.\nMin sharri l-waswāsi l-khannās.\nAlladhī yuwaswisu fī ṣudūri n-nās.\nMina l-jinnati wa n-nās.",
+    meaning: "Dis : « Je cherche protection auprès du Seigneur des hommes,\nle Souverain des hommes,\nle Dieu des hommes,\ncontre le mal du mauvais conseiller, furtif,\nqui souffle le mal dans les poitrines des hommes,\nqu'il soit des djinns ou des hommes. »",
+    tag: "Coran - Sourate 114"
   }
 ];
