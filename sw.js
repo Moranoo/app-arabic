@@ -27,10 +27,11 @@ const APP_SHELL = [
 ];
 
 self.addEventListener('install', (event) => {
+  // Don't skipWaiting here: a new worker should sit in "waiting" until the
+  // page asks it to take over, so the update-available banner has something
+  // to offer instead of silently swapping the app out from under the user.
   event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(APP_SHELL))
-      .then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL))
   );
 });
 
@@ -40,6 +41,14 @@ self.addEventListener('activate', (event) => {
       .then((keys) => Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))))
       .then(() => self.clients.claim())
   );
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data === 'SKIP_WAITING') {
+    self.skipWaiting();
+  } else if (event.data === 'GET_VERSION' && event.ports[0]) {
+    event.ports[0].postMessage(CACHE_VERSION);
+  }
 });
 
 self.addEventListener('fetch', (event) => {
