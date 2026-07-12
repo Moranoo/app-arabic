@@ -101,13 +101,13 @@ function generateVowelExercises(count) {
       const choices = buildChoices(tashkeel.name, distractors.map(d => d.name));
 
       exercises.push({
-        render: (container, onAnswer) => {
+        render: (container, onAnswer, onNext) => {
           renderQuiz(container, {
             prompt: 'Quel signe voyelle est present ?',
             display: display,
             displayClass: 'exercise__display--with-tashkeel',
             choices: choices.map(c => ({ label: c.value, correct: c.correct }))
-          }, onAnswer);
+          }, onAnswer, onNext);
         }
       });
     } else if (type === 1) {
@@ -117,14 +117,14 @@ function generateVowelExercises(count) {
       const choices = buildChoices(correctDisplay, distractors.map(d => baseLetter + d.symbol));
 
       exercises.push({
-        render: (container, onAnswer) => {
+        render: (container, onAnswer, onNext) => {
           renderQuiz(container, {
             prompt: `Trouvez la lettre avec "${tashkeel.name}" (${tashkeel.description.split("'")[1] || tashkeel.sound})`,
             display: tashkeel.name,
             displayClass: 'exercise__display--name',
             choices: choices.map(c => ({ label: c.value, correct: c.correct })),
             isArabicChoice: true
-          }, onAnswer);
+          }, onAnswer, onNext);
         }
       });
     } else {
@@ -134,13 +134,13 @@ function generateVowelExercises(count) {
       const choices = buildChoices(tashkeel.sound, distractors.map(d => d.sound));
 
       exercises.push({
-        render: (container, onAnswer) => {
+        render: (container, onAnswer, onNext) => {
           renderQuiz(container, {
             prompt: 'Quel son produit cette voyelle ?',
             display: display,
             displayClass: 'exercise__display--with-tashkeel',
             choices: choices.map(c => ({ label: c.value, correct: c.correct }))
-          }, onAnswer);
+          }, onAnswer, onNext);
         }
       });
     }

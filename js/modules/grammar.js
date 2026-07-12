@@ -286,7 +286,7 @@ function generateGrammarExercises(count) {
       // Type 0: 3-way classify (Nom / Verbe / Particule)
       const word = selectedWords[i];
       exercises.push({
-        render: (container, onAnswer) => {
+        render: (container, onAnswer, onNext) => {
           renderClassify(container, {
             prompt: 'Quelle est la categorie de ce mot ?',
             display: word.arabic,
@@ -298,7 +298,7 @@ function generateGrammarExercises(count) {
               value: catId
             })),
             correctValue: word.category
-          }, onAnswer);
+          }, onAnswer, onNext);
         }
       });
     } else if (type === 1) {
@@ -310,13 +310,13 @@ function generateGrammarExercises(count) {
       ]);
 
       exercises.push({
-        render: (container, onAnswer) => {
+        render: (container, onAnswer, onNext) => {
           renderQuiz(container, {
             prompt: 'Phrase nominale ou verbale ?',
             display: sentence.arabic,
             displayClass: 'exercise__display--with-tashkeel',
             choices
-          }, onAnswer);
+          }, onAnswer, onNext);
         }
       });
     } else if (type === 2) {
@@ -329,13 +329,13 @@ function generateGrammarExercises(count) {
       }));
 
       exercises.push({
-        render: (container, onAnswer) => {
+        render: (container, onAnswer, onNext) => {
           renderMatching(container, {
             prompt: 'Associez chaque preposition a son sens',
             pairs,
             leftIsArabic: true,
             rightIsArabic: false
-          }, onAnswer);
+          }, onAnswer, onNext);
         }
       });
     } else if (type === 3) {
@@ -358,14 +358,14 @@ function generateGrammarExercises(count) {
       ]);
 
       exercises.push({
-        render: (container, onAnswer) => {
+        render: (container, onAnswer, onNext) => {
           renderFillBlank(container, {
             prompt: 'Completez la phrase :',
             sentenceWords,
             blankIndex,
             choices,
             isArabic: true
-          }, onAnswer);
+          }, onAnswer, onNext);
         }
       });
     } else {
@@ -379,12 +379,12 @@ function generateGrammarExercises(count) {
       }));
 
       exercises.push({
-        render: (container, onAnswer) => {
+        render: (container, onAnswer, onNext) => {
           renderSentenceReader(container, {
             prompt: 'Decouvrez cette phrase mot par mot',
             words,
             fullMeaning: sentence.fullMeaning
-          }, onAnswer);
+          }, onAnswer, onNext);
         }
       });
     }

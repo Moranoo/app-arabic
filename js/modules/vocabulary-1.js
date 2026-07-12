@@ -306,14 +306,14 @@ function generateExercises(count) {
       const distractors = pickRandom(pool.filter(w => w.meaning !== word.meaning), 3);
       const choices = buildChoices(word.meaning, distractors.map(d => d.meaning));
       exercises.push({
-        render: (container, onAnswer) => {
+        render: (container, onAnswer, onNext) => {
           renderQuiz(container, {
             prompt: 'Que signifie ce mot-outil ?',
             display: word.arabic,
             displayClass: 'exercise__display--with-tashkeel',
             choices: choices.map(c => ({ label: c.value, correct: c.correct })),
             audioText: word.arabic
-          }, onAnswer);
+          }, onAnswer, onNext);
         }
       });
 
@@ -322,14 +322,14 @@ function generateExercises(count) {
       const distractors = pickRandom(pool.filter(w => w.arabic !== word.arabic), 3);
       const choices = buildChoices(word.arabic, distractors.map(d => d.arabic));
       exercises.push({
-        render: (container, onAnswer) => {
+        render: (container, onAnswer, onNext) => {
           renderQuiz(container, {
             prompt: 'Trouvez le mot arabe correspondant',
             display: word.meaning,
             displayClass: 'exercise__display--name',
             choices: choices.map(c => ({ label: c.value, correct: c.correct })),
             isArabicChoice: true
-          }, onAnswer);
+          }, onAnswer, onNext);
         }
       });
 
@@ -338,13 +338,13 @@ function generateExercises(count) {
       const sample = pickRandom(pool, 4);
       const pairs = sample.map(w => ({ id: w.id, left: w.arabic, right: w.meaning }));
       exercises.push({
-        render: (container, onAnswer) => {
+        render: (container, onAnswer, onNext) => {
           renderMatching(container, {
             prompt: 'Associez chaque mot a sa signification',
             pairs,
             leftIsArabic: true,
             rightIsArabic: false
-          }, onAnswer);
+          }, onAnswer, onNext);
         }
       });
 
@@ -355,14 +355,14 @@ function generateExercises(count) {
         const distractors = pickRandom(pool.filter(w => w.meaning !== item.meaning), 3);
         const choices = buildChoices(item.meaning, distractors.map(d => d.meaning));
         exercises.push({
-          render: (container, onAnswer) => {
+          render: (container, onAnswer, onNext) => {
             renderQuiz(container, {
               prompt: `Dans "${item.example.meaning}", que signifie le mot souligne ?`,
               display: item.arabic,
               displayClass: 'exercise__display--with-tashkeel',
               choices: choices.map(c => ({ label: c.value, correct: c.correct })),
               audioText: item.arabic
-            }, onAnswer);
+            }, onAnswer, onNext);
           }
         });
       }
@@ -373,14 +373,14 @@ function generateExercises(count) {
       const wordCat = categories.includes(word.category) ? word.category : categories[0];
       const choices = shuffle(categories.map(c => ({ label: c, correct: c === wordCat })));
       exercises.push({
-        render: (container, onAnswer) => {
+        render: (container, onAnswer, onNext) => {
           renderQuiz(container, {
             prompt: 'Quelle est la nature de ce mot ?',
             display: word.arabic,
             displayClass: 'exercise__display--with-tashkeel',
             choices,
             audioText: word.arabic
-          }, onAnswer);
+          }, onAnswer, onNext);
         }
       });
     }

@@ -119,7 +119,7 @@ function generateSolarLunarExercises(count) {
       // Classify: show a letter, solar or lunar?
       const letter = selectedLetters[i];
       exercises.push({
-        render: (container, onAnswer) => {
+        render: (container, onAnswer, onNext) => {
           renderClassify(container, {
             prompt: 'Cette lettre est-elle solaire ou lunaire ?',
             display: letter.letter,
@@ -129,7 +129,7 @@ function generateSolarLunarExercises(count) {
               { label: 'Lunaire', icon: '🌙', variantClass: 'classify-btn--lunar', value: 'lunar' }
             ],
             correctValue: letter.type
-          }, onAnswer);
+          }, onAnswer, onNext);
         }
       });
     } else if (type === 1) {
@@ -146,13 +146,13 @@ function generateSolarLunarExercises(count) {
       const choices = buildChoices(word.pronunciation, distractors.map(d => d.pronunciation));
 
       exercises.push({
-        render: (container, onAnswer) => {
+        render: (container, onAnswer, onNext) => {
           renderQuiz(container, {
             prompt: 'Comment se prononce ce mot ?',
             display: word.word,
             displayClass: 'exercise__display--with-tashkeel',
             choices: choices.map(c => ({ label: c.value, correct: c.correct }))
-          }, onAnswer);
+          }, onAnswer, onNext);
         }
       });
     } else {
@@ -164,13 +164,13 @@ function generateSolarLunarExercises(count) {
       ]);
 
       exercises.push({
-        render: (container, onAnswer) => {
+        render: (container, onAnswer, onNext) => {
           renderQuiz(container, {
             prompt: `Le mot "${word.meaning}" contient une lettre...`,
             display: word.word,
             displayClass: 'exercise__display--with-tashkeel',
             choices
-          }, onAnswer);
+          }, onAnswer, onNext);
         }
       });
     }

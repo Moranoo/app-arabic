@@ -684,14 +684,14 @@ function generateVocabularyExercises(count) {
       const choices = buildChoices(word.meaning, distractors.map(d => d.meaning));
 
       exercises.push({
-        render: (container, onAnswer) => {
+        render: (container, onAnswer, onNext) => {
           renderQuiz(container, {
             prompt: 'Que signifie ce mot ?',
             display: word.arabic,
             displayClass: 'exercise__display--with-tashkeel',
             choices: choices.map(c => ({ label: c.value, correct: c.correct })),
             audioText: word.arabic
-          }, onAnswer);
+          }, onAnswer, onNext);
         }
       });
 
@@ -702,14 +702,14 @@ function generateVocabularyExercises(count) {
       const choices = buildChoices(word.arabic, distractors.map(d => d.arabic));
 
       exercises.push({
-        render: (container, onAnswer) => {
+        render: (container, onAnswer, onNext) => {
           renderQuiz(container, {
             prompt: 'Trouvez le mot arabe correspondant',
             display: word.meaning,
             displayClass: 'exercise__display--name',
             choices: choices.map(c => ({ label: c.value, correct: c.correct })),
             isArabicChoice: true
-          }, onAnswer);
+          }, onAnswer, onNext);
         }
       });
 
@@ -723,13 +723,13 @@ function generateVocabularyExercises(count) {
       }));
 
       exercises.push({
-        render: (container, onAnswer) => {
+        render: (container, onAnswer, onNext) => {
           renderMatching(container, {
             prompt: 'Associez chaque mot arabe a sa signification',
             pairs,
             leftIsArabic: true,
             rightIsArabic: false
-          }, onAnswer);
+          }, onAnswer, onNext);
         }
       });
 
@@ -742,13 +742,13 @@ function generateVocabularyExercises(count) {
       const backText = backParts.join('\n');
 
       exercises.push({
-        render: (container, onAnswer) => {
+        render: (container, onAnswer, onNext) => {
           renderFlashcard(container, {
             prompt: 'Connaissez-vous ce mot ?',
             front: { text: qw.arabic },
             back: { text: backText },
             audioText: qw.arabic
-          }, onAnswer);
+          }, onAnswer, onNext);
         }
       });
 
@@ -766,14 +766,14 @@ function generateVocabularyExercises(count) {
       const choices = buildChoices(correctWord.arabic, distractorWords.map(d => d.arabic));
 
       exercises.push({
-        render: (container, onAnswer) => {
+        render: (container, onAnswer, onNext) => {
           renderQuiz(container, {
             prompt: `Quel mot appartient a la racine "${family.root}" (${family.meaning}) ?`,
             display: family.root,
             displayClass: 'exercise__display--with-tashkeel',
             choices: choices.map(c => ({ label: c.value, correct: c.correct })),
             isArabicChoice: true
-          }, onAnswer);
+          }, onAnswer, onNext);
         }
       });
     } else {
@@ -781,13 +781,13 @@ function generateVocabularyExercises(count) {
       const letters = [...word.arabic];
 
       exercises.push({
-        render: (container, onAnswer) => {
+        render: (container, onAnswer, onNext) => {
           renderBuilder(container, {
             prompt: `Épelez ce mot en arabe : ${word.meaning}`,
             parts: letters,
             correctOrder: letters,
             audioText: word.arabic
-          }, onAnswer);
+          }, onAnswer, onNext);
         }
       });
     }

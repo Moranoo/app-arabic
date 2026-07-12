@@ -294,14 +294,14 @@ function generateExercises(count) {
       const distractors = pickRandom(pool.filter(w => w.meaning !== word.meaning), 3);
       const choices = buildChoices(word.meaning, distractors.map(d => d.meaning));
       exercises.push({
-        render: (container, onAnswer) => {
+        render: (container, onAnswer, onNext) => {
           renderQuiz(container, {
             prompt: 'Que signifie ce mot coranique ?',
             display: word.arabic,
             displayClass: 'exercise__display--with-tashkeel',
             choices: choices.map(c => ({ label: c.value, correct: c.correct })),
             audioText: word.arabic
-          }, onAnswer);
+          }, onAnswer, onNext);
         }
       });
 
@@ -310,14 +310,14 @@ function generateExercises(count) {
       const distractors = pickRandom(pool.filter(w => w.arabic !== word.arabic), 3);
       const choices = buildChoices(word.arabic, distractors.map(d => d.arabic));
       exercises.push({
-        render: (container, onAnswer) => {
+        render: (container, onAnswer, onNext) => {
           renderQuiz(container, {
             prompt: 'Trouvez le mot arabe correspondant',
             display: word.meaning,
             displayClass: 'exercise__display--name',
             choices: choices.map(c => ({ label: c.value, correct: c.correct })),
             isArabicChoice: true
-          }, onAnswer);
+          }, onAnswer, onNext);
         }
       });
 
@@ -326,13 +326,13 @@ function generateExercises(count) {
       const sample = pickRandom(pool, 4);
       const pairs = sample.map(w => ({ id: w.id, left: w.arabic, right: w.meaning }));
       exercises.push({
-        render: (container, onAnswer) => {
+        render: (container, onAnswer, onNext) => {
           renderMatching(container, {
             prompt: 'Associez chaque mot a sa signification',
             pairs,
             leftIsArabic: true,
             rightIsArabic: false
-          }, onAnswer);
+          }, onAnswer, onNext);
         }
       });
 
@@ -342,13 +342,13 @@ function generateExercises(count) {
       if (word.root) backParts.push(`Racine : ${word.root}`);
       if (word.derived && word.derived.length > 0) backParts.push(`Derives : ${word.derived.join(' - ')}`);
       exercises.push({
-        render: (container, onAnswer) => {
+        render: (container, onAnswer, onNext) => {
           renderFlashcard(container, {
             prompt: 'Connaissez-vous ce mot ?',
             front: { text: word.arabic },
             back: { text: backParts.join('\n') },
             audioText: word.arabic
-          }, onAnswer);
+          }, onAnswer, onNext);
         }
       });
 
@@ -359,7 +359,7 @@ function generateExercises(count) {
         const distractors = pickRandom(pool.filter(x => x.meaning !== w.meaning), 3);
         const choices = buildChoices(w.meaning, distractors.map(d => d.meaning));
         exercises.push({
-          render: (container, onAnswer) => {
+          render: (container, onAnswer, onNext) => {
             const derivedStr = w.derived.slice(0, 3).join(' \u2022 ');
             renderQuiz(container, {
               prompt: `Ce mot et ses derives (${derivedStr}) signifient :`,
@@ -367,7 +367,7 @@ function generateExercises(count) {
               displayClass: 'exercise__display--with-tashkeel',
               choices: choices.map(c => ({ label: c.value, correct: c.correct })),
               audioText: w.arabic
-            }, onAnswer);
+            }, onAnswer, onNext);
           }
         });
       }
@@ -385,14 +385,14 @@ function generateExercises(count) {
           { label: 'Particule (حرف)', correct: false }
         ]);
         exercises.push({
-          render: (container, onAnswer) => {
+          render: (container, onAnswer, onNext) => {
             renderQuiz(container, {
               prompt: 'Quelle est la nature de ce mot ?',
               display: word.arabic,
               displayClass: 'exercise__display--with-tashkeel',
               choices,
               audioText: word.arabic
-            }, onAnswer);
+            }, onAnswer, onNext);
           }
         });
       }

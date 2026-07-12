@@ -128,14 +128,14 @@ function generateReadingExercises(count) {
       const choices = buildChoices(syllable.phonetic, distractors.map(d => d.phonetic));
 
       exercises.push({
-        render: (container, onAnswer) => {
+        render: (container, onAnswer, onNext) => {
           renderQuiz(container, {
             prompt: 'Comment se lit cette syllabe ?',
             display: syllable.text,
             displayClass: 'exercise__display--with-tashkeel',
             choices: choices.map(c => ({ label: c.value, correct: c.correct })),
             audioText: syllable.text
-          }, onAnswer);
+          }, onAnswer, onNext);
         }
       });
     } else if (type === 1) {
@@ -146,14 +146,14 @@ function generateReadingExercises(count) {
       const choices = buildChoices(word.phonetic, distractors.map(d => d.phonetic));
 
       exercises.push({
-        render: (container, onAnswer) => {
+        render: (container, onAnswer, onNext) => {
           renderQuiz(container, {
             prompt: 'Comment se lit ce mot ?',
             display: word.text,
             displayClass: 'exercise__display--with-tashkeel',
             choices: choices.map(c => ({ label: c.value, correct: c.correct })),
             audioText: word.text
-          }, onAnswer);
+          }, onAnswer, onNext);
         }
       });
     } else if (type === 2) {
@@ -164,14 +164,14 @@ function generateReadingExercises(count) {
       const choices = buildChoices(word.text, distractors.map(d => d.text));
 
       exercises.push({
-        render: (container, onAnswer) => {
+        render: (container, onAnswer, onNext) => {
           renderQuiz(container, {
             prompt: `Trouvez le mot qui se prononce "${word.phonetic}"`,
             display: `${word.phonetic} (${word.meaning})`,
             displayClass: 'exercise__display--name',
             choices: choices.map(c => ({ label: c.value, correct: c.correct })),
             isArabicChoice: true
-          }, onAnswer);
+          }, onAnswer, onNext);
         }
       });
     } else if (type === 3) {
@@ -182,14 +182,14 @@ function generateReadingExercises(count) {
       const choices = buildChoices(sentence.meaning, distractors.map(d => d.meaning));
 
       exercises.push({
-        render: (container, onAnswer) => {
+        render: (container, onAnswer, onNext) => {
           renderQuiz(container, {
             prompt: 'Que signifie cette phrase ?',
             display: sentence.text,
             displayClass: 'exercise__display--with-tashkeel',
             choices: choices.map(c => ({ label: c.value, correct: c.correct })),
             audioText: sentence.text
-          }, onAnswer);
+          }, onAnswer, onNext);
         }
       });
     } else {
@@ -215,13 +215,13 @@ function generateReadingExercises(count) {
       }
 
       exercises.push({
-        render: (container, onAnswer) => {
+        render: (container, onAnswer, onNext) => {
           renderBuilder(container, {
             prompt: `Reconstituez le mot : ${word.meaning} (${word.phonetic})`,
             parts: parts,
             correctOrder: parts,
             audioText: word.text
-          }, onAnswer);
+          }, onAnswer, onNext);
         }
       });
     }

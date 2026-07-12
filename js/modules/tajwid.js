@@ -306,13 +306,13 @@ function generateTajwidExercises(count) {
       const choices = buildChoices(rule.nameFr, pickRandom(distractorRules, 3).map(r => r.nameFr));
 
       exercises.push({
-        render: (container, onAnswer) => {
+        render: (container, onAnswer, onNext) => {
           renderQuiz(container, {
             prompt: 'Quelle regle du Nun sakinah s\'applique ici ?',
             display: example.text,
             displayClass: 'exercise__display--with-tashkeel',
             choices: choices.map(c => ({ label: c.value, correct: c.correct }))
-          }, onAnswer);
+          }, onAnswer, onNext);
         }
       });
 
@@ -323,12 +323,12 @@ function generateTajwidExercises(count) {
       const choices = buildChoices(item.zoneFr, pickRandom(distractorZones, 3));
 
       exercises.push({
-        render: (container, onAnswer) => {
+        render: (container, onAnswer, onNext) => {
           renderQuiz(container, {
             prompt: 'Quel est le point d\'articulation de cette lettre ?',
             display: item.letter,
             choices: choices.map(c => ({ label: c.value, correct: c.correct }))
-          }, onAnswer);
+          }, onAnswer, onNext);
         }
       });
 
@@ -337,12 +337,12 @@ function generateTajwidExercises(count) {
       const pair = selectedConfusionPairs[confusionIdx++ % selectedConfusionPairs.length];
 
       exercises.push({
-        render: (container, onAnswer) => {
+        render: (container, onAnswer, onNext) => {
           renderFlashcard(container, {
             prompt: 'Connaissez-vous la difference entre ces deux lettres ?',
             front: { text: `${pair.pair[0]}  /  ${pair.pair[1]}` },
             back: { text: pair.hint }
-          }, onAnswer);
+          }, onAnswer, onNext);
         }
       });
 
@@ -355,12 +355,12 @@ function generateTajwidExercises(count) {
       ]);
 
       exercises.push({
-        render: (container, onAnswer) => {
+        render: (container, onAnswer, onNext) => {
           renderQuiz(container, {
             prompt: 'Est-ce une lettre de qalqalah ?',
             display: item.letter,
             choices
-          }, onAnswer);
+          }, onAnswer, onNext);
         }
       });
 
@@ -372,13 +372,13 @@ function generateTajwidExercises(count) {
       const choices = buildChoices(rule.nameFr, pickRandom(distractorRules, Math.min(3, distractorRules.length)).map(r => r.nameFr));
 
       exercises.push({
-        render: (container, onAnswer) => {
+        render: (container, onAnswer, onNext) => {
           renderQuiz(container, {
             prompt: 'Quelle regle du Mim sakinah s\'applique ici ?',
             display: example.text,
             displayClass: 'exercise__display--with-tashkeel',
             choices: choices.map(c => ({ label: c.value, correct: c.correct }))
-          }, onAnswer);
+          }, onAnswer, onNext);
         }
       });
 
@@ -394,13 +394,13 @@ function generateTajwidExercises(count) {
       });
 
       exercises.push({
-        render: (container, onAnswer) => {
+        render: (container, onAnswer, onNext) => {
           renderMatching(container, {
             prompt: 'Associez chaque lettre a sa regle du Nun sakinah',
             pairs,
             leftIsArabic: true,
             rightIsArabic: false
-          }, onAnswer);
+          }, onAnswer, onNext);
         }
       });
     }

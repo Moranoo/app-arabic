@@ -108,12 +108,12 @@ function generateFormExercises(count) {
       ]);
 
       exercises.push({
-        render: (container, onAnswer) => {
+        render: (container, onAnswer, onNext) => {
           renderQuiz(container, {
             prompt: `Ou se trouve la lettre "${letter.name}" dans cette forme ?`,
             display: form,
             choices
-          }, onAnswer);
+          }, onAnswer, onNext);
         }
       });
     } else if (type === 1) {
@@ -124,14 +124,14 @@ function generateFormExercises(count) {
       const choices = buildChoices(correctForm, distractors.map(d => d.forms[pos]));
 
       exercises.push({
-        render: (container, onAnswer) => {
+        render: (container, onAnswer, onNext) => {
           renderQuiz(container, {
             prompt: `Quelle est la forme de "${letter.name}" en ${POSITION_NAMES[pos].toLowerCase()} ?`,
             display: letter.name,
             displayClass: 'exercise__display--name',
             choices: choices.map(c => ({ label: c.value, correct: c.correct })),
             isArabicChoice: true
-          }, onAnswer);
+          }, onAnswer, onNext);
         }
       });
     } else {
@@ -145,13 +145,13 @@ function generateFormExercises(count) {
       }));
 
       exercises.push({
-        render: (container, onAnswer) => {
+        render: (container, onAnswer, onNext) => {
           renderMatching(container, {
             prompt: `Associez les lettres isolees a leur forme en ${POSITION_NAMES[pos].toLowerCase()}`,
             pairs,
             leftIsArabic: true,
             rightIsArabic: true
-          }, onAnswer);
+          }, onAnswer, onNext);
         }
       });
     }

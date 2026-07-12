@@ -248,14 +248,14 @@ function generateExercises(count) {
       const distractorWords = pickRandom(otherFamilies.flatMap(f => f.words), 3);
       const choices = buildChoices(correctWord.arabic, distractorWords.map(d => d.arabic));
       exercises.push({
-        render: (container, onAnswer) => {
+        render: (container, onAnswer, onNext) => {
           renderQuiz(container, {
             prompt: `Quel mot appartient a la racine "${family.root}" (${family.meaning}) ?`,
             display: family.root,
             displayClass: 'exercise__display--with-tashkeel',
             choices: choices.map(c => ({ label: c.value, correct: c.correct })),
             isArabicChoice: true
-          }, onAnswer);
+          }, onAnswer, onNext);
         }
       });
 
@@ -268,14 +268,14 @@ function generateExercises(count) {
         otherRoots.map(f => `${f.root} (${f.meaning})`)
       );
       exercises.push({
-        render: (container, onAnswer) => {
+        render: (container, onAnswer, onNext) => {
           renderQuiz(container, {
             prompt: 'De quelle racine est derive ce mot ?',
             display: correctWord.arabic,
             displayClass: 'exercise__display--with-tashkeel',
             choices: choices.map(c => ({ label: c.value, correct: c.correct })),
             audioText: correctWord.arabic
-          }, onAnswer);
+          }, onAnswer, onNext);
         }
       });
 
@@ -288,13 +288,13 @@ function generateExercises(count) {
         right: f.meaning
       }));
       exercises.push({
-        render: (container, onAnswer) => {
+        render: (container, onAnswer, onNext) => {
           renderMatching(container, {
             prompt: 'Associez chaque racine a sa signification',
             pairs,
             leftIsArabic: true,
             rightIsArabic: false
-          }, onAnswer);
+          }, onAnswer, onNext);
         }
       });
 
@@ -308,13 +308,13 @@ function generateExercises(count) {
         { label: intruder.arabic, correct: true }
       ]);
       exercises.push({
-        render: (container, onAnswer) => {
+        render: (container, onAnswer, onNext) => {
           renderQuiz(container, {
             prompt: `Quel mot n'appartient PAS a la racine "${family.root}" (${family.meaning}) ?`,
             display: '\uD83D\uDD0D',
             choices: allOptions,
             isArabicChoice: true
-          }, onAnswer);
+          }, onAnswer, onNext);
         }
       });
 
@@ -325,14 +325,14 @@ function generateExercises(count) {
       const distractors = pickRandom(otherWords, 3);
       const choices = buildChoices(word.meaning, distractors.map(d => d.meaning));
       exercises.push({
-        render: (container, onAnswer) => {
+        render: (container, onAnswer, onNext) => {
           renderQuiz(container, {
             prompt: `Que signifie ce derive de la racine "${family.root}" ?`,
             display: word.arabic,
             displayClass: 'exercise__display--with-tashkeel',
             choices: choices.map(c => ({ label: c.value, correct: c.correct })),
             audioText: word.arabic
-          }, onAnswer);
+          }, onAnswer, onNext);
         }
       });
     }

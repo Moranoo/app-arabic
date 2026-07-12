@@ -247,14 +247,14 @@ function generatePrayerExercises(count) {
       const choices = buildChoices(item.arabic, distractors.map(d => d.arabic));
 
       exercises.push({
-        render: (container, onAnswer) => {
+        render: (container, onAnswer, onNext) => {
           renderQuiz(container, {
             prompt: `Que dit-on : ${item.title} ?`,
             display: '🔊',
             choices: choices.map(c => ({ label: c.value, correct: c.correct })),
             isArabicChoice: true,
             audioText: item.arabic
-          }, onAnswer);
+          }, onAnswer, onNext);
         }
       });
 
@@ -265,14 +265,14 @@ function generatePrayerExercises(count) {
       const choices = buildChoices(item.meaning, distractors.map(d => d.meaning));
 
       exercises.push({
-        render: (container, onAnswer) => {
+        render: (container, onAnswer, onNext) => {
           renderQuiz(container, {
             prompt: 'Que signifie cette invocation ?',
             display: item.arabic,
             displayClass: 'exercise__display--with-tashkeel',
             choices: choices.map(c => ({ label: c.value, correct: c.correct })),
             audioText: item.arabic
-          }, onAnswer);
+          }, onAnswer, onNext);
         }
       });
 
@@ -283,12 +283,12 @@ function generatePrayerExercises(count) {
       const choices = buildChoices(item.meaning, distractors.map(d => d.meaning));
 
       exercises.push({
-        render: (container, onAnswer) => {
+        render: (container, onAnswer, onNext) => {
           renderQuiz(container, {
             prompt: `Que signifie : "${item.phonetic}" ?`,
             display: null,
             choices: choices.map(c => ({ label: c.value, correct: c.correct }))
-          }, onAnswer);
+          }, onAnswer, onNext);
         }
       });
     }

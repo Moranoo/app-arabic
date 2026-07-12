@@ -105,13 +105,13 @@ function generateAlphabetExercises(count) {
       const choices = buildChoices(letter.name, distractors.map(d => d.name));
 
       exercises.push({
-        render: (container, onAnswer) => {
+        render: (container, onAnswer, onNext) => {
           renderQuiz(container, {
             prompt: 'Quel est le nom de cette lettre ?',
             display: letter.letter,
             choices: choices.map(c => ({ label: c.value, correct: c.correct })),
             audioText: letter.letter
-          }, onAnswer);
+          }, onAnswer, onNext);
         }
       });
     } else if (type === 1) {
@@ -120,14 +120,14 @@ function generateAlphabetExercises(count) {
       const choices = buildChoices(letter.letter, distractors.map(d => d.letter));
 
       exercises.push({
-        render: (container, onAnswer) => {
+        render: (container, onAnswer, onNext) => {
           renderQuiz(container, {
             prompt: `Trouvez la lettre "${letter.name}"`,
             display: letter.name,
             displayClass: 'exercise__display--name',
             choices: choices.map(c => ({ label: c.value, correct: c.correct })),
             isArabicChoice: true
-          }, onAnswer);
+          }, onAnswer, onNext);
         }
       });
     } else if (type === 2) {
@@ -136,13 +136,13 @@ function generateAlphabetExercises(count) {
       const choices = buildChoices(letter.phonetic, distractors.map(d => d.phonetic));
 
       exercises.push({
-        render: (container, onAnswer) => {
+        render: (container, onAnswer, onNext) => {
           renderQuiz(container, {
             prompt: 'Comment se prononce cette lettre ?',
             display: letter.letter,
             choices: choices.map(c => ({ label: c.value, correct: c.correct })),
             audioText: letter.letter
-          }, onAnswer);
+          }, onAnswer, onNext);
         }
       });
     } else if (type === 3) {
@@ -158,14 +158,14 @@ function generateAlphabetExercises(count) {
         }
 
         exercises.push({
-          render: (container, onAnswer) => {
+          render: (container, onAnswer, onNext) => {
             renderQuiz(container, {
               prompt: `Laquelle est "${letter.name}" ?`,
               display: letter.name,
               displayClass: 'exercise__display--name',
               choices: choices.slice(0, 4),
               isArabicChoice: true
-            }, onAnswer);
+            }, onAnswer, onNext);
           }
         });
       } else {
@@ -173,13 +173,13 @@ function generateAlphabetExercises(count) {
         const distractors = generateDistractors(letter, LETTERS, 3);
         const choices = buildChoices(letter.name, distractors.map(d => d.name));
         exercises.push({
-          render: (container, onAnswer) => {
+          render: (container, onAnswer, onNext) => {
             renderQuiz(container, {
               prompt: 'Quel est le nom de cette lettre ?',
               display: letter.letter,
               choices: choices.map(c => ({ label: c.value, correct: c.correct })),
               audioText: letter.letter
-            }, onAnswer);
+            }, onAnswer, onNext);
           }
         });
       }
@@ -196,26 +196,26 @@ function generateAlphabetExercises(count) {
         const choices = buildChoices(letter.name, distractorNames.slice(0, 3));
 
         exercises.push({
-          render: (container, onAnswer) => {
+          render: (container, onAnswer, onNext) => {
             renderQuiz(container, {
               prompt: 'Quel est le nom de cette lettre ?',
               display: letter.letter,
               choices: choices.map(c => ({ label: c.value, correct: c.correct })),
               audioText: letter.letter
-            }, onAnswer);
+            }, onAnswer, onNext);
           }
         });
       } else {
         const distractors = generateDistractors(letter, LETTERS, 3);
         const choices = buildChoices(letter.phonetic, distractors.map(d => d.phonetic));
         exercises.push({
-          render: (container, onAnswer) => {
+          render: (container, onAnswer, onNext) => {
             renderQuiz(container, {
               prompt: 'Comment se prononce cette lettre ?',
               display: letter.letter,
               choices: choices.map(c => ({ label: c.value, correct: c.correct })),
               audioText: letter.letter
-            }, onAnswer);
+            }, onAnswer, onNext);
           }
         });
       }
