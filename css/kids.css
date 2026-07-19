@@ -236,3 +236,164 @@
   max-width: 300px;
   gap: var(--space-sm);
 }
+
+/* Letter form tabs (isolée/début/milieu/fin) */
+.kid-form-row {
+  display: flex;
+  gap: var(--space-xs);
+  width: 100%;
+  max-width: 340px;
+}
+
+.kid-form-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: var(--space-xs);
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.kid-form-btn--active {
+  border-color: var(--color-primary);
+  background: color-mix(in srgb, var(--color-primary) 12%, var(--color-surface));
+}
+
+.kid-form-btn__letter {
+  font-family: var(--font-arabic);
+  font-size: 1.4rem;
+  line-height: 1.4;
+}
+
+.kid-form-btn__label {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-light);
+}
+
+/* Kids home dashboard */
+.kid-section-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-md) 0;
+}
+
+.kid-section-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xl);
+  background: var(--color-surface);
+  border: 3px solid var(--color-primary);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  transition: transform var(--transition-fast);
+}
+
+.kid-section-card:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .kid-section-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-elevated);
+  }
+}
+
+.kid-section-card__emoji {
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.kid-section-card__title {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+}
+
+.kid-section-card__subtitle {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-light);
+}
+
+/* Vocabulary theme grid */
+.kid-theme-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: var(--space-md);
+  padding: var(--space-md);
+}
+
+.kid-theme-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-lg);
+  background: var(--color-surface);
+  border: 3px solid #EC407A;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  transition: transform var(--transition-fast);
+}
+
+.kid-theme-card:active {
+  transform: scale(0.95);
+}
+
+.kid-theme-card__emoji {
+  font-size: 2.5rem;
+}
+
+.kid-theme-card__title {
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Vocabulary word grid */
+.kid-vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: var(--space-sm);
+  padding: var(--space-md);
+}
+
+.kid-vocab-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: var(--space-md) var(--space-sm);
+  background: var(--color-surface);
+  border: 3px solid #42A5F5;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.kid-vocab-card--pop {
+  transform: scale(1.12);
+}
+
+.kid-vocab-card__emoji {
+  font-size: 2rem;
+}
+
+.kid-vocab-card__word {
+  font-family: var(--font-arabic);
+  font-size: var(--font-size-lg);
+  line-height: 1.6;
+}
+
+.kid-vocab-card__meaning {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-light);
+}

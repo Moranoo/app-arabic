@@ -3,32 +3,26 @@ import { LETTERS } from '../data/alphabet.js';
 import { KIDS_LETTER_ASSOCIATIONS } from '../data/kids-alphabet.js';
 import { renderTracingCanvas } from '../engine/tracing-canvas.js';
 import { playArabicSound } from '../engine/audio-player.js';
-import { clearProfile } from '../profile.js';
+import { renderProfileSwitchButton } from './kids-shared.js';
 
 function findAssociation(letterId) {
   return KIDS_LETTER_ASSOCIATIONS.find(a => a.letterId === letterId) || {};
 }
 
-function renderProfileSwitchButton() {
-  return el('button', {
-    className: 'top-bar__action',
-    'aria-label': 'Changer de profil',
-    onClick: () => {
-      clearProfile();
-      window.location.reload();
-    }
-  }, '👋');
-}
+const LETTER_FORM_TABS = [
+  { key: 'isolated', label: 'Seule' },
+  { key: 'initial', label: 'Début' },
+  { key: 'medial', label: 'Milieu' },
+  { key: 'final', label: 'Fin' }
+];
 
 /**
  * "Letter garden": all 28 letters as big cards, no order, no scoring —
  * the child picks freely.
  */
 export function renderKidsGarden(container, router) {
-  const topBar = el('div', { className: 'top-bar' },
-    el('span', { className: 'top-bar__title' }, '🌱 Jardin des lettres'),
-    renderProfileSwitchButton()
-  );
+  const topBar = createTopBar('🌱 Jardin des lettres', () => router.navigate('/kids'));
+  topBar.appendChild(renderProfileSwitchButton());
 
   const cards = LETTERS.map(letter => {
     const assoc = findAssociation(letter.id);
@@ -57,12 +51,13 @@ export function renderKidsGarden(container, router) {
 export function renderKidsLetterView(container, letterId, router) {
   const letter = LETTERS.find(l => l.id === Number(letterId));
   if (!letter) {
-    router.navigate('/kids');
+    router.navigate('/kids/letters');
     return;
   }
   const assoc = findAssociation(letter.id);
+  let currentFormKey = 'isolated';
 
-  const topBar = createTopBar(letter.name, () => router.navigate('/kids'));
+  const topBar = createTopBar(letter.name, () => router.navigate('/kids/letters'));
   topBar.appendChild(renderProfileSwitchButton());
 
   const soundBtn = el('button', {
@@ -79,6 +74,34 @@ export function renderKidsLetterView(container, letterId, router) {
   );
 
   const traceSection = el('div', { className: 'kid-trace-section' });
+
+  function redrawTrace() {
+    traceSection.innerHTML = '';
+    renderTracingCanvas(traceSection, {
+      letterForm: letter.forms[currentFormKey],
+      // Canvas 2D can't resolve CSS custom properties (var(...)) as strokeStyle,
+      // so these mirror --color-kid-madd/--color-kid-consonant from variables.css.
+      color: assoc.isMadd ? '#42A5F5' : '#EC407A'
+    });
+  }
+
+  const formTabs = LETTER_FORM_TABS.map(form => {
+    const btn = el('button', {
+      className: `kid-form-btn ${form.key === currentFormKey ? 'kid-form-btn--active' : ''}`,
+      type: 'button',
+      onClick: () => {
+        currentFormKey = form.key;
+        formRow.querySelectorAll('.kid-form-btn').forEach(b => b.classList.remove('kid-form-btn--active'));
+        btn.classList.add('kid-form-btn--active');
+        redrawTrace();
+      }
+    },
+      el('div', { className: 'kid-form-btn__letter arabic' }, letter.forms[form.key]),
+      el('div', { className: 'kid-form-btn__label' }, form.label)
+    );
+    return btn;
+  });
+  const formRow = el('div', { className: 'kid-form-row' }, ...formTabs);
 
   const ids = LETTERS.map(l => l.id);
   const idx = ids.indexOf(letter.id);
@@ -105,19 +128,14 @@ export function renderKidsLetterView(container, letterId, router) {
     el('div', { className: 'kids-letter-view' },
       soundBtn,
       wordCard,
+      formRow,
       traceSection,
       nav
     )
   );
 
   render(container, view);
-
-  // Canvas 2D can't resolve CSS custom properties (var(...)) as strokeStyle,
-  // so these mirror --color-kid-madd/--color-kid-consonant from variables.css.
-  renderTracingCanvas(traceSection, {
-    letterForm: letter.letter,
-    color: assoc.isMadd ? '#42A5F5' : '#EC407A'
-  });
+  redrawTrace();
 
   playArabicSound(assoc.word || letter.letter);
 }
