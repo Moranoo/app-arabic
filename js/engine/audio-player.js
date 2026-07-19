@@ -49,18 +49,46 @@ export function hasArabicVoice() {
 function fallbackTTS(text) {
   if (!('speechSynthesis' in window)) return;
 
-  speechSynthesis.cancel();
-  const utterance = new SpeechSynthesisUtterance(text);
-
   const voice = triedPickingVoice ? cachedArabicVoice : pickArabicVoice();
-  if (voice) {
-    utterance.voice = voice;
-    utterance.lang = voice.lang;
-  } else {
-    // No Arabic voice installed yet (or ever) — still ask for Arabic so the
-    // browser has the best chance of picking a sane default.
-    utterance.lang = 'ar-SA';
-  }
-  utterance.rate = 0.8;
-  speechSynthesis.speak(utterance);
+  if (!voice) warnNoVoiceOnce();
+
+  speechSynthesis.cancel();
+  // Chrome has a long-standing bug where speak() called right after cancel()
+  // can silently no-op (nothing plays, no error). A tiny delay avoids it.
+  setTimeout(() => {
+    const utterance = new SpeechSynthesisUtterance(text);
+    if (voice) {
+      utterance.voice = voice;
+      utterance.lang = voice.lang;
+    } else {
+      // No Arabic voice installed — still ask for Arabic so the browser has
+      // the best chance of picking a sane default.
+      utterance.lang = 'ar-SA';
+    }
+    utterance.rate = 0.8;
+    speechSynthesis.speak(utterance);
+  }, 50);
+}
+
+let warnedNoVoice = false;
+
+function warnNoVoiceOnce() {
+  if (warnedNoVoice) return;
+  warnedNoVoice = true;
+
+  const toast = document.createElement('div');
+  toast.className = 'update-banner';
+  toast.innerHTML = `
+    <span class="update-banner__text">Aucune voix arabe n'est installée sur cet appareil : la prononciation risque d'être silencieuse. Installez une voix arabe dans les paramètres vocaux de votre système/navigateur.</span>
+  `;
+  const closeBtn = document.createElement('button');
+  closeBtn.className = 'update-banner__dismiss';
+  closeBtn.type = 'button';
+  closeBtn.setAttribute('aria-label', 'Fermer');
+  closeBtn.textContent = '✕';
+  closeBtn.addEventListener('click', () => toast.remove());
+  toast.appendChild(closeBtn);
+
+  document.body.appendChild(toast);
+  setTimeout(() => toast.remove(), 10000);
 }
