@@ -60,11 +60,13 @@ function fallbackTTS(text) {
     if (voice) {
       utterance.voice = voice;
       utterance.lang = voice.lang;
-    } else {
-      // No Arabic voice installed — still ask for Arabic so the browser has
-      // the best chance of picking a sane default.
-      utterance.lang = 'ar-SA';
     }
+    // If no Arabic voice is installed, deliberately leave utterance.lang
+    // unset instead of forcing 'ar-SA': on Windows, asking for a language
+    // with zero installed voices can make the OS silently try to fetch a
+    // language pack before speaking, which is what caused playback to
+    // arrive minutes after the click. Leaving it unset just uses whatever
+    // default voice is active — instant, if mispronounced.
     utterance.rate = 0.8;
     speechSynthesis.speak(utterance);
   }, 50);
@@ -75,6 +77,13 @@ let warnedNoVoice = false;
 function warnNoVoiceOnce() {
   if (warnedNoVoice) return;
   warnedNoVoice = true;
+
+  // Mobile OSes ship working Arabic TTS out of the box (confirmed working
+  // in the field) and have no "install a language pack" flow like Windows
+  // does, so the warning — and its Windows-specific help link — would just
+  // be noise there.
+  const isMobile = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+  if (isMobile) return;
 
   const toast = document.createElement('div');
   toast.className = 'update-banner';
