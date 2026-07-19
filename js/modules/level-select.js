@@ -19,6 +19,17 @@ function renderStarsBadge(levelId) {
   }, starChar);
 }
 
+function renderDictionaryButton(router) {
+  const btn = el('button', {
+    className: 'top-bar__action',
+    'aria-label': 'Ouvrir le dictionnaire',
+    html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
+    style: { cursor: 'pointer', color: 'var(--color-text-light)' },
+    onClick: () => router.navigate('/dictionary')
+  });
+  return btn;
+}
+
 function renderThemeToggle() {
   const dark = isDark();
   const btn = el('button', {
@@ -169,6 +180,7 @@ export function renderLevelSelect(container, levels, router) {
   // Top bar maison (home n'a pas de back button)
   const topBar = el('div', { className: 'top-bar' },
     el('span', { className: 'top-bar__title', style: { paddingLeft: 'var(--space-xs)' } }, "Apprenons l'Arabe"),
+    renderDictionaryButton(router),
     renderThemeToggle()
   );
 

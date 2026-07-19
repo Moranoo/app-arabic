@@ -1,6 +1,6 @@
 import { Router } from './router.js?v=2';
 import { render, el } from './ui/renderer.js?v=3';
-import { renderLevelSelect } from './modules/level-select.js?v=3';
+import { renderLevelSelect } from './modules/level-select.js?v=4';
 import { renderAlphabetLevel } from './modules/alphabet.js?v=3';
 import { renderLetterFormsLevel } from './modules/letter-forms.js?v=3';
 import { renderVowelsLevel } from './modules/vowels.js?v=3';
@@ -14,6 +14,7 @@ import { renderGrammarLevel } from './modules/grammar.js?v=3';
 import { renderPrayerLevel } from './modules/prayer.js?v=9';
 import { renderHistoryQuizLevel } from './modules/history-quiz.js?v=3';
 import { renderConjugationLevel } from './modules/conjugation.js?v=1';
+import { renderDictionaryPage } from './modules/dictionary.js?v=1';
 import { CURRICULUM } from './data/curriculum.js?v=5';
 
 // Niveaux issus du curriculum global
@@ -43,6 +44,9 @@ const router = new Router();
 router
   .add('/', () => {
     renderLevelSelect(app, LEVELS, router);
+  })
+  .add('/dictionary', () => {
+    renderDictionaryPage(app, router);
   })
   .add('/level/:id', (params) => {
     const level = LEVELS.find(l => l.id === params.id);
