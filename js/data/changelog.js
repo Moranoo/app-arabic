@@ -3,6 +3,15 @@
 
 export const CHANGELOG = [
   {
+    version: '1.4',
+    date: '2026-07-19',
+    changes: [
+      'Nouveau : une section pour les enfants façon Montessori (choix de profil « Toi ou ton enfant ? » au lancement) — jardin de lettres à tracer du doigt, vocabulaire illustré (couleurs, chiffres, famille, corps), jeu « Début ou fin ? » pour reconnaître les lettres dans un mot, et « Mon prénom en arabe » pour écrire son prénom et l\'entendre prononcer.',
+      'Le message sur la voix arabe manquante n\'apparaît plus sur mobile, où la lecture audio fonctionne déjà très bien.',
+      'Sur ordinateur, la lecture audio ne met plus plusieurs minutes à démarrer quand aucune voix arabe n\'est installée.'
+    ]
+  },
+  {
     version: '1.3',
     date: '2026-07-19',
     changes: [
