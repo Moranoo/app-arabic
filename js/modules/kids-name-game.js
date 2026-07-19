@@ -1,7 +1,16 @@
 import { el, render, createTopBar } from '../ui/renderer.js';
 import { transliterate } from '../data/transliteration.js';
+import { NAME_DICTIONARY, normalizeNameKey } from '../data/kids-name-dictionary.js';
 import { playArabicSound } from '../engine/audio-player.js';
 import { renderProfileSwitchButton } from './kids-shared.js';
+
+// Real names (many drawn from the 99 Names of Allah — Hakim, Karim, Aziz...)
+// get their real, correctly-vocalized spelling from the dictionary instead
+// of the generic phonetic engine's best guess, which has no notion of
+// short vs. long vowels and can badly mispronounce them.
+function wordToArabic(word) {
+  return NAME_DICTIONARY[normalizeNameKey(word)] || transliterate(word);
+}
 
 /**
  * Type a French name/word, see (and hear) an approximate Arabic spelling.
@@ -24,7 +33,8 @@ export function renderKidsNameGame(container, router) {
   const resultCard = el('div', { className: 'kid-name-result' }, resultWord, soundBtn);
 
   function update(value) {
-    const arabic = transliterate(value);
+    const words = value.trim().split(/\s+/).filter(Boolean);
+    const arabic = words.map(wordToArabic).join(' ');
     resultWord.textContent = arabic;
     soundBtn.style.display = arabic ? 'flex' : 'none';
   }

@@ -20,7 +20,7 @@ import { renderKidsHome } from './modules/kids-home.js?v=2';
 import { renderKidsGarden, renderKidsLetterView } from './modules/kids-alphabet.js?v=3';
 import { renderKidsVocabThemes, renderKidsVocabTheme } from './modules/kids-vocabulary.js?v=1';
 import { renderKidsLetterGame } from './modules/kids-letter-game.js?v=1';
-import { renderKidsNameGame } from './modules/kids-name-game.js?v=1';
+import { renderKidsNameGame } from './modules/kids-name-game.js?v=2';
 import { hasProfile, isKid } from './profile.js?v=1';
 import { CURRICULUM } from './data/curriculum.js?v=5';
 
