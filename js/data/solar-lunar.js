@@ -101,8 +101,8 @@ export const SOLAR_LUNAR_LEVEL_EXPLANATION = {
     ar: "يعود هذا التصنيف إلى علم اللغة العربي الكلاسيكي وهو أساسي للقراءة الصحيحة للقرآن."
   },
   tips: {
-    fr: "Les lettres solaires assimilent la lam et reçoivent une shadda (ّ). Truc mnémotechnique: 'Le soleil absorbe la lune'.",
-    ar: "الحروف الشمسية تدمج اللام وتأخذ شدة. حيلة تذكر: 'الشمس تمتص القمر'."
+    fr: "Astuce : imaginez le soleil si éclatant qu'il efface le 'ل' — la lettre suivante double alors (shadda) pour compenser. La lune, elle, est discrète : le 'ل' reste bien audible. Pour retenir les 14 lettres solaires sans les apprendre une par une, groupez-les par paires qui se prononcent presque pareil et répétez ce rythme à voix haute : 'Ta-Tha, Da-Dha, Ra-Za, Sa-Sha, Sa-Da, Ta-Za, La-Na'.",
+    ar: "حيلة: تخيّل الشمس ساطعة لدرجة أنها تُخفي 'اللام' — فتتضاعف الحرف التالي (شدة) تعويضاً. أما القمر فهادئ، يبقى 'اللام' واضحاً. لحفظ الحروف الشمسية الـ14 بسهولة، اجمعها في أزواج متقاربة النطق وكرّر هذا الإيقاع: 'تث دذ رز سش صض طظ لن'."
   }
 };
 
@@ -118,8 +118,8 @@ export const SOLAR_LUNAR_EXPLANATIONS = {
       ar: "عندما تسبق 'ال' حرفاً شمسياً، لا تُنطق 'لام' ويحصل الحرف الشمسي على شدة."
     },
     tips: {
-      fr: "Les 14 lettres solaires: ت، ث، د، ذ، ر، ز، س، ش، ص، ض، ط، ظ، ل، ن",
-      ar: "الـ 14 حرفاً شمسياً: ت، ث، د، ذ، ر، ز، س، ش، ص، ض، ط، ظ، ل، ن"
+      fr: "Regroupez les 14 lettres solaires par paires proches à l'oreille — ت/ث، د/ذ، ر/ز، س/ش، ص/ض، ط/ظ، ل/ن — et répétez le rythme 'Ta-Tha, Da-Dha, Ra-Za, Sa-Sha, Sa-Da, Ta-Za, La-Na' à voix haute jusqu'à ce qu'il devienne automatique. Testez-le sur الشَّمْسُ (ash-shamsu) : le 'ل' disparaît, le ش double.",
+      ar: "اجمع الحروف الشمسية الـ14 في أزواج متقاربة النطق — ت/ث، د/ذ، ر/ز، س/ش، ص/ض، ط/ظ، ل/ن — وكرّر الإيقاع بصوت عالٍ حتى يصبح تلقائياً. جرّبه مع الشَّمْسُ: يختفي اللام ويتضاعف الشين."
     }
   },
   'lunar': {
@@ -132,8 +132,8 @@ export const SOLAR_LUNAR_EXPLANATIONS = {
       ar: "عندما تسبق 'ال' حرفاً قمرياً، تُنطق 'لام' بوضوح: 'ال'."
     },
     tips: {
-      fr: "Les 14 lettres lunaires: ا، ب، ج، ح، خ، ع، غ، ف، ق، ك، م، ه، و، ي",
-      ar: "الـ 14 حرفاً قمرياً: ا، ب، ج، ح، خ، ع، غ، ف، ق، ك، م، ه، و، ي"
+      fr: "Pas besoin de les mémoriser par cœur : les lettres lunaires sont simplement toutes celles qui NE sont PAS dans la liste solaire. À l'oreille, le réflexe est simple — si vous entendez clairement 'al-' devant le mot, c'est lunaire. Testez sur القَمَرُ (al-qamaru) : le 'ل' s'entend nettement.",
+      ar: "لا داعي لحفظها غيباً: الحروف القمرية هي ببساطة كل ما ليس في قائمة الحروف الشمسية. بالأذن، الاختبار سهل — إذا سمعت 'ال' بوضوح قبل الكلمة فهو حرف قمري. جرّبه مع القَمَرُ: يُسمع اللام بوضوح."
     }
   }
 };
