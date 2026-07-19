@@ -2,6 +2,15 @@ import { el, render, icons } from '../ui/renderer.js?v=3';
 import { CURRICULUM } from '../data/curriculum.js?v=5';
 import { toggleTheme, isDark } from '../theme.js';
 import { getLevelProgress } from '../progress.js';
+import { CHANGELOG, CURRENT_VERSION, CURRENT_VERSION_DATE } from '../data/changelog.js';
+
+const SEEN_VERSION_KEY = 'changelog-seen-version';
+const MONTHS_FR = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+
+function formatDateFr(isoDate) {
+  const [y, m, d] = isoDate.split('-').map(Number);
+  return `${d} ${MONTHS_FR[m - 1]} ${y}`;
+}
 
 function renderStarsBadge(levelId) {
   const p = getLevelProgress(levelId);
@@ -27,6 +36,77 @@ function renderDictionaryButton(router) {
     style: { cursor: 'pointer', color: 'var(--color-text-light)' },
     onClick: () => router.navigate('/dictionary')
   });
+  return btn;
+}
+
+function renderChangelogModal() {
+  const overlay = el('div', { className: 'overlay', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Nouveautés' });
+  const modal = el('div', { className: 'modal', style: { textAlign: 'left', maxWidth: '480px', maxHeight: '80vh', overflowY: 'auto' } });
+
+  const entries = CHANGELOG.map(entry =>
+    el('div', { style: { marginBottom: 'var(--space-md)' } },
+      el('div', { style: { display: 'flex', alignItems: 'baseline', gap: 'var(--space-sm)', marginBottom: 'var(--space-xs)' } },
+        el('strong', { style: { fontSize: 'var(--font-size-sm)', color: 'var(--color-primary)' } }, `Version ${entry.version}`),
+        el('span', { style: { fontSize: 'var(--font-size-xs)', color: 'var(--color-text-light)' } }, formatDateFr(entry.date))
+      ),
+      el('ul', { style: { paddingInlineStart: '1.2em', margin: 0, listStyleType: 'disc' } },
+        ...entry.changes.map(c => el('li', { style: { fontSize: 'var(--font-size-sm)', lineHeight: '1.6', marginBottom: '2px' } }, c))
+      )
+    )
+  );
+
+  const closeBtn = el('button', {
+    className: 'btn btn--primary',
+    style: { width: '100%', marginTop: 'var(--space-sm)' },
+    onClick: () => document.body.removeChild(overlay)
+  }, 'Fermer');
+
+  modal.appendChild(el('h2', { style: { fontSize: '1.25rem', fontWeight: '700', marginBottom: '1rem', textAlign: 'center' } }, 'Nouveautés'));
+  entries.forEach(e => modal.appendChild(e));
+  modal.appendChild(closeBtn);
+  overlay.appendChild(modal);
+
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) document.body.removeChild(overlay);
+  });
+
+  const onKeyDown = (e) => {
+    if (e.key === 'Escape') {
+      document.body.removeChild(overlay);
+      document.removeEventListener('keydown', onKeyDown);
+    }
+  };
+  document.addEventListener('keydown', onKeyDown);
+
+  return overlay;
+}
+
+function renderChangelogButton() {
+  const hasUnseenUpdate = localStorage.getItem(SEEN_VERSION_KEY) !== CURRENT_VERSION;
+
+  const dot = hasUnseenUpdate
+    ? el('span', {
+        style: {
+          position: 'absolute', top: '4px', right: '4px',
+          width: '8px', height: '8px', borderRadius: '50%',
+          background: 'var(--color-error)'
+        }
+      })
+    : null;
+
+  const btn = el('button', {
+    className: 'top-bar__action',
+    style: { cursor: 'pointer', color: 'var(--color-text-light)', position: 'relative' },
+    'aria-label': 'Voir les nouveautés',
+    html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>'
+  }, dot);
+
+  btn.addEventListener('click', () => {
+    localStorage.setItem(SEEN_VERSION_KEY, CURRENT_VERSION);
+    if (dot) dot.remove();
+    document.body.appendChild(renderChangelogModal());
+  });
+
   return btn;
 }
 
@@ -160,19 +240,37 @@ export function renderLevelSelect(container, levels, router) {
   },
     el('p', {}, '© 2026 Mourad — Apprenons l\'Arabe Coranique'),
     el('p', {}, 'Tous droits réservés · Œuvre originale'),
-    el('button', {
-      style: {
-        background: 'none',
-        border: 'none',
-        color: 'var(--color-primary)',
-        fontSize: 'var(--font-size-xs)',
-        cursor: 'pointer',
-        textDecoration: 'underline',
-        padding: '0',
-        marginTop: '4px'
-      },
-      onClick: () => document.body.appendChild(renderMentionsLegales())
-    }, 'Mentions légales')
+    el('p', {}, `Version ${CURRENT_VERSION} — ${formatDateFr(CURRENT_VERSION_DATE)}`),
+    el('div', { style: { display: 'flex', justifyContent: 'center', gap: 'var(--space-sm)', marginTop: '4px' } },
+      el('button', {
+        style: {
+          background: 'none',
+          border: 'none',
+          color: 'var(--color-primary)',
+          fontSize: 'var(--font-size-xs)',
+          cursor: 'pointer',
+          textDecoration: 'underline',
+          padding: '0'
+        },
+        onClick: () => {
+          localStorage.setItem(SEEN_VERSION_KEY, CURRENT_VERSION);
+          document.body.appendChild(renderChangelogModal());
+        }
+      }, 'Nouveautés'),
+      el('span', { style: { color: 'var(--color-text-light)' } }, '·'),
+      el('button', {
+        style: {
+          background: 'none',
+          border: 'none',
+          color: 'var(--color-primary)',
+          fontSize: 'var(--font-size-xs)',
+          cursor: 'pointer',
+          textDecoration: 'underline',
+          padding: '0'
+        },
+        onClick: () => document.body.appendChild(renderMentionsLegales())
+      }, 'Mentions légales')
+    )
   );
 
   contentChildren.push(footer);
@@ -181,6 +279,7 @@ export function renderLevelSelect(container, levels, router) {
   const topBar = el('div', { className: 'top-bar' },
     el('span', { className: 'top-bar__title', style: { paddingLeft: 'var(--space-xs)' } }, "Apprenons l'Arabe"),
     renderDictionaryButton(router),
+    renderChangelogButton(),
     renderThemeToggle()
   );
 

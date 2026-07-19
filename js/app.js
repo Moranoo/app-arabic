@@ -1,6 +1,6 @@
 import { Router } from './router.js?v=2';
 import { render, el } from './ui/renderer.js?v=3';
-import { renderLevelSelect } from './modules/level-select.js?v=4';
+import { renderLevelSelect } from './modules/level-select.js?v=5';
 import { renderAlphabetLevel } from './modules/alphabet.js?v=3';
 import { renderLetterFormsLevel } from './modules/letter-forms.js?v=3';
 import { renderVowelsLevel } from './modules/vowels.js?v=3';
