@@ -79,7 +79,9 @@ function warnNoVoiceOnce() {
   const toast = document.createElement('div');
   toast.className = 'update-banner';
   toast.innerHTML = `
-    <span class="update-banner__text">Aucune voix arabe n'est installée sur cet appareil : la prononciation risque d'être silencieuse. Installez une voix arabe dans les paramètres vocaux de votre système/navigateur.</span>
+    <span class="update-banner__text">Aucune voix arabe n'est installée sur cet appareil : la prononciation risque d'être silencieuse.
+      <a href="https://support.microsoft.com/en-us/windows/download-language-pack-for-speech-24d06ef3-ca09-ddcc-70a0-63606fd16394" target="_blank" rel="noopener noreferrer" style="color:var(--color-primary);text-decoration:underline;">Voir comment installer une voix arabe (aide Microsoft)</a>
+    </span>
   `;
   const closeBtn = document.createElement('button');
   closeBtn.className = 'update-banner__dismiss';
@@ -90,5 +92,5 @@ function warnNoVoiceOnce() {
   toast.appendChild(closeBtn);
 
   document.body.appendChild(toast);
-  setTimeout(() => toast.remove(), 10000);
+  setTimeout(() => toast.remove(), 20000);
 }
