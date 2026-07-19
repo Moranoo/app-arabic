@@ -276,8 +276,8 @@
 
 /* Kids home dashboard */
 .kid-section-grid {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
   gap: var(--space-md);
   padding: var(--space-md) 0;
 }
@@ -287,13 +287,14 @@
   flex-direction: column;
   align-items: center;
   gap: var(--space-xs);
-  padding: var(--space-xl);
+  padding: var(--space-lg);
   background: var(--color-surface);
   border: 3px solid var(--color-primary);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-card);
   cursor: pointer;
   transition: transform var(--transition-fast);
+  text-align: center;
 }
 
 .kid-section-card:active {
@@ -308,17 +309,17 @@
 }
 
 .kid-section-card__emoji {
-  font-size: 3rem;
+  font-size: 2.5rem;
   line-height: 1;
 }
 
 .kid-section-card__title {
-  font-size: var(--font-size-lg);
+  font-size: var(--font-size-md);
   font-weight: 700;
 }
 
 .kid-section-card__subtitle {
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-xs);
   color: var(--color-text-light);
 }
 
@@ -396,4 +397,79 @@
 .kid-vocab-card__meaning {
   font-size: var(--font-size-xs);
   color: var(--color-text-light);
+}
+
+/* "Jouer" call-to-action above the letter garden */
+.kid-play-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  margin-bottom: var(--space-sm);
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  border-radius: var(--radius-lg);
+  font-weight: 700;
+  font-size: var(--font-size-lg);
+  cursor: pointer;
+  box-shadow: var(--shadow-button);
+}
+
+.kid-play-cta:active {
+  transform: scale(0.98);
+}
+
+.kid-play-cta__emoji {
+  font-size: 1.6rem;
+}
+
+/* Début/fin recognition game */
+.kid-game-question {
+  width: 100%;
+  max-width: var(--max-width);
+}
+
+/* "Mon prénom en arabe" */
+.kid-name-input {
+  width: 100%;
+  max-width: 320px;
+  padding: var(--space-md);
+  font-size: var(--font-size-lg);
+  text-align: center;
+  border: 3px solid var(--color-primary);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.kid-name-input:focus {
+  outline: none;
+  border-color: var(--color-primary-dark);
+}
+
+.kid-name-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  min-height: 120px;
+  justify-content: center;
+}
+
+.kid-name-result__word {
+  font-family: var(--font-arabic);
+  font-size: var(--arabic-display-size);
+  direction: rtl;
+  line-height: 1.8;
+  color: var(--color-primary);
+  text-align: center;
+  word-break: break-word;
+}
+
+.kid-name-disclaimer {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-light);
+  text-align: center;
+  max-width: 320px;
 }

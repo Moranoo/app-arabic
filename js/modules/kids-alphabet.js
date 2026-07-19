@@ -35,8 +35,17 @@ export function renderKidsGarden(container, router) {
     );
   });
 
+  const playBtn = el('div', {
+    className: 'kid-play-cta',
+    onClick: () => router.navigate('/kids/letters/game')
+  },
+    el('span', { className: 'kid-play-cta__emoji' }, '🎮'),
+    el('span', {}, 'Jouer : Début ou Fin ?')
+  );
+
   const view = el('div', { className: 'kids-home' },
     topBar,
+    el('div', { className: 'content' }, playBtn),
     el('div', { className: 'kids-garden stagger-children' }, ...cards)
   );
 

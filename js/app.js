@@ -16,9 +16,11 @@ import { renderHistoryQuizLevel } from './modules/history-quiz.js?v=3';
 import { renderConjugationLevel } from './modules/conjugation.js?v=1';
 import { renderDictionaryPage } from './modules/dictionary.js?v=1';
 import { renderProfilePicker } from './modules/profile-picker.js?v=1';
-import { renderKidsHome } from './modules/kids-home.js?v=1';
-import { renderKidsGarden, renderKidsLetterView } from './modules/kids-alphabet.js?v=2';
+import { renderKidsHome } from './modules/kids-home.js?v=2';
+import { renderKidsGarden, renderKidsLetterView } from './modules/kids-alphabet.js?v=3';
 import { renderKidsVocabThemes, renderKidsVocabTheme } from './modules/kids-vocabulary.js?v=1';
+import { renderKidsLetterGame } from './modules/kids-letter-game.js?v=1';
+import { renderKidsNameGame } from './modules/kids-name-game.js?v=1';
 import { hasProfile, isKid } from './profile.js?v=1';
 import { CURRICULUM } from './data/curriculum.js?v=5';
 
@@ -66,11 +68,17 @@ router
   .add('/kids/letter/:id', (params) => {
     renderKidsLetterView(app, params.id, router);
   })
+  .add('/kids/letters/game', () => {
+    renderKidsLetterGame(app, router);
+  })
   .add('/kids/vocab', () => {
     renderKidsVocabThemes(app, router);
   })
   .add('/kids/vocab/:themeId', (params) => {
     renderKidsVocabTheme(app, params.themeId, router);
+  })
+  .add('/kids/name', () => {
+    renderKidsNameGame(app, router);
   })
   .add('/level/:id', (params) => {
     const level = LEVELS.find(l => l.id === params.id);
