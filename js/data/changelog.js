@@ -3,6 +3,13 @@
 
 export const CHANGELOG = [
   {
+    version: '1.5',
+    date: '2026-07-19',
+    changes: [
+      'Correction : dans « Mon prénom en arabe », les prénoms musulmans courants (Hakima, Mourad, Karim...) s\'écrivent et se prononcent maintenant correctement, au lieu d\'une approximation parfois fausse.'
+    ]
+  },
+  {
     version: '1.4',
     date: '2026-07-19',
     changes: [
