@@ -104,3 +104,37 @@
   --shadow-elevated: 0 4px 16px rgba(0,0,0,0.5);
   --shadow-button: 0 2px 4px rgba(0,0,0,0.4);
 }
+
+/* Profil enfant — palette vive et chaleureuse, toujours prioritaire sur clair/sombre.
+   La police arabe n'est pas modifiée : les lettres doivent garder leur forme réelle. */
+[data-profile="kid"] {
+  --color-bg: #FFF6E0;
+  --color-surface: #FFFFFF;
+  --color-bg-elevated: #FFEEDA;
+  --color-border: rgba(230,126,34,0.18);
+  --color-border-input: #FFDDB0;
+  --color-text: #3D2B1F;
+  --color-text-light: #8A6D5C;
+  --color-text-inverse: #FFFFFF;
+  --color-primary: #00BFA5;
+  --color-primary-dark: #00A38D;
+  --color-success: #66BB6A;
+  --color-success-light: #DCF3DD;
+  --color-error: #FF7B6B;
+  --color-error-light: #FFE0DC;
+  --color-warning: #FFA726;
+  --shadow-sm: 0 2px 4px rgba(230,126,34,0.12);
+  --shadow-card: 0 4px 10px rgba(230,126,34,0.15);
+  --shadow-elevated: 0 6px 20px rgba(230,126,34,0.2);
+  --shadow-button: 0 3px 6px rgba(230,126,34,0.2);
+
+  /* Coins bien arrondis, plus ludique */
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+
+  /* Couleurs dédiées au traçage Montessori : voyelles longues en bleu, le reste en rose */
+  --color-kid-madd: #42A5F5;
+  --color-kid-consonant: #EC407A;
+}

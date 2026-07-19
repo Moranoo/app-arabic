@@ -1,0 +1,238 @@
+/* Section enfants — écran de choix de profil, jardin de lettres, traçage */
+
+/* Profile picker */
+.profile-picker {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-xl) var(--space-md);
+  text-align: center;
+}
+
+.profile-picker__arabic {
+  font-family: var(--font-arabic);
+  font-size: var(--arabic-large-size);
+  color: var(--color-primary);
+  margin-bottom: var(--space-md);
+  line-height: 1.6;
+}
+
+.profile-picker__title {
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+  margin-bottom: var(--space-xs);
+}
+
+.profile-picker__subtitle {
+  color: var(--color-text-light);
+  margin-bottom: var(--space-xl);
+}
+
+.profile-picker__choices {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  width: 100%;
+  max-width: 360px;
+}
+
+.profile-picker__choice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-lg);
+  border-radius: var(--radius-xl);
+  border: 2px solid var(--color-border);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.profile-picker__choice--kid {
+  border-color: #00BFA5;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .profile-picker__choice:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-elevated);
+  }
+}
+
+.profile-picker__choice:active {
+  transform: scale(0.97);
+}
+
+.profile-picker__choice-emoji {
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.profile-picker__choice-label {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+}
+
+/* Kids home shell */
+.kids-home {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+/* Letter garden */
+.kids-garden {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: var(--space-sm);
+  padding: var(--space-md);
+}
+
+.kid-letter-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  aspect-ratio: 1;
+  background: var(--color-surface);
+  border: 3px solid #EC407A;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  transition: transform var(--transition-fast);
+}
+
+.kid-letter-card--madd {
+  border-color: #42A5F5;
+}
+
+.kid-letter-card:active {
+  transform: scale(0.94);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .kid-letter-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-elevated);
+  }
+}
+
+.kid-letter-card__letter {
+  font-family: var(--font-arabic);
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.kid-letter-card__emoji {
+  font-size: 1.4rem;
+}
+
+/* Single-letter view */
+.kids-letter-view {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-lg) var(--space-md) var(--space-xl);
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.kid-sound-btn {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  font-size: 1.6rem;
+  border: none;
+  box-shadow: var(--shadow-button);
+  cursor: pointer;
+}
+
+.kid-sound-btn:active {
+  transform: scale(0.92);
+}
+
+.kid-word-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: var(--space-md) var(--space-lg);
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.kid-word-card__emoji {
+  font-size: 2.5rem;
+}
+
+.kid-word-card__word {
+  font-family: var(--font-arabic);
+  font-size: var(--arabic-exercise-size);
+  line-height: 1.8;
+}
+
+.kid-word-card__meaning {
+  color: var(--color-text-light);
+  font-size: var(--font-size-sm);
+}
+
+/* Tracing canvas */
+.kid-trace-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  width: 100%;
+}
+
+.tracing-canvas__wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 300px;
+  aspect-ratio: 1;
+  margin: 0 auto;
+  background: var(--color-surface);
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.tracing-canvas__guide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-arabic);
+  font-size: 9rem;
+  line-height: 1;
+  color: var(--color-text);
+  opacity: 0.12;
+  pointer-events: none;
+  user-select: none;
+}
+
+.tracing-canvas__draw {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.kid-letter-nav {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 300px;
+  gap: var(--space-sm);
+}

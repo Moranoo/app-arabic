@@ -3,6 +3,7 @@ import { CURRICULUM } from '../data/curriculum.js?v=5';
 import { toggleTheme, isDark } from '../theme.js';
 import { getLevelProgress } from '../progress.js';
 import { CHANGELOG, CURRENT_VERSION, CURRENT_VERSION_DATE } from '../data/changelog.js';
+import { clearProfile } from '../profile.js';
 
 const SEEN_VERSION_KEY = 'changelog-seen-version';
 const MONTHS_FR = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
@@ -269,7 +270,23 @@ export function renderLevelSelect(container, levels, router) {
           padding: '0'
         },
         onClick: () => document.body.appendChild(renderMentionsLegales())
-      }, 'Mentions légales')
+      }, 'Mentions légales'),
+      el('span', { style: { color: 'var(--color-text-light)' } }, '·'),
+      el('button', {
+        style: {
+          background: 'none',
+          border: 'none',
+          color: 'var(--color-primary)',
+          fontSize: 'var(--font-size-xs)',
+          cursor: 'pointer',
+          textDecoration: 'underline',
+          padding: '0'
+        },
+        onClick: () => {
+          clearProfile();
+          window.location.reload();
+        }
+      }, '🧒 Mode enfant')
     )
   );
 

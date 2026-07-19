@@ -32,6 +32,7 @@
   <link rel="stylesheet" href="css/exercises.css">
   <link rel="stylesheet" href="css/rtl.css">
   <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/kids.css">
 
   <!-- Thème appliqué avant le rendu pour éviter le flash -->
   <script>
@@ -40,6 +41,14 @@
       document.documentElement.setAttribute('data-theme', t);
       var mc = document.getElementById('meta-theme-color');
       if (mc) mc.content = t === 'dark' ? '#1A1A2E' : '#F5F0EB';
+    })();
+  </script>
+
+  <!-- Profil (adulte/enfant) appliqué avant le rendu pour éviter le flash -->
+  <script>
+    (function() {
+      var p = localStorage.getItem('app-profile');
+      if (p) document.documentElement.setAttribute('data-profile', p);
     })();
   </script>
 </head>

@@ -1,6 +1,6 @@
 // Service worker — offline support for the static app shell.
 // Bump CACHE_VERSION to force every client to drop old caches and re-fetch everything.
-const CACHE_VERSION = 'v9';
+const CACHE_VERSION = 'v10';
 const CACHE_NAME = `arabic-app-${CACHE_VERSION}`;
 
 const APP_SHELL = [
@@ -14,6 +14,7 @@ const APP_SHELL = [
   './css/exercises.css',
   './css/rtl.css',
   './css/animations.css',
+  './css/kids.css',
   './css/fonts.css',
   './fonts/amiri-400-arabic.woff2',
   './fonts/amiri-400-latin.woff2',
