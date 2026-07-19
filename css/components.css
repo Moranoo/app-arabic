@@ -123,6 +123,7 @@
 @media (hover: hover) and (pointer: fine) {
   .card--interactive:hover {
     box-shadow: var(--shadow-elevated);
+    transform: translateY(-3px);
   }
 }
 
@@ -248,8 +249,22 @@
 
 /* Header / hero */
 .hero {
+  position: relative;
   text-align: center;
   padding: var(--space-2xl) var(--space-md);
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 60% at 50% 0%, var(--color-primary) 0%, transparent 70%);
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+.hero > * {
+  position: relative;
 }
 
 .hero__title {

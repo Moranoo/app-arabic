@@ -47,12 +47,15 @@ export function clear(container) {
 }
 
 /**
- * Render elements into a container (clearing first)
+ * Render elements into a container (clearing first). Every swap plays a
+ * subtle entrance animation so navigating anywhere in the app feels alive
+ * instead of an instant, static cut.
  */
 export function render(container, ...elements) {
   clear(container);
   for (const element of elements) {
     if (element instanceof Node) {
+      if (element.classList) element.classList.add('page-transition');
       container.appendChild(element);
     }
   }

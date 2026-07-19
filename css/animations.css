@@ -4,6 +4,22 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* Page/screen transition — applied automatically to every view swap */
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.page-transition {
+  animation: page-in 0.32s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-transition {
+    animation: none;
+  }
+}
+
 @keyframes fade-in {
   from { opacity: 0; }
   to { opacity: 1; }
