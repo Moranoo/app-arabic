@@ -1,2 +1,6 @@
 tmpclaude-*-cwd
 node_modules/
+
+# Permissions Claude Code accumulees localement (chemins absolus machine-specifiques).
+# Le hook de pre-commit, lui, est versionne dans .githooks/.
+.claude/

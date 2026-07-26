@@ -1,0 +1,13 @@
+# Normalisation des fins de ligne (le dépôt stocke du LF).
+* text=auto
+
+# Les hooks sont exécutés par sh : un CRLF y casse le shebang et laisse un \r
+# traînant sur chaque commande. core.autocrlf=true les convertirait au checkout,
+# donc on les épingle en LF.
+.githooks/* text eol=lf
+*.sh        text eol=lf
+
+# Binaires : jamais de conversion.
+*.woff2 binary
+*.mp3   binary
+*.png   binary

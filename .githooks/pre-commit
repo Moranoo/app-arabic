@@ -1,0 +1,15 @@
+#!/bin/sh
+# Bumpe CACHE_VERSION dans sw.js dès qu'un fichier mis en cache par le service
+# worker est commité, et l'ajoute au commit. Sans ça, les utilisateurs gardent
+# l'ancien JS jusqu'au prochain bump manuel — le bug qui a motivé 3a1c56c.
+#
+# Activation (une fois par clone) :  git config core.hooksPath .githooks
+# Contournement ponctuel :           git commit --no-verify
+
+if ! command -v node >/dev/null 2>&1; then
+  echo "pre-commit : node introuvable, CACHE_VERSION n'a PAS ete bumpee." >&2
+  echo "             Lancez \`node bump.mjs\` avant de deployer." >&2
+  exit 0
+fi
+
+exec node "$(git rev-parse --show-toplevel)/bump.mjs" --staged
