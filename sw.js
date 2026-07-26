@@ -1,6 +1,10 @@
 // Service worker — offline support for the static app shell.
-// Bump CACHE_VERSION to force every client to drop old caches and re-fetch everything.
-const CACHE_VERSION = 'v16';
+//
+// CACHE_VERSION is the app's ONLY cache-busting knob: bumping it makes every
+// client drop its old caches and re-fetch everything (see the activate handler).
+// Run `node bump.mjs` before each deploy rather than editing it by hand — the
+// imports carry no `?v=` query, so forgetting this line ships stale JS.
+const CACHE_VERSION = 'v17';
 const CACHE_NAME = `arabic-app-${CACHE_VERSION}`;
 
 const APP_SHELL = [
@@ -32,7 +36,12 @@ self.addEventListener('install', (event) => {
   // page asks it to take over, so the update-available banner has something
   // to offer instead of silently swapping the app out from under the user.
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL))
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(
+      // `cache: 'reload'` skips the browser's own HTTP cache, so a fresh
+      // CACHE_VERSION can't be populated with files the HTTP cache still
+      // considers valid (GitHub Pages serves assets with a max-age).
+      APP_SHELL.map((url) => new Request(url, { cache: 'reload' }))
+    ))
   );
 });
 
@@ -73,12 +82,14 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // JS/CSS/fonts/audio/icons: serve from cache first, populate the cache on first fetch
-  // (this also naturally caches versioned imports like app.js?v=17 under their own key)
+  // JS/CSS/fonts/audio/icons: serve from cache first, populate the cache on first
+  // fetch. That first fetch also bypasses the HTTP cache, for the same reason as
+  // the install handler above: whatever lands here is frozen until CACHE_VERSION
+  // changes, so it had better not already be stale.
   event.respondWith(
     caches.match(request).then((cached) => {
       if (cached) return cached;
-      return fetch(request).then((response) => {
+      return fetch(request, { cache: 'reload' }).then((response) => {
         if (response.ok) {
           const copy = response.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));

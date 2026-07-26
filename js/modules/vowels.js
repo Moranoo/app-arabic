@@ -1,6 +1,6 @@
 import { el, render, createTopBar } from '../ui/renderer.js';
 import { TASHKEEL, BASE_LETTERS_FOR_TASHKEEL } from '../data/vowels.js';
-import { ExerciseEngine, shuffle, pickRandom, pickWithoutImmediateRepeat, generateDistractors, buildChoices } from '../engine/exercise-engine.js?v=2';
+import { ExerciseEngine, shuffle, pickRandom, pickWithoutImmediateRepeat, generateDistractors, buildChoices } from '../engine/exercise-engine.js';
 import { renderQuiz } from '../engine/quiz.js';
 
 export function renderVowelsLevel(container, level, mode, router) {

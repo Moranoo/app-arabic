@@ -1,5 +1,5 @@
 import { el } from '../ui/renderer.js';
-import { shuffle } from './exercise-engine.js?v=2';
+import { shuffle } from './exercise-engine.js';
 import { playArabicSound } from './audio-player.js';
 
 /**

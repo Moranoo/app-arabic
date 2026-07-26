@@ -3,7 +3,7 @@ import {
   MAKHAARIJ, CONFUSION_PAIRS, MADD_RULES,
   NUN_SAKINAH_RULES, MIM_SAKINAH_RULES, QALQALAH
 } from '../data/tajwid.js';
-import { ExerciseEngine, shuffle, pickRandom, pickWithoutImmediateRepeat, buildChoices } from '../engine/exercise-engine.js?v=2';
+import { ExerciseEngine, shuffle, pickRandom, pickWithoutImmediateRepeat, buildChoices } from '../engine/exercise-engine.js';
 import { renderQuiz } from '../engine/quiz.js';
 import { renderFlashcard } from '../engine/flashcard.js';
 import { renderMatching } from '../engine/matching.js';

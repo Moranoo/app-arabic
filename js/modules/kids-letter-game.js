@@ -1,7 +1,7 @@
 import { el, render, createTopBar } from '../ui/renderer.js';
 import { LETTERS } from '../data/alphabet.js';
 import { WORDS } from '../data/reading.js';
-import { pickRandom, buildChoices } from '../engine/exercise-engine.js?v=2';
+import { pickRandom, buildChoices } from '../engine/exercise-engine.js';
 import { renderQuiz } from '../engine/quiz.js';
 import { playArabicSound } from '../engine/audio-player.js';
 import { renderProfileSwitchButton } from './kids-shared.js';

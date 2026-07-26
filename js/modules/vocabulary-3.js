@@ -1,7 +1,7 @@
 // Vocabulary Level 3 : Racines et derivation
 import { el, render, createTopBar } from '../ui/renderer.js';
 import { ROOT_FAMILIES, QURANIC_WORDS, VOCABULARY_CATEGORY_EXPLANATIONS } from '../data/vocabulary.js';
-import { ExerciseEngine, shuffle, pickRandom, pickWithoutImmediateRepeat, buildChoices } from '../engine/exercise-engine.js?v=2';
+import { ExerciseEngine, shuffle, pickRandom, pickWithoutImmediateRepeat, buildChoices } from '../engine/exercise-engine.js';
 import { renderQuiz } from '../engine/quiz.js';
 import { renderMatching } from '../engine/matching.js';
 import { playArabicSound } from '../engine/audio-player.js';

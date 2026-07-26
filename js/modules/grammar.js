@@ -6,7 +6,7 @@ import {
   PREPOSITIONS,
   CLASSIFY_WORDS
 } from '../data/grammar.js';
-import { ExerciseEngine, shuffle, pickRandom, pickWithoutImmediateRepeat, buildChoices } from '../engine/exercise-engine.js?v=2';
+import { ExerciseEngine, shuffle, pickRandom, pickWithoutImmediateRepeat, buildChoices } from '../engine/exercise-engine.js';
 import { renderQuiz } from '../engine/quiz.js';
 import { renderFillBlank } from '../engine/fill-blank.js';
 import { renderMatching } from '../engine/matching.js';

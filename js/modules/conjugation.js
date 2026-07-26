@@ -1,6 +1,6 @@
 import { el, render, createTopBar } from '../ui/renderer.js';
 import { VERBS, VERB_FORMS, USEFUL_PHRASES, CONJUGATION_PRONOUNS, CONJUGATION_LEVEL_EXPLANATION } from '../data/conjugation.js';
-import { ExerciseEngine, shuffle, pickRandom, pickWithoutImmediateRepeat, buildChoices } from '../engine/exercise-engine.js?v=2';
+import { ExerciseEngine, shuffle, pickRandom, pickWithoutImmediateRepeat, buildChoices } from '../engine/exercise-engine.js';
 import { renderQuiz } from '../engine/quiz.js';
 import { renderFillBlank } from '../engine/fill-blank.js';
 import { renderMatching } from '../engine/matching.js';

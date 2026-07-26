@@ -1,5 +1,5 @@
-import { el, render, icons } from '../ui/renderer.js?v=4';
-import { CURRICULUM } from '../data/curriculum.js?v=5';
+import { el, render, icons } from '../ui/renderer.js';
+import { CURRICULUM } from '../data/curriculum.js';
 import { toggleTheme, isDark } from '../theme.js';
 import { getLevelProgress } from '../progress.js';
 import { CHANGELOG, CURRENT_VERSION, CURRENT_VERSION_DATE } from '../data/changelog.js';
