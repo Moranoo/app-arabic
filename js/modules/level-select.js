@@ -111,6 +111,32 @@ function renderChangelogButton() {
   return btn;
 }
 
+/**
+ * Lien vers la seconde application (anglais / espagnol), déployée dans
+ * /parlons/ sur le même site.
+ *
+ * C'est un vrai <a> et pas un bouton : on quitte l'application, donc le clic
+ * milieu, le « ouvrir dans un nouvel onglet » et l'aperçu du lien au survol
+ * doivent marcher comme partout ailleurs.
+ *
+ * Le href est RELATIF (`parlons/`) et non absolu. Le site est servi sous un
+ * préfixe de chemin — moranoo.github.io/app-arabic/ — donc un `/parlons/`
+ * absolu pointerait vers moranoo.github.io/parlons/, qui n'existe pas.
+ * En relatif, le lien suit le site où qu'il soit déployé.
+ */
+function renderOtherLanguagesLink() {
+  return el('a', {
+    className: 'top-bar__action',
+    href: 'parlons/',
+    'aria-label': "Apprendre d'autres langues : anglais et espagnol",
+    title: "Anglais et espagnol",
+    // .top-bar__action gère déjà le centrage et la taille ; seul le soulignement
+    // du lien est à neutraliser.
+    style: { color: 'var(--color-text-light)', textDecoration: 'none' },
+    html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>'
+  });
+}
+
 function renderThemeToggle() {
   const dark = isDark();
   const btn = el('button', {
@@ -296,6 +322,7 @@ export function renderLevelSelect(container, levels, router) {
   const topBar = el('div', { className: 'top-bar' },
     el('span', { className: 'top-bar__title', style: { paddingLeft: 'var(--space-xs)' } }, "Apprenons l'Arabe"),
     renderDictionaryButton(router),
+    renderOtherLanguagesLink(),
     renderChangelogButton(),
     renderThemeToggle()
   );

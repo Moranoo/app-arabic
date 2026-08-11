@@ -1,0 +1,62 @@
+/* Bidirectionnel.
+ *
+ * Cette application affiche en permanence deux directions à la fois : une
+ * interface arabe qui va de droite à gauche, et des fragments anglais ou
+ * espagnols qui vont de gauche à droite. Presque tout le reste du CSS est déjà
+ * écrit en propriétés logiques (margin-inline, inset-inline-start…), donc la
+ * bascule RTL est gratuite. Ce fichier ne traite que ce qui reste. */
+
+/* --- Fragments en langue étudiée -----------------------------------------
+ *
+ * La règle qui fait tout le travail. `lang` est posé partout où du texte
+ * étranger apparaît — c'était déjà nécessaire pour les lecteurs d'écran et la
+ * synthèse vocale — donc un seul sélecteur suffit à les corriger tous.
+ *
+ * `isolate` est la partie essentielle, plus encore que `direction` : sans lui,
+ * la ponctuation adjacente (guillemets, points, deux-points) est happée par le
+ * fragment latin et saute à l'autre bout de la phrase arabe. C'est le bug de
+ * bidi classique, et il est invisible tant qu'on ne lit pas l'arabe. */
+[lang='en'],
+[lang='es'] {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* Les champs de saisie ne suivent pas l'héritage de direction sur tous les
+   moteurs : on le force. */
+input[lang='en'],
+input[lang='es'] {
+  direction: ltr;
+  text-align: start;
+}
+
+/* --- Séquences de chiffres ------------------------------------------------
+ *
+ * « 1 / 10 », « 7 / 10 » : deux nombres séparés par un neutre. L'algorithme
+ * bidi les rend correctement dans la plupart des cas, mais l'isolation le
+ * garantit quel que soit ce qui précède. */
+.exercise__count,
+.summary__score,
+.pips {
+  unicode-bidi: isolate;
+}
+
+/* --- Ajustements propres au RTL ------------------------------------------ */
+
+[dir='rtl'] .example__gloss::before {
+  /* Le tiret d'introduction de la glose doit précéder le texte dans le sens de
+     lecture, donc rester collé au début de ligne. */
+  content: '— ';
+}
+
+[dir='rtl'] .option__key {
+  /* Le numéro de l'option reste un chiffre occidental lu de gauche à droite. */
+  direction: ltr;
+}
+
+/* Les flèches de navigation sont directionnelles : en RTL, « retour » pointe
+   vers la droite. On retourne l'icône plutôt que de dupliquer le markup. */
+[dir='rtl'] .back-arrow {
+  display: inline-block;
+  transform: scaleX(-1);
+}

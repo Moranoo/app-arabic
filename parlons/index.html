@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Parlons — anglais &amp; espagnol</title>
+    <meta
+      name="description"
+      content="Apprendre l'anglais et l'espagnol quand on est francophone : prononciation, vocabulaire, grammaire et conversation. Fonctionne hors connexion."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#131319" media="(prefers-color-scheme: dark)" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Parlons" />
+
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
+
+    <!-- Preloaded so the first painted glyphs are already the final ones and
+         the layout never reflows under the learner mid-sentence. -->
+    <link
+      rel="preload"
+      href="fonts/atkinson-400-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/exercises.css" />
+    <link rel="stylesheet" href="css/rtl.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+
+    <script>
+      /* Theme, locale and profile are stamped on <html> before the first paint.
+         Doing this from a module would run after CSS has already painted the
+         light theme, producing a white flash for dark-theme users — and, for an
+         Arabic reader, a first frame laid out left-to-right that then jumps. */
+      (function () {
+        try {
+          var ls = window.localStorage;
+          var pref = ls.getItem('parlons.theme') || 'auto';
+          var dark =
+            pref === 'dark' ||
+            (pref === 'auto' &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var root = document.documentElement;
+          root.dataset.theme = dark ? 'dark' : 'light';
+          var locale = ls.getItem('parlons.locale') === 'ar' ? 'ar' : 'fr';
+          root.lang = locale;
+          root.dir = locale === 'ar' ? 'rtl' : 'ltr';
+          root.dataset.locale = locale;
+          var lang = ls.getItem('parlons.lang');
+          if (lang) root.dataset.lang = lang;
+          var profile = ls.getItem('parlons.profile');
+          if (profile) root.dataset.profile = profile;
+        } catch (e) {
+          /* Private mode with storage disabled: light theme is a fine default. */
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Aller au contenu</a>
+
+    <header class="app-header" id="app-header"></header>
+
+    <main class="app-main" id="main" tabindex="-1"></main>
+
+    <footer class="app-footer" id="app-footer"></footer>
+
+    <div id="toast-root" aria-live="polite" aria-atomic="false"></div>
+    <div id="banner-root"></div>
+
+    <script type="module" src="js/app.js"></script>
+    <noscript>
+      <p style="padding: 2rem; text-align: center">
+        Cette application a besoin de JavaScript pour fonctionner.
+      </p>
+    </noscript>
+  </body>
+</html>

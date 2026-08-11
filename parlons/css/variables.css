@@ -1,0 +1,168 @@
+/* Design tokens + self-hosted fonts.
+   Atkinson Hyperlegible (SIL OFL 1.1) is used everywhere: its letterforms are
+   disambiguated on purpose, which matters when the learner has to tell
+   "sensible" from "sensible" or spot a written accent. */
+
+@font-face {
+  font-family: 'Atkinson';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/atkinson-400-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
+    U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Atkinson';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../fonts/atkinson-700-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
+    U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD;
+}
+
+/* Noto Naskh Arabic (SIL OFL 1.1) — interface arabe. La plage unicode limite
+   le téléchargement aux pages qui contiennent réellement de l'arabe : un
+   lecteur francophone ne paie jamais ces 92 Ko. */
+@font-face {
+  font-family: 'Noto Naskh Arabic';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../fonts/noto-naskh-arabic.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+08A0-08FF,
+    U+FB50-FDFF, U+FE70-FEFF, U+200C-200E, U+2010-2011, U+204F, U+2E41;
+}
+
+:root {
+  color-scheme: light;
+
+  /* Atkinson d'abord, Noto ensuite : la plage unicode ci-dessus fait que seul
+     l'arabe atteint la seconde. Un même paragraphe mêlant les deux écritures
+     est donc rendu correctement sans balisage supplémentaire. */
+  --font-body: 'Atkinson', 'Noto Naskh Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Type scale, fluid between a phone and a laptop. */
+  --step--1: clamp(0.83rem, 0.8rem + 0.15vw, 0.9rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.09rem);
+  --step-1: clamp(1.2rem, 1.12rem + 0.4vw, 1.4rem);
+  --step-2: clamp(1.45rem, 1.3rem + 0.7vw, 1.9rem);
+  --step-3: clamp(1.75rem, 1.5rem + 1.2vw, 2.5rem);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-full: 999px;
+
+  --measure: 62ch;
+  --shell-max: 56rem;
+
+  /* Minimum comfortable hit area; the kid profile grows it further. */
+  --tap: 44px;
+
+  --dur-fast: 120ms;
+  --dur-mid: 220ms;
+  --dur-slow: 380ms;
+  --ease: cubic-bezier(0.22, 0.68, 0.35, 1);
+
+  /* --- Light palette --- */
+  --bg: #f6f5f1;
+  --bg-alt: #eceae3;
+  --surface: #ffffff;
+  --surface-2: #f2f1ec;
+  --text: #1b1a21;
+  --text-muted: #56545f;
+  --border: #ddd9d0;
+  --border-strong: #b9b4a8;
+
+  --accent: #4a3fd4;
+  --accent-strong: #372cb5;
+  --accent-soft: #e7e5fb;
+  --on-accent: #ffffff;
+
+  --accent-2: #0f766e;
+  --accent-2-soft: #d6efec;
+
+  --ok: #15683a;
+  --ok-soft: #d9f0e2;
+  --bad: #b02020;
+  --bad-soft: #fce0de;
+  --warn: #92500b;
+  --warn-soft: #fbeacd;
+
+  --focus: #4a3fd4;
+  --shadow-1: 0 1px 2px rgba(20, 18, 30, 0.06), 0 2px 8px rgba(20, 18, 30, 0.05);
+  --shadow-2: 0 4px 12px rgba(20, 18, 30, 0.1), 0 12px 32px rgba(20, 18, 30, 0.08);
+
+  /* Per-language accent, used sparingly to signal "which language am I in". */
+  --lang-tint: var(--accent);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #131319;
+  --bg-alt: #0e0e13;
+  --surface: #1d1d25;
+  --surface-2: #262630;
+  --text: #f0eee8;
+  --text-muted: #a9a6b3;
+  --border: #33323e;
+  --border-strong: #4d4c5b;
+
+  --accent: #a9a3ff;
+  --accent-strong: #c4bfff;
+  --accent-soft: #2a2745;
+  --on-accent: #16142b;
+
+  --accent-2: #5fd4c6;
+  --accent-2-soft: #14322f;
+
+  --ok: #6ee08f;
+  --ok-soft: #16321f;
+  --bad: #ff9a92;
+  --bad-soft: #3a1c1a;
+  --warn: #f5c069;
+  --warn-soft: #38290f;
+
+  --focus: #a9a3ff;
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-2: 0 6px 18px rgba(0, 0, 0, 0.5);
+}
+
+[data-lang='es'] {
+  --lang-tint: #c2410c;
+}
+
+[data-theme='dark'][data-lang='es'] {
+  --lang-tint: #ffab7a;
+}
+
+[data-lang='en'] {
+  --lang-tint: #1d4ed8;
+}
+
+[data-theme='dark'][data-lang='en'] {
+  --lang-tint: #93b4ff;
+}
+
+/* Kid profile: bigger everything, no dense text anywhere. */
+[data-profile='kid'] {
+  --step-0: clamp(1.1rem, 1rem + 0.5vw, 1.3rem);
+  --step-1: clamp(1.35rem, 1.2rem + 0.7vw, 1.7rem);
+  --step-2: clamp(1.7rem, 1.4rem + 1.2vw, 2.3rem);
+  --step-3: clamp(2rem, 1.6rem + 2vw, 3rem);
+  --tap: 64px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+}

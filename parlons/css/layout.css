@@ -1,0 +1,179 @@
+/* App shell: a sticky header, one scrolling main column, a thin footer. */
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+}
+
+.skip-link {
+  position: absolute;
+  /* inset-inline-start, not left: en interface arabe la page passe en RTL et
+     le lien d'évitement doit rester au début de la ligne, donc à droite. */
+  inset-inline-start: var(--space-3);
+  top: var(--space-3);
+  z-index: 100;
+  padding: var(--space-2) var(--space-4);
+  background: var(--surface);
+  color: var(--text);
+  border: 2px solid var(--accent);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.app-header__inner {
+  max-width: var(--shell-max);
+  margin-inline: auto;
+  padding: var(--space-3) var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 700;
+  font-size: var(--step-1);
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  color: inherit;
+  margin-inline-end: auto;
+}
+
+.brand__mark {
+  width: 1.6em;
+  height: 1.6em;
+  flex: none;
+  border-radius: 30% 30% 30% 8%;
+  background: var(--lang-tint);
+  display: grid;
+  place-items: center;
+  color: var(--surface);
+  font-size: 0.6em;
+  font-weight: 700;
+}
+
+[data-theme='dark'] .brand__mark {
+  color: var(--bg);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.app-main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--shell-max);
+  margin-inline: auto;
+  padding: var(--space-5) var(--space-4) var(--space-7);
+}
+
+.app-footer {
+  border-top: 1px solid var(--border);
+  padding: var(--space-4);
+  text-align: center;
+  font-size: var(--step--1);
+  color: var(--text-muted);
+}
+
+.app-footer a {
+  color: inherit;
+}
+
+/* --- Generic building blocks --- */
+
+.stack > * + * {
+  margin-block-start: var(--flow, var(--space-4));
+}
+
+.stack-lg > * + * {
+  margin-block-start: var(--space-6);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.row--between {
+  justify-content: space-between;
+}
+
+.row--end {
+  justify-content: flex-end;
+}
+
+.prose {
+  max-width: var(--measure);
+}
+
+.grid-cards {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+}
+
+.grid-two {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+}
+
+.page-title {
+  font-size: var(--step-3);
+  letter-spacing: -0.03em;
+}
+
+.page-lede {
+  color: var(--text-muted);
+  max-width: var(--measure);
+}
+
+.section-title {
+  font-size: var(--step-1);
+  letter-spacing: -0.02em;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.center-screen {
+  min-height: 60dvh;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  gap: var(--space-5);
+}

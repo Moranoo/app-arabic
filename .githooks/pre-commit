@@ -12,4 +12,13 @@ if ! command -v node >/dev/null 2>&1; then
   exit 0
 fi
 
-exec node "$(git rev-parse --show-toplevel)/bump.mjs" --staged
+ROOT="$(git rev-parse --show-toplevel)"
+
+# Deux applications, deux service workers, deux CACHE_VERSION independantes.
+# Chaque script ne bumpe que si un fichier QU'IL precache est indexe, donc les
+# commits qui ne touchent qu'une des deux ne purgent pas le cache de l'autre.
+node "$ROOT/bump.mjs" --staged || exit 1
+
+if [ -f "$ROOT/parlons/bump.mjs" ]; then
+  node "$ROOT/parlons/bump.mjs" --staged || exit 1
+fi

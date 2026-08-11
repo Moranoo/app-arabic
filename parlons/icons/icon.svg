@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Parlons">
+  <rect width="512" height="512" rx="115" fill="#4a3fd4" />
+  <g fill="#fdf6ec">
+    <rect x="72" y="96" width="228" height="154" rx="42" />
+    <path d="M112 238 h44 l-56 66 z" />
+  </g>
+  <g fill="#4a3fd4">
+    <rect x="198" y="248" width="256" height="182" rx="56" />
+    <path d="M414 404 h-58 l68 78 z" />
+  </g>
+  <g fill="#ff9a6c">
+    <rect x="212" y="262" width="228" height="154" rx="42" />
+    <path d="M400 404 h-44 l56 66 z" />
+  </g>
+</svg>
