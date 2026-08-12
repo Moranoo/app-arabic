@@ -14,12 +14,12 @@ import {
   langName,
   profileName,
 } from '../profile.js';
-import { levelGroups, levelsFor, kidsFor } from '../data/curriculum.js';
+import { levelGroups, levelsFor, kidsFor, levelTitle, levelDesc } from '../data/curriculum.js';
 import { levelCompletion, languageCompletion, getEntry, resetLanguage } from '../progress.js';
 import { getThemePreference, setTheme, themeLabel, THEME_ORDER } from '../theme.js';
 import { t, plural, LOCALES, getLocale, setLocale } from '../i18n.js';
 import { getRate, setRate, pickVoice, hasVoice } from '../audio/speech.js';
-import { CHANGELOG } from '../changelog.js';
+import { changelog } from '../changelog.js';
 import { checkForUpdate, getVersion } from '../update.js';
 import { clearAll } from '../storage.js';
 import { go } from '../router.js';
@@ -203,7 +203,7 @@ function kidHome(container, lang, info) {
                 'a.pick',
                 { href: `#/level/${activity.id}/lesson` },
                 el('span.pick__emoji', { 'aria-hidden': 'true' }, activity.emoji),
-                el('span', activity.title)
+                el('span', levelTitle(activity))
               )
             )
           )
@@ -241,8 +241,8 @@ function levelCard(level, lang) {
         el('span', { 'aria-hidden': 'true', style: { fontSize: '1.6rem' } }, level.emoji),
         el('span.badge', t('home.soon'))
       ),
-      el('h3.level-card__title', level.title),
-      el('p.level-card__desc', level.desc)
+      el('h3.level-card__title', levelTitle(level)),
+      el('p.level-card__desc', levelDesc(level))
     );
   }
 
@@ -257,12 +257,12 @@ function levelCard(level, lang) {
       el('span', { 'aria-hidden': 'true', style: { fontSize: '1.6rem' } }, level.emoji),
       entry.lessonDone && el('span.badge.badge--ok', t('home.lessonDone'))
     ),
-    el('h3.level-card__title', level.title),
-    el('p.level-card__desc', level.desc),
+    el('h3.level-card__title', levelTitle(level)),
+    el('p.level-card__desc', levelDesc(level)),
     el(
       'div.stack',
       { style: { '--flow': 'var(--space-2)' } },
-      progressBar(done, { label: `${t('home.progress')} — ${level.title}`, ok: done > 0.8 }),
+      progressBar(done, { label: `${t('home.progress')} — ${levelTitle(level)}`, ok: done > 0.8 }),
       entry.runs > 0 &&
         el(
           'p.level-card__desc',
@@ -484,7 +484,7 @@ export function changelogScreen(container) {
       pageHeading(t('news.title'), {
         lede: t('news.installed', { version: getVersion() || t('unknown') }),
       }),
-      CHANGELOG.map((entry) =>
+      changelog().map((entry) =>
         el(
           'section.card.stack',
           { style: { '--flow': 'var(--space-3)' } },

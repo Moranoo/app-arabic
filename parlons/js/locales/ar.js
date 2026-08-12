@@ -131,7 +131,9 @@ export const strings = {
   'build.missingWords': 'تنقص {n} كلمة/كلمات.',
   'build.orderChanges': 'أول {n} كلمات صحيحة؛ الترتيب يتغيّر بعدها.',
   'sort.notIn': ' لا تنتمي إلى « {category} ».',
-  'exercise.kidDone': 'أنهيت كل شيء. نعيد من جديد؟',  'sort.kicker': 'إلى أي فئة تنتمي؟',
+  'exercise.kidDone': 'أنهيت كل شيء. نعيد من جديد؟',
+
+  'sort.kicker': 'إلى أي فئة تنتمي؟',
 
   'build.tooMany': 'هناك كلمة زائدة: ليست كل الكلمات المقترحة مستعملة.',
 
@@ -173,9 +175,110 @@ export const strings = {
   'news.title': 'الجديد',
   'news.installed': 'النسخة المثبّتة: {version}.',
 
+  /* --- الجديد ------------------------------------------------------------- */
+  'news.en.title': 'الإنجليزية كاملة',
+  'news.en.items':
+    'المستوى 1: النطق — \u200F/p/ و\u200F/v/، الصوتان الغائبان عن العربية، والحركات الطويلة والقصيرة.|' +
+    'المستوى 1: المفردات الأساسية، نحو 160 كلمة.|' +
+    'المستوى 2: أدوات التعريف a / an / the، وخاصة الحالات التي لا تضع فيها الإنجليزية شيئاً.|' +
+    'المستوى 2: present perfect أم preterit.|' +
+    'المستوى 3: الأفعال المركّبة، مجمّعة حسب الفعل الأساسي.|' +
+    'المستوى 3: الأصدقاء الكاذبون بين الفرنسية والإنجليزية.|' +
+    'المستوى 4: الأفعال الناقصة والتأدّب والشرط.|' +
+    'المستوى 4: محادثة في ستة مواقف.|' +
+    'قسم الأطفال بالإنجليزية: الأنشطة الستة نفسها بالصور.',
+  'news.es.title': 'الإسبانية كاملة',
+  'news.es.items':
+    'المستوى 2: الجنس وأدوات التعريف والمطابقة.|' +
+    'المستوى 2: ser أم estar — وقبلهما: لا تحذف الفعل.|' +
+    'المستوى 3: الحاضر وindefinido وimperfecto.|' +
+    'المستوى 3: الأصدقاء الكاذبون بين الفرنسية والإسبانية.|' +
+    'المستوى 3: كلمات إسبانية من أصل عربي.|' +
+    'المستوى 4: المستقبل والشرط والسوبخونتيفو.|' +
+    'المستوى 4: محادثة في ستة مواقف.',
+  'news.kids.title': 'المفردات وقسم الأطفال',
+  'news.kids.items':
+    'الإسبانية المستوى 1: المفردات الأساسية.|' +
+    'قسم الأطفال: ستة أنشطة بالصور.|' +
+    'أربعة أنواع تمارين جديدة: الأزواج، ملء الفراغ، التصنيف، بناء الجملة.',
+  'news.first.title': 'الخطوات الأولى',
+  'news.first.items':
+    'اختيار اللغة المدروسة ولغة الشرح والملف.|' +
+    'واجهة بالفرنسية أو بالعربية، من اليمين إلى اليسار.|' +
+    'نطق مسموع لكل كلمة، مع قراءة بطيئة.|' +
+    'مظهر فاتح وداكن، وتطبيق قابل للتثبيت والعمل بدون إنترنت.',
   'notFound.title': 'الصفحة غير موجودة',
   'notFound.lede': 'هذا الرابط لا يؤدي إلى شيء.',
   'notFound.action': 'العودة إلى الرئيسية',
 
   'unknown': 'غير معروفة',
+
+  /* --- Titres et descriptions des niveaux ---------------------------------
+   *
+   * Surcharges, pas source de vérité : le texte français vit dans
+   * data/curriculum.js. Une clé absente ici affiche le français, jamais la clé
+   * brute — c'est ce que garantit `tOr()`. Un niveau ajouté sans traduction
+   * reste donc utilisable. */
+
+  'curriculum.es-1-pron.title': 'النطق والنبر',
+  'curriculum.es-1-pron.desc': 'حرف واحد، صوت واحد. ثم الصعوبة الحقيقية: أين تضع النبر.',
+  'curriculum.es-1-vocab.title': 'المفردات الأساسية',
+  'curriculum.es-1-vocab.desc': 'الكلمات الأكثر تداولاً أولاً، ثم حسب الموضوع.',
+  'curriculum.es-2-genre.title': 'الجنس وأدوات التعريف والمطابقة',
+  'curriculum.es-2-genre.desc': 'el / la / los / las، والكلمات التي يختلف جنسها عن الفرنسية.',
+  'curriculum.es-2-serestar.title': 'Ser أم Estar',
+  'curriculum.es-2-serestar.desc': 'فعلان لـ «كان». العربية لا تستعمل أياً منهما في الحاضر.',
+  'curriculum.es-3-pasados.title': 'الحاضر والماضيان',
+  'curriculum.es-3-pasados.desc': 'Indefinido أم imperfecto: ماضٍ منتهٍ، أو ماضٍ يصف.',
+  'curriculum.es-3-fauxamis.title': 'أصدقاء كاذبون: فرنسي / إسباني',
+  'curriculum.es-3-fauxamis.desc': 'embarazada، salir، largo، ropa… كلمات تخون من يعرف الفرنسية.',
+  'curriculum.es-3-arabismos.title': 'كلمات إسبانية من أصل عربي',
+  'curriculum.es-3-arabismos.desc': 'azúcar، aceite، almacén… آلاف الكلمات تعرفها سلفاً.',
+  'curriculum.es-4-subjonctif.title': 'المستقبل والشرط والسوبخونتيفو',
+  'curriculum.es-4-subjonctif.desc': 'التعبير عن الشك والرغبة والافتراض.',
+  'curriculum.es-4-conversation.title': 'محادثة في مواقف',
+  'curriculum.es-4-conversation.desc': 'أن تطلب، أن تسأل عن الطريق، أن تعرّف بنفسك، أن تتصل.',
+
+  'curriculum.en-1-pron.title': 'النطق',
+  'curriculum.en-1-pron.desc': '‏/p/ و‏/v/ الغائبان عن العربية، والحروف الصامتة، والنبر.',
+  'curriculum.en-1-vocab.title': 'المفردات الأساسية',
+  'curriculum.en-1-vocab.desc': 'الكلمات الأكثر تداولاً أولاً، ثم حسب الموضوع.',
+  'curriculum.en-2-articles.title': 'أدوات التعريف a / an / the',
+  'curriculum.en-2-articles.desc': 'ومتى لا تضع شيئاً على الإطلاق — وهو الأكثر شيوعاً.',
+  'curriculum.en-2-temps.title': 'أزمنة الحاضر والماضي',
+  'curriculum.en-2-temps.desc': 'Present perfect أم preterit: هل المدّة الزمنية مغلقة؟',
+  'curriculum.en-3-phrasal.title': 'الأفعال المركّبة',
+  'curriculum.en-3-phrasal.desc': 'مجمّعة حسب الفعل الأساسي: get، take، put، go، look.',
+  'curriculum.en-3-fauxamis.title': 'أصدقاء كاذبون: فرنسي / إنجليزي',
+  'curriculum.en-3-fauxamis.desc': 'actually، eventually، library، sensible، attend…',
+  'curriculum.en-4-modaux.title': 'الأفعال الناقصة والشرط',
+  'curriculum.en-4-modaux.desc': 'can، must، should، would: وكيف تكون مهذّباً.',
+  'curriculum.en-4-conversation.title': 'محادثة في مواقف',
+  'curriculum.en-4-conversation.desc': 'أن تطلب، أن تسأل عن الطريق، أن تعرّف بنفسك، أن تتصل.',
+
+  'curriculum.es-kid-animales.title': 'الحيوانات',
+  'curriculum.es-kid-animales.desc': 'المس صورة لتسمع الكلمة.',
+  'curriculum.es-kid-colores.title': 'الألوان',
+  'curriculum.es-kid-colores.desc': 'المس لوناً لتسمع اسمه.',
+  'curriculum.es-kid-numeros.title': 'الأرقام',
+  'curriculum.es-kid-numeros.desc': 'عُدّ النقاط وقل الرقم.',
+  'curriculum.es-kid-familia.title': 'العائلة',
+  'curriculum.es-kid-familia.desc': 'بابا، ماما، جدّي، جدّتي…',
+  'curriculum.es-kid-cuerpo.title': 'الجسم',
+  'curriculum.es-kid-cuerpo.desc': 'العينان، الأنف، اليد…',
+  'curriculum.es-kid-comida.title': 'للأكل',
+  'curriculum.es-kid-comida.desc': 'الفواكه، الخبز، الجبن…',
+
+  'curriculum.en-kid-animals.title': 'الحيوانات',
+  'curriculum.en-kid-animals.desc': 'المس صورة لتسمع الكلمة.',
+  'curriculum.en-kid-colours.title': 'الألوان',
+  'curriculum.en-kid-colours.desc': 'المس لوناً لتسمع اسمه.',
+  'curriculum.en-kid-numbers.title': 'الأرقام',
+  'curriculum.en-kid-numbers.desc': 'عُدّ النقاط وقل الرقم.',
+  'curriculum.en-kid-family.title': 'العائلة',
+  'curriculum.en-kid-family.desc': 'بابا، ماما، جدّي، جدّتي…',
+  'curriculum.en-kid-body.title': 'الجسم',
+  'curriculum.en-kid-body.desc': 'العينان، الأنف، اليد…',
+  'curriculum.en-kid-food.title': 'للأكل',
+  'curriculum.en-kid-food.desc': 'الفواكه، الخبز، الجبن…',
 };

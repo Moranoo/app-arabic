@@ -13,6 +13,7 @@ import { backLink } from '../ui/controls.js';
 import { startSession } from '../engine/session.js';
 import { speak } from '../audio/speech.js';
 import { t } from '../i18n.js';
+import { levelTitle, levelDesc } from '../data/curriculum.js';
 
 /**
  * @param {'es'|'en'} lang
@@ -26,11 +27,15 @@ export function defineKidLevel(lang, data) {
     render(container, el('p.empty', t('level.missing')));
   }
 
-  function title(theme) {
+  /**
+   * Le titre affiché vient de l'entrée de curriculum, pas du thème : c'est elle
+   * qui porte la traduction. `theme.title` est le libellé source, côté données.
+   */
+  function title(level) {
     return el(
       'h1.page-title',
-      el('span', { 'aria-hidden': 'true' }, `${theme.emoji} `),
-      theme.title
+      el('span', { 'aria-hidden': 'true' }, `${level.emoji} `),
+      levelTitle(level)
     );
   }
 
@@ -49,8 +54,8 @@ export function defineKidLevel(lang, data) {
           el(
             'div.stack',
             { style: { '--flow': 'var(--space-2)' } },
-            title(theme),
-            el('p.page-lede', level.desc)
+            title(level),
+            el('p.page-lede', levelDesc(level))
           ),
           el(
             'div.picto-grid',
@@ -86,7 +91,7 @@ export function defineKidLevel(lang, data) {
       if (!theme) return missing(container);
 
       const board = el('div');
-      render(container, el('div.stack-lg.anim-screen', title(theme), board));
+      render(container, el('div.stack-lg.anim-screen', title(level), board));
 
       startSession(board, {
         lang,

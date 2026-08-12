@@ -9,6 +9,7 @@ import { el, render } from '../ui/renderer.js';
 import { lessonView } from '../ui/lesson-view.js';
 import { pageHeading, backLink } from '../ui/controls.js';
 import { startSession } from '../engine/session.js';
+import { levelTitle } from '../data/curriculum.js';
 import { markLessonDone } from '../progress.js';
 import { isKid } from '../profile.js';
 import { t } from '../i18n.js';
@@ -50,7 +51,7 @@ export function defineLevel(lang, data) {
         el(
           'div.stack-lg.anim-screen',
           backLink('/', t('nav.allLevels')),
-          pageHeading(level.title, { kicker: `Niveau ${level.level}` }),
+          pageHeading(levelTitle(level), { kicker: t('home.level', { n: level.level }) }),
           modeSwitch(level, 'lesson'),
           lessonView(data.lesson, { lang }),
           el('hr.divider'),
@@ -88,7 +89,7 @@ export function defineLevel(lang, data) {
           'div.stack-lg.anim-screen',
           el(
             'div.row.row--between',
-            pageHeading(level.title, { kicker: `Niveau ${level.level}` }),
+            pageHeading(levelTitle(level), { kicker: t('home.level', { n: level.level }) }),
             modeSwitch(level, 'exercise')
           ),
           board

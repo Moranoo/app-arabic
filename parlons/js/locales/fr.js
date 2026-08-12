@@ -129,7 +129,9 @@ export const strings = {
   'build.missingWords': 'Il manque {n} mot(s).',
   'build.orderChanges': 'Les {n} premiers mots sont bons ; c’est ensuite que l’ordre change.',
   'sort.notIn': ' ne va pas dans « {category} ».',
-  'exercise.kidDone': 'Tu as tout fait. On recommence ?',  'sort.kicker': 'Dans quelle catégorie ?',
+  'exercise.kidDone': 'Tu as tout fait. On recommence ?',
+
+  'sort.kicker': 'Dans quelle catégorie ?',
 
   'build.tooMany': 'Il y a un mot en trop : tous les mots proposés ne servent pas.',
 
@@ -172,6 +174,39 @@ export const strings = {
   'news.title': 'Nouveautés',
   'news.installed': 'Version installée : {version}.',
 
+  /* --- Nouveautés ---------------------------------------------------------
+     Les items d'une entrée sont une seule chaîne séparée par « | ». */
+  'news.en.title': 'L’anglais au complet',
+  'news.en.items':
+    'Niveau 1 : prononciation — /p/ et /v/, les deux sons absents de l’arabe, plus les voyelles longues et courtes.|' +
+    'Niveau 1 : vocabulaire essentiel, environ 160 mots.|' +
+    'Niveau 2 : articles a / an / the — et surtout les cas où l’anglais ne met rien.|' +
+    'Niveau 2 : present perfect ou prétérit.|' +
+    'Niveau 3 : phrasal verbs, groupés par verbe de base.|' +
+    'Niveau 3 : faux-amis français / anglais.|' +
+    'Niveau 4 : modaux, politesse et conditionnels.|' +
+    'Niveau 4 : conversation dans six situations.|' +
+    'Section enfants en anglais : les six mêmes activités en images.',
+  'news.es.title': 'L’espagnol au complet',
+  'news.es.items':
+    'Niveau 2 : genre, articles et accords.|' +
+    'Niveau 2 : ser ou estar — et le réflexe de ne pas supprimer le verbe.|' +
+    'Niveau 3 : présent, indefinido et imperfecto.|' +
+    'Niveau 3 : faux-amis français / espagnol.|' +
+    'Niveau 3 : mots espagnols venus de l’arabe.|' +
+    'Niveau 4 : futur, conditionnel et subjonctif.|' +
+    'Niveau 4 : conversation dans six situations.',
+  'news.kids.title': 'Vocabulaire et section enfants',
+  'news.kids.items':
+    'Espagnol niveau 1 : vocabulaire essentiel.|' +
+    'Section enfants : six activités en images.|' +
+    'Quatre nouveaux types d’exercices : paires, texte à trous, classement, construction de phrase.',
+  'news.first.title': 'Premiers pas',
+  'news.first.items':
+    'Choix de la langue, de la langue d’explication et du profil.|' +
+    'Interface en français ou en arabe, de droite à gauche.|' +
+    'Prononciation audio sur chaque mot, avec lecture au ralenti.|' +
+    'Thème clair et sombre, application installable et utilisable hors connexion.',
   'notFound.title': 'Page introuvable',
   'notFound.lede': 'Ce lien ne mène nulle part.',
   'notFound.action': 'Revenir à l’accueil',

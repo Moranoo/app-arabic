@@ -95,6 +95,19 @@ export function t(key, vars) {
 }
 
 /**
+ * Like `t()`, but falls back to a caller-supplied string instead of to the key.
+ *
+ * Needed wherever the French text is the source of truth and the translation is
+ * an *override* — level titles live in `data/curriculum.js`, not in the string
+ * tables, so a missing Arabic key must show the French title rather than
+ * `curriculum.es-1-vocab.title`.
+ */
+export function tOr(key, fallback) {
+  const locale = getLocale();
+  return tables[locale]?.[key] ?? fallback;
+}
+
+/**
  * Picks a plural form. Arabic has six grammatical numbers; the app only ever
  * counts small quantities of questions and levels, so `one` / `other` covers
  * every string we actually have. Kept as a function so adding `few` later

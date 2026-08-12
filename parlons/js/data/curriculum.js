@@ -7,6 +7,8 @@
  * of two languages.
  */
 
+import { tOr } from '../i18n.js';
+
 export const CURRICULUM = {
   es: [
     {
@@ -185,6 +187,22 @@ export const KIDS = {
       desc: 'Les fruits, le pain, le fromage…', ready: true },
   ],
 };
+
+/**
+ * Localised title and description of a level.
+ *
+ * The French text stays here — it is the source of truth and what a new level
+ * is written with. Translations are *overrides* keyed by level id in the locale
+ * tables, so adding a level never requires touching them, and a level not yet
+ * translated shows its French title rather than a raw key.
+ */
+export function levelTitle(level) {
+  return tOr(`curriculum.${level.id}.title`, level.title);
+}
+
+export function levelDesc(level) {
+  return tOr(`curriculum.${level.id}.desc`, level.desc);
+}
 
 export function levelsFor(lang) {
   return CURRICULUM[lang] || [];
