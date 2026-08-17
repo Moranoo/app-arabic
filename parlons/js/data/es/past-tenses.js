@@ -81,21 +81,21 @@ const IMPERFECT_IRREGULAR = [
 
 /** [marker, translation, tense, why] */
 const MARKERS = [
-  ['ayer', 'hier', 'indefinido', 'Un moment précis et terminé.'],
-  ['anoche', 'hier soir', 'indefinido', 'Un moment précis et terminé.'],
-  ['el año pasado', 'l’an dernier', 'indefinido', 'Une période fermée.'],
-  ['la semana pasada', 'la semaine dernière', 'indefinido', 'Une période fermée.'],
-  ['de repente', 'soudain', 'indefinido', 'Une rupture : quelque chose arrive.'],
-  ['en 2019', 'en 2019', 'indefinido', 'Une date précise.'],
+  ['ayer', 'hier', 'indefinido', 'Un moment précis, et clos : hier est fini.'],
+  ['anoche', 'hier soir', 'indefinido', 'Un moment précis, et clos : la soirée est terminée.'],
+  ['el año pasado', 'l’an dernier', 'indefinido', 'La période est close : l’an dernier est fini, on ne peut plus rien y ajouter.'],
+  ['la semana pasada', 'la semaine dernière', 'indefinido', 'La période est close : la semaine dernière est terminée.'],
+  ['de repente', 'soudain', 'indefinido', 'Une rupture : quelque chose survient et coupe le décor en cours.'],
+  ['en 2019', 'en 2019', 'indefinido', 'Une date précise et révolue : rien ne relie 2019 au moment où vous parlez.'],
   ['dos veces', 'deux fois', 'indefinido', 'Un nombre de fois : l’action est comptée, donc finie.'],
 
-  ['todos los días', 'tous les jours', 'imperfecto', 'Une habitude.'],
-  ['siempre', 'toujours', 'imperfecto', 'Une habitude.'],
-  ['a menudo', 'souvent', 'imperfecto', 'Une habitude.'],
-  ['mientras', 'pendant que', 'imperfecto', 'Le décor pendant lequel autre chose arrive.'],
-  ['antes', 'avant, autrefois', 'imperfecto', 'Un état ancien, sans borne.'],
-  ['cuando era niño', 'quand j’étais enfant', 'imperfecto', 'Une période sans bord net.'],
-  ['normalmente', 'd’habitude', 'imperfecto', 'Une habitude.'],
+  ['todos los días', 'tous les jours', 'imperfecto', 'Une habitude, donc une action répétée sans début ni fin marqués.'],
+  ['siempre', 'toujours', 'imperfecto', 'Une habitude : l’action n’a pas de borne, elle décrit un état de choses.'],
+  ['a menudo', 'souvent', 'imperfecto', 'Une fréquence, pas un événement daté : c’est le décor, donc l’imperfecto.'],
+  ['mientras', 'pendant que', 'imperfecto', 'mientras plante le décor pendant lequel un autre événement survient.'],
+  ['antes', 'avant, autrefois', 'imperfecto', 'Un état ancien, sans début ni fin marqués : une description, pas un fait.'],
+  ['cuando era niño', 'quand j’étais enfant', 'imperfecto', 'Une période sans bord net : on décrit une époque, on ne date pas un événement.'],
+  ['normalmente', 'd’habitude', 'imperfecto', 'Ce qui se passait normalement : une habitude, jamais un fait ponctuel.'],
 ];
 
 /** Verbs whose meaning shifts with the tense. [verb, imperfect, preterite] */
@@ -204,6 +204,107 @@ export const lesson = {
       kind: 'table',
       title: 'Les verbes qui changent de sens',
       head: ['Verbe', 'à l’imperfecto', 'à l’indefinido'],
+      rows: MEANING_SHIFTS.map(([verb, imperfect, preterite]) => [verb, imperfect, preterite]),
+    },
+  ],
+};
+
+/**
+ * Version arabe. La version française s'appuie sur une correspondance directe
+ * (passé composé / imparfait) que l'arabe n'offre pas. Elle est remplacée ici
+ * par le couple كان يفعل / فعل, qui rend le même service : l'arabe distingue
+ * bien l'action ponctuelle du cadre, simplement par un autre moyen.
+ */
+export const lessonAr = {
+  intro:
+    'الإسبانية تملك ماضيين، والعربية تملك الوسيلة نفسها بشكل آخر: «فعل» ' +
+    'مقابل «كان يفعل». فالتمييز مألوف لديك؛ يبقى أن تتعلّم كيف تعبّر عنه ' +
+    'بالإسبانية.',
+  blocks: [
+    {
+      kind: 'text',
+      title: 'التقابل الذي يعمل',
+      body: [
+        'الـ indefinido يقابل «فعل»: حدث محدّد، وقع في لحظة معيّنة، وانتهى. ' +
+          'Ayer comí paella = «أمس أكلت بايّيا».',
+        'والـ imperfecto يقابل «كان يفعل»: الإطار، والعادة، والوصف، وما كان ' +
+          'جارياً. Cuando era niño, comía paella todos los domingos = «حين كنت ' +
+          'طفلاً، كنت آكل البايّيا كل أحد».',
+        'احتفظ بهذا الانعكاس: ترجم الجملة ذهنياً إلى العربية، وانظر أتقول ' +
+          '«فعل» أم «كان يفعل». ستصيب في الغالبية العظمى من الحالات.',
+      ],
+    },
+    {
+      kind: 'rules',
+      title: 'الكلمات التي تقرّر عنك',
+      intro:
+        'بعض ظروف الزمن تفرض زمن الفعل. ورصدها يكفي غالباً للحسم دون تفكير.',
+      rows: [
+        { when: 'ayer, anoche, el año pasado', then: 'indefinido', ex: 'Ayer comí paella.', gloss: 'أمس أكلت بايّيا.' },
+        { when: 'de repente', then: 'indefinido: انقطاع', ex: 'De repente, sonó el teléfono.', gloss: 'فجأة رنّ الهاتف.' },
+        { when: 'dos veces, tres veces', then: 'indefinido: معدود، إذن منتهٍ', ex: 'Fui dos veces.', gloss: 'ذهبت مرّتين.' },
+        { when: 'todos los días, siempre', then: 'imperfecto: عادة', ex: 'Siempre comía allí.', gloss: 'كنت آكل هناك دائماً.' },
+        { when: 'mientras', then: 'imperfecto: الإطار', ex: 'Mientras comía, llegó Ana.', gloss: 'بينما كنت آكل، وصلت آنا.' },
+        { when: 'cuando era niño', then: 'imperfecto: مدّة بلا حدّ', ex: 'Cuando era niño, vivía en Tánger.', gloss: 'حين كنت طفلاً، كنت أسكن طنجة.' },
+      ],
+      note:
+        'الجملة النموذجية تجمع الاثنين: mientras comía (الإطار، imperfecto)، ' +
+        'llegó Ana (الحدث، indefinido). وهي بالضبط آلية «بينما كنت آكل، وصلت آنا».',
+    },
+    {
+      kind: 'table',
+      title: 'النهايات المنتظمة',
+      intro: 'ثلاث عائلات، والأفعال في er- وir- تُصرَّف بالطريقة نفسها في الماضيين.',
+      head: ['', '‏ar- (hablar)', '‏er- (comer)', '‏ir- (vivir)'],
+      rows: [
+        ['حاضر، yo', 'hablo', 'como', 'vivo'],
+        ['حاضر، nosotros', 'hablamos', 'comemos', 'vivimos'],
+        ['Indefinido، yo', 'hablé', 'comí', 'viví'],
+        ['Indefinido، él', 'habló', 'comió', 'vivió'],
+        ['Indefinido، ellos', 'hablaron', 'comieron', 'vivieron'],
+        ['Imperfecto، yo', 'hablaba', 'comía', 'vivía'],
+        ['Imperfecto، nosotros', 'hablábamos', 'comíamos', 'vivíamos'],
+      ],
+    },
+    {
+      kind: 'note',
+      body:
+        'فخّ في علامة النبر: hablo (أتكلّم) وhabló (تكلّم) لا يفترقان إلا بها. ' +
+        'كما في المستوى الأول: العلامة ليست زينة، بل تغيّر الشخص والزمن.',
+    },
+    {
+      kind: 'examples',
+      title: 'للـ imperfecto ثلاثة شواذّ فقط',
+      intro: 'ثلاثة. هذا كل شيء، في اللغة كلّها.',
+      items: [
+        { target: 'era', gloss: 'كنت (ser)' },
+        { target: 'iba', gloss: 'كنت أذهب (ir)' },
+        { target: 'veía', gloss: 'كنت أرى (ver)' },
+      ],
+    },
+    {
+      kind: 'table',
+      title: 'أما الـ indefinido فشاذّ، ولا مفرّ منه',
+      intro: 'هذه الاثنا عشر هي الأكثر تواتراً في اللغة. تُحفظ عن ظهر قلب.',
+      head: ['الفعل', 'المتكلّم المفرد'],
+      rows: IRREGULAR.map(([infinitive, form]) => [infinitive, form]),
+    },
+    {
+      kind: 'text',
+      title: 'أين ينكسر التقابل',
+      body: [
+        'فرق أول: الـ indefinido يُستعمل بسخاء في إسبانيا وأمريكا معاً. حيث ' +
+          'تقول «شاهدت هذا الفيلم العام الماضي»، تقول الإسبانية vi esa película ' +
+          'el año pasado.',
+        'وفرق ثانٍ، أدقّ: بعض الأفعال تغيّر معناها حسب الزمن. sabía تعني «كنت ' +
+          'أعرف»؛ وsupe تعني «عرفت، اكتشفت». conocía «كنت أعرفه»؛ وconocí ' +
+          '«تعرّفت عليه».',
+      ],
+    },
+    {
+      kind: 'table',
+      title: 'الأفعال التي تغيّر معناها',
+      head: ['الفعل', 'في الـ imperfecto', 'في الـ indefinido'],
       rows: MEANING_SHIFTS.map(([verb, imperfect, preterite]) => [verb, imperfect, preterite]),
     },
   ],

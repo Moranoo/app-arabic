@@ -173,6 +173,97 @@ export const lesson = {
   ],
 };
 
+/**
+ * Version arabe. Le raccourci de la version française — « traduis en passé
+ * composé ou imparfait » — n'existe pas ici : l'arabe n'a pas ces deux formes.
+ * Le critère de la période fermée doit donc être enseigné pour lui-même, et
+ * c'est une bonne nouvelle : c'est le critère qui marche vraiment.
+ */
+export const lessonAr = {
+  intro:
+    'العربية تملك ماضياً واحداً؛ والإنجليزية تفرض الاختيار بين صيغتين. ' +
+    'والمعيار ليس ما يُشاع: ليس قِدَم الحدث، بل هل المدّة الزمنية التي ' +
+    'تتحدّث عنها مغلقة أم لا.',
+  blocks: [
+    {
+      kind: 'text',
+      title: 'القاعدة التي تعمل فعلاً',
+      body: [
+        'يُقال كثيراً إن الـ present perfect للماضي «القريب». هذا خطأ، وهو ' +
+          'يُنتج أخطاء: I have seen him ten years ago غير صحيحة، بينما ' +
+          'I have never seen him سليمة تماماً.',
+        'المعيار الحقيقي: هل المدّة التي تتحدّث عنها مغلقة؟ إن كانت كذلك ' +
+          '(أمس، الأسبوع الماضي، سنة 2019) فهو الـ preterit. وإن كانت ما تزال ' +
+          'مفتوحة، أو كان الأمر يهمّ الآن، فهو الـ present perfect.',
+      ],
+    },
+    {
+      kind: 'rules',
+      title: 'المؤشّرات التي تحسم',
+      intro: 'رصدها يكفي للحسم في معظم الجمل.',
+      rows: [
+        { when: 'yesterday, last week, ago, in 2019', then: 'preterit', ex: 'I saw him yesterday.', gloss: 'رأيته أمس.' },
+        { when: 'since, for', then: 'present perfect', ex: 'I have lived here for three years.', gloss: 'أسكن هنا منذ ثلاث سنوات.' },
+        { when: 'already, yet, just', then: 'present perfect', ex: 'I have already eaten.', gloss: 'أكلت سلفاً.' },
+        { when: 'ever, never', then: 'present perfect', ex: 'Have you ever been to Spain?', gloss: 'هل سبق أن ذهبت إلى إسبانيا؟' },
+      ],
+      note:
+        'ago وsince متعاكستان: ago تعدّ إلى الوراء انطلاقاً من الآن فتغلق ' +
+        'المدّة؛ وsince تفتحها وتتركها جارية.',
+    },
+    {
+      kind: 'table',
+      title: 'الفكرة نفسها، وجملتان مختلفتان',
+      intro: 'العربية لا تفرّق؛ والإنجليزية تلزمك بالاختيار.',
+      head: ['بالعربية', 'بالإنجليزية', 'لماذا'],
+      rows: [
+        ['رأيته أمس', 'I saw him yesterday', 'yesterday تغلق المدّة'],
+        ['سبق أن رأيته', 'I have already seen him', 'حصيلة في اللحظة الحاضرة'],
+        ['أسكن هنا منذ ثلاث سنوات', 'I have lived here for 3 years', 'الأمر مستمرّ'],
+        ['سكنت هنا ثلاث سنوات', 'I lived here for 3 years', 'انتهى'],
+        ['هل سبق أن ذهبت إلى إسبانيا؟', 'Have you ever been to Spain?', 'تجربة حياة'],
+        ['أكلت للتوّ', 'I have just eaten', 'صلة مباشرة بالآن'],
+      ],
+    },
+    {
+      kind: 'text',
+      title: 'انتبه إلى «منذ»',
+      body: [
+        'بالعربية نقول «أسكن هنا منذ ثلاث سنوات» بصيغة الحاضر. والإنجليزية لا ' +
+          'تفعل: تستعمل الـ present perfect، أي I have lived here for three ' +
+          'years. وقول I live here since three years من أكثر الأخطاء شيوعاً.',
+        'since تُدخل نقطة بداية (since 2019، since Monday)، وfor تُدخل مدّة ' +
+          '(for three years، for two hours).',
+      ],
+    },
+    {
+      kind: 'text',
+      title: 'الحاضر البسيط أم الحاضر بـ ing-',
+      body: [
+        'هنا أيضاً تملك العربية صيغة واحدة. والإنجليزية تقابل بين ما هو معتاد ' +
+          '— I drink coffee every morning — وما يجري الآن: Look, it is raining.',
+        'استثناء يجب حفظه: أفعال الحال لا توضع في ing-. نقول I know وI ' +
+          'understand وI want وI like — ولا نقول أبداً I am knowing.',
+      ],
+    },
+    {
+      kind: 'table',
+      title: 'الأفعال الشاذّة التي لا مفرّ منها',
+      intro: 'الـ preterit واسم المفعول يُحفظان معاً، لا منفصلين أبداً.',
+      // Trois colonnes seulement : les sens sont en français dans IRREGULAR, et
+      // une colonne vide vaut mieux qu'une colonne dans la mauvaise langue.
+      head: ['الأصل', 'Preterit', 'اسم المفعول'],
+      rows: IRREGULAR.map(([base, past, participle]) => [base, past, participle]),
+    },
+    {
+      kind: 'note',
+      body:
+        'التحقّق في سؤال واحد: «هل انتهت المدّة التي أتحدّث عنها؟» نعم ← ' +
+        'preterit. لا، أو ما زالت تهمّ الآن ← present perfect.',
+    },
+  ],
+};
+
 /* -------------------------------------------------------------- sentences */
 
 const GAPS = [

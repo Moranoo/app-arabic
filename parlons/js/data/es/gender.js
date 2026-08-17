@@ -209,6 +209,113 @@ export const lesson = {
   ],
 };
 
+/**
+ * Version arabe. L'arabe a un genre, donc le concept est acquis — ce que la
+ * version française tient aussi pour acquis. La différence est que les mots
+ * dont il faut se méfier ne sont pas les mêmes : le lecteur arabophone
+ * transportera le genre arabe, pas le genre français.
+ */
+export const lessonAr = {
+  intro:
+    'ميزة أولى: العربية تعرف المذكّر والمؤنّث، فالمفهوم مكتسب لديك. وميزة ' +
+    'ثانية: الجنس في الإسبانية أكثر انتظاماً من الفرنسية — النهاية تدلّ عليه ' +
+    'دائماً تقريباً. تبقى الكلمات التي يخالف جنسها ما تتوقّعه.',
+  blocks: [
+    {
+      kind: 'rules',
+      title: 'القاعدة، وهي تعمل',
+      intro: 'في الغالبية العظمى من الحالات، الحرف الأخير يكفي للحسم.',
+      rows: [
+        { when: 'تنتهي بـ o-', then: 'مذكّر', ex: 'el libro', gloss: 'الكتاب' },
+        { when: 'تنتهي بـ a-', then: 'مؤنّث', ex: 'la mesa', gloss: 'الطاولة' },
+        { when: 'تنتهي بـ ción-، sión-', then: 'مؤنّث دائماً', ex: 'la estación', gloss: 'المحطة' },
+        { when: 'تنتهي بـ dad-، tad-', then: 'مؤنّث دائماً', ex: 'la ciudad', gloss: 'المدينة' },
+        { when: 'تنتهي بـ or-', then: 'مذكّر', ex: 'el color', gloss: 'اللون' },
+        { when: 'تنتهي بـ ista-', then: 'حسب الشخص', ex: 'el / la artista', gloss: 'الفنّان(ة)' },
+      ],
+      note:
+        'خلافاً للفرنسية، تكاد لا توجد كلمات يلزم حفظ جنسها فرادى. ركّز على ' +
+        'الاستثناءات أدناه.',
+    },
+    {
+      kind: 'table',
+      title: 'أدوات التعريف الأربع، وجموعها',
+      intro: 'سلسلتان فقط: واحدة للمعرفة، وأخرى للنكرة — وهذه الأخيرة لا مقابل لها بالعربية.',
+      head: ['', 'مذكّر', 'مؤنّث'],
+      rows: [
+        ['مفرد معرفة', 'el libro', 'la mesa'],
+        ['جمع معرفة', 'los libros', 'las mesas'],
+        ['مفرد نكرة', 'un libro', 'una mesa'],
+        ['جمع نكرة', 'unos libros', 'unas mesas'],
+      ],
+    },
+    {
+      kind: 'text',
+      title: 'الفخّ: جنس الكلمة ليس جنسها في لغتك',
+      body: [
+        'هنا تتركّز الأخطاء، لأن المرء لا يحترس: ينقل جنس كلمته دون تفكير. ' +
+          'وإن كنت متمدرساً بالفرنسية فأنت معرّض للتأثيرين معاً.',
+        'الشمس مؤنّثة بالعربية، وel sol مذكّر بالإسبانية. القمر مذكّر عندنا، ' +
+          'وla luna مؤنّثة عندهم. والماء مذكّر عندنا، وagua مؤنّثة. لا تقاس ' +
+          'الأجناس على العربية.',
+      ],
+    },
+    {
+      kind: 'examples',
+      title: 'ما يجب حفظه أولاً',
+      intro: 'كلمات شائعة يخالف جنسها ما يتوقّعه ناطق بالعربية أو بالفرنسية.',
+      items: [
+        { target: 'el sol', gloss: 'الشمس', note: 'مؤنّثة بالعربية' },
+        { target: 'la luna', gloss: 'القمر', note: 'مذكّر بالعربية' },
+        { target: 'el agua', gloss: 'الماء', note: 'مؤنّثة، رغم el' },
+        { target: 'la leche', gloss: 'الحليب', note: 'مؤنّثة' },
+        { target: 'el coche', gloss: 'السيارة', note: 'مذكّر' },
+        { target: 'la sangre', gloss: 'الدم', note: 'مؤنّثة' },
+        { target: 'el color', gloss: 'اللون', note: 'مذكّر' },
+        { target: 'la nariz', gloss: 'الأنف', note: 'مؤنّثة' },
+        { target: 'el diente', gloss: 'السنّ', note: 'مذكّر' },
+        { target: 'la sal', gloss: 'الملح', note: 'مؤنّثة' },
+      ],
+    },
+    {
+      kind: 'rules',
+      title: 'الاستثناءات التي تهمّ فعلاً',
+      intro: 'قليلة العدد، لكن هذه الكلمات في كل مكان.',
+      rows: [
+        { when: 'الكلمات المنتهية بـ ma-', then: 'مذكّرة، رغم الـ a', ex: 'el problema', gloss: 'المشكلة' },
+        { when: 'el día، el mapa، el sofá', then: 'مذكّرة، رغم الـ a', ex: 'el día', gloss: 'اليوم' },
+        { when: 'la mano، la foto، la moto', then: 'مؤنّثة، رغم الـ o', ex: 'la mano', gloss: 'اليد' },
+        {
+          when: 'مؤنّث يبدأ بـ a مشدّدة',
+          then: 'أداة el في المفرد، والمطابقة تبقى مؤنّثة',
+          ex: 'el agua fría',
+          gloss: 'الماء البارد',
+        },
+      ],
+      note:
+        'el agua ليست مذكّرة: نقول el agua fría، وفي الجمع las aguas. الـ el ' +
+        'هنا لتفادي التقاء ألفين لا أكثر.',
+    },
+    {
+      kind: 'text',
+      title: 'المطابقة، كما في العربية',
+      body: [
+        'الصفة تطابق في الجنس والعدد، وتأتي بعد الاسم — تماماً كما في العربية: ' +
+          'una casa blanca، unos coches rojos. ترتيب مألوف لديك، بخلاف ' +
+          'الإنجليزية التي تقدّم الصفة.',
+        'الصفات المنتهية بـ e- أو بساكن لا تتغيّر في المؤنّث: un coche grande، ' +
+          'una casa grande. الجمع وحده يتحرّك.',
+      ],
+    },
+    {
+      kind: 'note',
+      body:
+        'عادة توفّر سنوات: لا تحفظ اسماً وحده أبداً. احفظ «la leche» لا ' +
+        '«leche». الأداة جزء من الكلمة.',
+    },
+  ],
+};
+
 /* -------------------------------------------------------------- sentences */
 
 const GAPS = [
