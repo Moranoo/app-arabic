@@ -101,7 +101,35 @@ deux niveaux arabes seront **ajoutés** (16 → 18).
 | M2a | Analyse contrastive refaite dans les niveaux existants | ✅ fait, vérifié |
 | M2b | ES · Mots espagnols venus de l'arabe (17ᵉ niveau) | ✅ fait, vérifié |
 | M2c | EN · Pièges de l'arabe vers l'anglais (18ᵉ niveau) | ⬜ à faire |
-| M3 | Traduction en arabe des ~2 600 gloses de contenu | ⬜ à faire |
+| M3a | Coque : consignes des exercices, titres de niveaux, changelog | ✅ fait, vérifié |
+| M3b | Leçons : **2 sur 17** traduites (es-1-pron, es-3-arabismos) | 🟡 en cours |
+| M3c | Gloses des mots et explications d'erreur | ⬜ à faire |
+
+### Comment traduire une leçon
+
+Ajouter `export const lessonAr = { … }` dans le fichier de données, à côté de
+`lesson`. `define-level.js` choisit selon la langue d'interface et **retombe
+sur le français** si `lessonAr` est absent — donc une leçon non traduite reste
+parfaitement utilisable, et on peut avancer une leçon à la fois.
+
+Ce ne sont pas des traductions mot à mot : la version française explique
+l'arabe à qui ne le parle pas, la version arabe s'adresse à quelqu'un qui le
+parle. Elle part donc du mot arabe connu et nomme directement les sons
+partagés (خ, ر, ث) au lieu de les décrire.
+
+**Reste à faire, par ordre de valeur** : es-1-vocab, es-2-serestar,
+en-1-pron, en-2-articles, puis les autres.
+
+### Les consignes d'exercices : table de phrases
+
+`js/locales/ar-content.js` traduit les chaînes **statiques** de contenu,
+indexées par leur texte français, appliquées au rendu par `tc()`. Ça évite de
+clefer 44 consignes dans dix-sept fichiers. Une phrase absente de la table
+s'affiche en français — jamais de clé brute.
+
+Attention : ça ne marche que pour les chaînes statiques. Une consigne
+construite par gabarit (`Reliez : ${theme}`) est introuvable dans la table ;
+il faut la rendre statique, comme on l'a fait pour l'association.
 
 **L'ordre est délibéré.** Traduire avant de corriger la pédagogie, c'est
 traduire des erreurs. M2 avant M3.
