@@ -188,6 +188,113 @@ export const lesson = {
   ],
 };
 
+/**
+ * Version arabe. La version française rassure en disant « le français a aussi
+ * un subjonctif ». L'arabe en a un lui aussi — المنصوب, déclenché par أنْ, لِـ,
+ * حتى — donc le même argument tient, mais il faut le nommer autrement.
+ */
+export const lessonAr = {
+  intro:
+    'السوبخونتيفو يخيف، ودون سبب. العربية تملك المنصوب، وتُدخله أدوات معيّنة: ' +
+    'أنْ، لـِ، حتى، كي. الآلية مألوفة لديك — يبقى أن تتعلّم أدوات الإسبانية ' +
+    'وصيغها.',
+  blocks: [
+    {
+      kind: 'rules',
+      title: 'المستقبل: المصدر كاملاً، ونهاية',
+      intro:
+        'لا جذر تبحث عنه: تُلصق النهاية بالمصدر كاملاً. وهو أبسط زمن في اللغة.',
+      rows: [
+        { when: 'hablar + é', then: 'yo hablaré', ex: 'Mañana hablaré con Ana.', gloss: 'غداً سأتكلّم مع آنا.' },
+        { when: 'comer + ás', then: 'tú comerás', ex: '¿Comerás con nosotros?', gloss: 'هل ستأكل معنا؟' },
+        { when: 'vivir + án', then: 'ellos vivirán', ex: 'Vivirán en Madrid.', gloss: 'سيسكنون في مدريد.' },
+      ],
+      note:
+        'اثنا عشر فعلاً لها جذر مختصر — tendré، pondré، saldré، vendré، podré، ' +
+        'sabré، haré، diré، querré، habré. أما النهايات فلا تتغيّر أبداً.',
+    },
+    {
+      kind: 'text',
+      title: 'الشرط: الجذر نفسه، ونهايات أخرى',
+      body: [
+        'إن كنت تعرف المستقبل فأنت تعرف الشرط: الجذر نفسه، ونهايات الـ ' +
+          'imperfecto للأفعال في er-. hablaría، comería، tendría، haría.',
+        'ويؤدّي الوظائف المعروفة: التأدّب (querría un café)، والافتراض ' +
+          '(yo iría)، والنصح (deberías descansar).',
+      ],
+    },
+    {
+      kind: 'table',
+      title: 'الجذور الشاذّة، صالحة للزمنين',
+      head: ['المصدر', 'الجذر', 'المستقبل', 'الشرط'],
+      rows: STEMS.filter(([infinitive, stem]) => infinitive !== stem).map(([infinitive, stem]) => [
+        infinitive,
+        `${stem}-`,
+        `${stem}é`,
+        `${stem}ía`,
+      ]),
+    },
+    {
+      kind: 'text',
+      title: 'السوبخونتيفو: الحركة تنقلب',
+      body: [
+        'التكوين آليّ. تنطلق من المتكلّم المفرد في الحاضر، تحذف الـ o، وتضع ' +
+          'الحركة المعاكسة: أفعال ar- تأخذ e، وأفعال er- وir- تأخذ a.',
+        'hablo ← hable. como ← coma. vivo ← viva. ولأنك تنطلق من الحاضر، تُنقل ' +
+          'شواذّه تلقائياً: tengo ← tenga، hago ← haga، digo ← diga.',
+      ],
+    },
+    {
+      kind: 'table',
+      title: 'السوبخونتيفو الذي يجب معرفته دون تفكير',
+      head: ['الفعل', 'yo', 'tú', 'él', 'nosotros', 'ellos'],
+      rows: SUBJUNCTIVE.slice(3).map(([infinitive, forms]) => [
+        infinitive,
+        forms[0],
+        forms[1],
+        forms[2],
+        forms[3],
+        forms[5],
+      ]),
+    },
+    {
+      kind: 'text',
+      title: 'ثلاثة مواضع تحتاج انتباهاً خاصاً',
+      body: [
+        'الأول، وهو الأكثر تواتراً: cuando حين تتحدّث عن المستقبل تستدعي ' +
+          'السوبخونتيفو. «حين أصل، سأتّصل بك» تُقال cuando llegue, te llamaré — ' +
+          'ولا تُقال cuando llegaré أبداً.',
+        'الثاني: أفعال الرأي تنقلب حين تُنفى. Creo que viene بصيغة الخبر، لكن ' +
+          'no creo que venga بالسوبخونتيفو.',
+        'الثالث: esperar que تستدعي السوبخونتيفو دائماً. Espero que vengas.',
+      ],
+    },
+    {
+      kind: 'rules',
+      title: 'ما يستدعي السوبخونتيفو',
+      intro: 'المُستدعي هو التركيب، لا الشعور. ارصده، والصيغة تتبع.',
+      rows: [
+        { when: 'quiero que…', then: 'إرادة على غيرك', ex: 'Quiero que vengas.', gloss: 'أريد أن تأتي.' },
+        { when: 'espero que…', then: 'سوبخونتيفو دائماً', ex: 'Espero que vengas.', gloss: 'آمل أن تأتي.' },
+        { when: 'es necesario que…', then: 'ضرورة', ex: 'Es necesario que estudies.', gloss: 'يلزم أن تدرس.' },
+        { when: 'para que…', then: 'غاية', ex: 'Te lo digo para que lo sepas.', gloss: 'أقول لك لتعرف.' },
+        { when: 'cuando + المستقبل', then: 'سوبخونتيفو، لا مستقبل', ex: 'Cuando llegue, te llamo.', gloss: 'حين أصل، أتّصل بك.' },
+        { when: 'no creo que…', then: 'رأي منفيّ', ex: 'No creo que venga.', gloss: 'لا أظنّه سيأتي.' },
+        { when: 'ojalá…', then: 'تمنٍّ', ex: 'Ojalá haga sol.', gloss: 'ليت الشمس تُشرق.' },
+      ],
+      note:
+        'وبالمقابل: creo que، sé que، es verdad que، porque، está claro que ' +
+        'تبقى بصيغة الخبر — فهي وقائع مقرّرة، لا أمنيات.',
+    },
+    {
+      kind: 'note',
+      body:
+        'وسيلة تحقّق تعمل: إن كانت الجملة تقرّر واقعة، فصيغة الخبر. وإن كانت ' +
+        'تتمنّاها أو تخشاها أو تنفيها أو تنتظرها بعد، فالسوبخونتيفو.',
+    },
+  ],
+};
+
 /* -------------------------------------------------------------- sentences */
 
 const GAPS = [

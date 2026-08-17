@@ -167,6 +167,74 @@ export const lesson = {
   ],
 };
 
+/**
+ * Version arabe. Même parti que pour l'espagnol : le niveau reste un niveau de
+ * faux-amis francais-anglais, donc la version arabe dit d'où vient le piège
+ * au lieu de le supposer connu — et signale à qui ne parle pas français que la
+ * colonne du milieu lui suffit.
+ */
+export const lessonAr = {
+  intro:
+    'المفردات المشتركة بين الفرنسية والإنجليزية هديّة كبيرة — إلا في نحو ' +
+    'ثلاثين كلمة تنقلب فيها عليك. وخلافاً للإسبانية، بعضها شائع بما يكفي ' +
+    'لإخراج الجملة كلّها عن مسارها.',
+  blocks: [
+    {
+      kind: 'text',
+      title: 'الثلاثة الأكثر ضرراً',
+      body: [
+        'actually لا تعني «حالياً» بل «في الواقع». فقول «actually I work in ' +
+          'Paris» يعني «في الواقع، أنا أعمل في باريس» — أي أنك تصحّح شيئاً لم ' +
+          'تكن تنوي تصحيحه.',
+        'eventually لا تعني «ربّما» بل «في نهاية المطاف». فـ«I will eventually ' +
+          'come» وعد بالمجيء لا احتمال له.',
+        'sensible لا تعني «حسّاس» بل «عاقل، معقول». وللقول إن شخصاً حسّاس، ' +
+          'الكلمة هي sensitive.',
+      ],
+    },
+    {
+      kind: 'table',
+      title: 'الأصدقاء الكاذبون',
+      intro:
+        'العمود الثالث: الكلمة التي يجب استعمالها للمعنى الذي أوهمتك به ' +
+        'الفرنسية. وإن كنت لا تعرف الفرنسية، يكفيك العمود الأوسط.',
+      head: ['الكلمة الإنجليزية', 'تعني', 'وللمعنى الفرنسي، قل'],
+      rows: FRIENDS.map(([en, meaning, looksLike, actually]) => [
+        en,
+        meaning,
+        `${looksLike} ← ${actually}`,
+      ]),
+    },
+    {
+      kind: 'rules',
+      title: 'ثلاثة فخاخ تعود في المحادثة',
+      intro: 'هذه تظهر في جمل عادية تماماً.',
+      rows: [
+        { when: 'attend', then: 'يحضر — وللانتظار قل wait for', ex: 'I am waiting for you.', gloss: 'أنا أنتظرك.' },
+        { when: 'ignore', then: 'لا يأبه بـ — ولعدم المعرفة قل not know', ex: 'I do not know his name.', gloss: 'لا أعرف اسمه.' },
+        { when: 'pass an exam', then: 'ينجح فيه — ولاجتيازه قل take an exam', ex: 'I take the exam on Monday.', gloss: 'أجتاز الامتحان يوم الاثنين.' },
+      ],
+      note:
+        'attend وassist أشيع فخّ متقاطع: attend تعني «يحضر»، وassist تعني ' +
+        '«يساعد».',
+    },
+    {
+      kind: 'examples',
+      title: 'الفخّ الذي يُستحسن تفاديه',
+      intro: 'يُستشهد به كثيراً لسبب وجيه: الالتباس مذهل.',
+      items: [
+        { target: 'preservative', gloss: 'مادّة حافظة للأغذية', note: 'préservatif ← condom' },
+      ],
+    },
+    {
+      kind: 'note',
+      body:
+        'العادة التي يجب اكتسابها: حين تبدو لك كلمة إنجليزية بديهية لأنها تشبه ' +
+        'الفرنسية، فتلك هي اللحظة المناسبة للتحقّق. السهولة هي جرس الإنذار.',
+    },
+  ],
+};
+
 /* -------------------------------------------------------------- sentences */
 
 /** [before, after, answer, wrong, translation, why] */

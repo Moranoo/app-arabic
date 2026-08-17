@@ -165,6 +165,86 @@ export const lesson = {
   ],
 };
 
+/**
+ * Version arabe. Le rapprochement le plus utile ici n'est pas avec le
+ * français mais avec l'arabe lui-même : le verbe + préposition qui change le
+ * sens (رغب في / رغب عن) est un mécanisme familier. Le dire enlève au sujet
+ * son caractère d'exception incompréhensible.
+ */
+export const lessonAr = {
+  intro:
+    'أنت تعرف get، وتعرف up. وget up لا تعني هذا ولا ذاك. لهذا السبب بالضبط ' +
+    'قد يقرأ المرء الإنجليزية بلا عناء ثم يفقد خيط محادثة عادية.',
+  blocks: [
+    {
+      kind: 'text',
+      title: 'الآلية مألوفة لديك',
+      body: [
+        'الفعل المركّب فعل قصير يتبعه حرف، والمجموع له معنى لا يُستنتج من ' +
+          'أجزائه. وهذا ليس غريباً عن العربية: «رغب في» و«رغب عن» فعل واحد ' +
+          'وحرفان، ومعنيان متضادّان. الآلية نفسها.',
+        'الفرق أن الإنجليزية تبني عليها معجمها اليومي كلّه. المشكلة ليست في ' +
+          'فهمها بعد الشرح، بل في أنها في كل مكان في الكلام.',
+      ],
+    },
+    {
+      kind: 'table',
+      title: 'ما تفهمه، وما تسمعه',
+      head: ['السجلّ الرصين', 'ما يُقال فعلاً', 'المعنى'],
+      rows: [
+        ['abandon', 'give up', 'يتخلّى'],
+        ['postpone', 'put off', 'يؤجّل'],
+        ['search for', 'look for', 'يبحث عن'],
+        ['tolerate', 'put up with', 'يحتمل'],
+        ['encounter', 'come across', 'يصادف'],
+        ['continue', 'go on', 'يواصل'],
+        ['extinguish', 'turn off', 'يطفئ'],
+        ['recover from', 'get over', 'يتعافى من'],
+      ],
+    },
+    {
+      kind: 'rules',
+      title: 'للحروف منطق',
+      intro: 'لا يفسّر كل شيء، لكنه يساعد على التخمين، وعلى الحفظ خصوصاً.',
+      rows: [
+        { when: 'up', then: 'إلى أعلى، أو حتى النهاية', ex: 'give up', gloss: 'يتخلّى' },
+        { when: 'off', then: 'انفصال، توقّف، مغادرة', ex: 'turn off', gloss: 'يطفئ' },
+        { when: 'on', then: 'استمرار، تشغيل', ex: 'go on', gloss: 'يواصل' },
+        { when: 'out', then: 'إلى الخارج، أو نفاد', ex: 'run out of', gloss: 'ينفد منه' },
+        { when: 'back', then: 'رجوع', ex: 'give back', gloss: 'يُرجع' },
+        { when: 'over', then: 'فوق، أو تجاوز', ex: 'get over', gloss: 'يتعافى من' },
+      ],
+      note:
+        'turn on / turn off للأجهزة، وput on / take off للملابس: تُحفظ الأزواج ' +
+        'معاً، فالجهد نصفه.',
+    },
+    ...['get', 'take', 'put', 'go', 'look', 'turn'].map((base) => ({
+      kind: 'examples',
+      title: `الأفعال المركّبة بـ «${base}»`,
+      items: phrasals
+        .filter((entry) => entry.base === base)
+        .map((entry) => ({ target: entry.phrasal, gloss: entry.meaning })),
+    })),
+    {
+      kind: 'text',
+      title: 'أين يوضع المفعول',
+      body: [
+        'بعض الأفعال المركّبة تنفصل: يصحّ turn the light on كما يصحّ turn on ' +
+          'the light. لكن إن كان المفعول ضميراً وجب وضعه في الوسط: turn it on، ' +
+          'ولا يصحّ turn on it أبداً.',
+        'وبعضها لا ينفصل، خصوصاً ما كان بحرفين: look after the dog، put up ' +
+          'with the noise. هنا يتبع المفعول الكتلة كاملة دائماً.',
+      ],
+    },
+    {
+      kind: 'note',
+      body:
+        'كيف تتعلّمها: لا في قائمة أبداً، بل دائماً داخل جملة قصيرة يمكن أن ' +
+        'تقولها. «Turn off the TV» تُحفظ؛ أما «turn off = يطفئ» فتُنسى في يومين.',
+    },
+  ],
+};
+
 /* -------------------------------------------------------------- sentences */
 
 const GAPS = [

@@ -375,6 +375,127 @@ export const lesson = {
   ],
 };
 
+/**
+ * Version arabe. La leçon française repose entièrement sur les emprunts
+ * français de l'anglais — un levier qui n'existe pas si le lecteur ne parle
+ * pas français. Elle est donc reformulée : le levier devient la distinction
+ * mot court parlé / mot long écrit, qui vaut pour tout le monde, et les
+ * correspondances françaises deviennent un bonus conditionnel.
+ */
+export const lessonAr = {
+  intro:
+    'للإنجليزية كلمتان لكل فكرة تقريباً: كلمة قصيرة تُقال، وكلمة طويلة ' +
+    'تُكتب. من يعرف الفرنسية يتعرّف على الطويلة فوراً — لكنها ليست التي ' +
+    'تُسمع. والقصيرة هي التي يجب تعلّمها أولاً.',
+  blocks: [
+    {
+      kind: 'text',
+      title: 'الكلمة التي تُقال ليست الكلمة التي تُفهم',
+      body: [
+        'تملك الإنجليزية دائماً تقريباً كلمتين للمعنى نفسه: واحدة قصيرة ' +
+          'جرمانية الأصل، وأخرى طويلة جاءت من الفرنسية واللاتينية. كلتاهما ' +
+          'صحيحة، لكن إحداهما تُقال والأخرى تُكتب.',
+        'commence وstart، purchase وbuy، respond وanswer، request وask: في كل ' +
+          'مرّة، الكلمة القصيرة هي الأكثر تواتراً في الكلام.',
+        'وإن كنت متمدرساً بالفرنسية، فالكلمة الطويلة مجانية لك سلفاً. ركّز ' +
+          'جهدك إذن على العمود الأيمن من الجدول التالي.',
+      ],
+    },
+    {
+      kind: 'table',
+      title: 'ما تفهمه، وما يُقال فعلاً',
+      intro: 'تعلّم العمود الأوسط: هو الذي تسمعه.',
+      head: ['تتعرّف عليها', 'لكن يُقال', 'المعنى'],
+      rows: [
+        ['commence', 'start, begin', 'يبدأ'],
+        ['purchase', 'buy', 'يشتري'],
+        ['respond', 'answer', 'يجيب'],
+        ['request', 'ask', 'يطلب'],
+        ['comprehend', 'understand', 'يفهم'],
+        ['assist', 'help', 'يساعد'],
+        ['obtain', 'get', 'يحصل على'],
+        ['depart', 'leave', 'يغادر'],
+        ['reside', 'live', 'يسكن'],
+        ['sufficient', 'enough', 'كافٍ'],
+      ],
+    },
+    {
+      kind: 'rules',
+      title: 'التقابلات المنتظمة مع الفرنسية',
+      intro:
+        'إن كنت تعرف الفرنسية، فنصف المفردات الرصينة مجاني: هذه النهايات ' +
+        'تتجاوب دائماً تقريباً.',
+      rows: [
+        { when: 'tion- ← tion-', then: 'مطابقة أو تكاد', ex: 'station', gloss: 'محطة' },
+        { when: 'té- ← ty-', then: 'liberté, université', ex: 'city', gloss: 'مدينة' },
+        { when: 'eur- ← or-', then: 'docteur, acteur', ex: 'doctor', gloss: 'طبيب' },
+        { when: 'aire- ← ary-', then: 'nécessaire, ordinaire', ex: 'necessary', gloss: 'ضروري' },
+        { when: 'ique- ← ic-', then: 'musique, politique', ex: 'music', gloss: 'موسيقى' },
+      ],
+      note:
+        'انتباه: التشابه ليس ضماناً. نحو ثلاثين كلمة شائعة تشبه الفرنسية وتعني ' +
+        'شيئاً آخر — وهي موضوع المستوى الثالث.',
+    },
+    {
+      kind: 'examples',
+      title: 'الأفعال العشرة قبل كل شيء',
+      intro: 'قصيرة، وشاذّة، وحاضرة في كل جملة تقريباً.',
+      items: [
+        { target: 'be', gloss: 'يكون' },
+        { target: 'have', gloss: 'يملك' },
+        { target: 'do', gloss: 'يفعل (وأداة السؤال)' },
+        { target: 'go', gloss: 'يذهب' },
+        { target: 'get', gloss: 'يحصل، يصير' },
+        { target: 'make', gloss: 'يصنع' },
+        { target: 'take', gloss: 'يأخذ' },
+        { target: 'know', gloss: 'يعرف' },
+        { target: 'say', gloss: 'يقول' },
+        { target: 'come', gloss: 'يأتي' },
+      ],
+    },
+    {
+      kind: 'examples',
+      title: 'ما يُقال كل يوم',
+      intro: 'عبارات جاهزة تُستعمل كما هي.',
+      items: [
+        { target: 'hello', gloss: 'مرحباً' },
+        { target: 'please', gloss: 'من فضلك' },
+        { target: 'thank you', gloss: 'شكراً' },
+        { target: 'you’re welcome', gloss: 'عفواً' },
+        { target: 'excuse me', gloss: 'اعذرني' },
+        { target: 'sorry', gloss: 'آسف' },
+        { target: 'I don’t understand', gloss: 'لا أفهم' },
+        { target: 'nice to meet you', gloss: 'تشرّفنا' },
+        { target: 'see you later', gloss: 'إلى اللقاء' },
+      ],
+    },
+    {
+      kind: 'table',
+      title: 'المواضيع التي تغطّيها التمارين',
+      head: ['الموضوع', 'أمثلة'],
+      rows: [
+        ['التحيّات', 'hello, please, thank you, sorry'],
+        ['الأعداد', 'one, two, three… ten, twenty'],
+        ['الألوان', 'red, blue, green, yellow, black'],
+        ['العائلة', 'father, mother, brother, daughter'],
+        ['الطعام', 'bread, water, cheese, chicken, apple'],
+        ['البيت', 'door, window, table, bed, key'],
+        ['في المدينة', 'street, shop, station, hotel, car'],
+        ['الزمن', 'Monday, today, tomorrow, week'],
+        ['الصفات', 'big, small, cheap, easy, cold'],
+        ['الجسم', 'head, eye, hand, foot, arm'],
+      ],
+    },
+    {
+      kind: 'note',
+      body:
+        'كيف تحفظ: بحزم من سبع كلمات، دائماً داخل جملة. وانطق بصوت عالٍ — في ' +
+        'الإنجليزية، كلمة تُتعلَّم بالكتابة وحدها لن تتعرّف عليها أذنك، ولن ' +
+        'يتعرّف عليها محدّثك.',
+    },
+  ],
+};
+
 /* -------------------------------------------------------------- sentences */
 
 const GAPS = [

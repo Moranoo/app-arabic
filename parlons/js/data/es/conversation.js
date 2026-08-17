@@ -210,6 +210,55 @@ export const lesson = {
   ],
 };
 
+/**
+ * Version arabe. Les blocs `examples` sont générés depuis SCENES, dont les
+ * gloses sont françaises : ils sont donc reconstruits ici avec des titres
+ * arabes, et les gloses suivront quand M3c traduira SCENES lui-même.
+ */
+export const lessonAr = {
+  intro:
+    'في هذه المرحلة لم تعد القواعد هي العائق، بل زمن ردّ الفعل. يجمع هذا ' +
+    'الدرس العبارات التي تتكرّر في ستّة مواقف ملموسة، وقبلها العبارات التي ' +
+    'سيوجّهها إليك غيرك.',
+  blocks: [
+    {
+      kind: 'text',
+      title: 'ما يعيقك فعلاً',
+      body: [
+        'يمكن أن تعرف السوبخونتيفو وتبقى صامتاً أمام نادل. الصعوبة ليست في ' +
+          'بناء الجملة، بل في فهم جملة محدّثك بسرعة تكفي للردّ.',
+        'ومن هنا المنهج: تعلّم أولاً الأسئلة التي ستُطرح عليك. وهي قليلة، ' +
+          'وتكاد تكون هي نفسها دائماً.',
+      ],
+    },
+    ...SCENES.map((scene) => ({
+      kind: 'examples',
+      title: `${scene.emoji} ${scene.title}`,
+      items: scene.phrases.map(([es, fr]) => ({ target: es, gloss: fr })),
+    })),
+    {
+      kind: 'rules',
+      title: 'أربعة انعكاسات تتفادى بها الجمود',
+      intro: 'قلها دون تردّد، بدل البحث عن الجملة المثالية.',
+      rows: [
+        { when: 'لم تفهم', then: 'اسأل، ولا تخمّن', ex: '¿Puede repetir, por favor?', gloss: 'هل يمكنك أن تعيد؟' },
+        { when: 'كان الكلام سريعاً', then: 'اطلب التمهّل', ex: '¿Puede hablar más despacio?', gloss: 'هل يمكنك أن تتكلّم ببطء؟' },
+        { when: 'تنقصك كلمة', then: 'اسأل عنها', ex: '¿Cómo se dice… en español?', gloss: 'كيف نقول… بالإسبانية؟' },
+        { when: 'تريد وقتاً', then: 'أعلن ذلك', ex: 'Un momento, por favor.', gloss: 'لحظة من فضلك.' },
+      ],
+      note:
+        'قول «لم أفهم» بالإسبانية يجعلك تتقدّم؛ أما الانتقال إلى لغة أخرى ' +
+        'فينهي المحادثة.',
+    },
+    {
+      kind: 'note',
+      body:
+        'التأدّب: querría un café أوقع من quiero un café، تماماً كالفرق بين ' +
+        '«أريد» و«أودّ». والشرط الذي تعلّمته في المستوى السابق يخدم هذا أولاً.',
+    },
+  ],
+};
+
 /* --------------------------------------------------------------- builders */
 
 export function buildQuestions() {

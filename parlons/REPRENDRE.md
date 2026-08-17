@@ -102,8 +102,14 @@ deux niveaux arabes seront **ajoutés** (16 → 18).
 | M2b | ES · Mots espagnols venus de l'arabe (17ᵉ niveau) | ✅ fait, vérifié |
 | M2c | EN · Pièges de l'arabe vers l'anglais (18ᵉ niveau) | ⬜ à faire |
 | M3a | Coque : consignes des exercices, titres de niveaux, changelog | ✅ fait, vérifié |
-| M3b | Leçons : **2 sur 17** traduites (es-1-pron, es-3-arabismos) | 🟡 en cours |
+| M3b | Leçons : **17 sur 17** traduites | ✅ fait, vérifié |
 | M3c | Gloses des mots et explications d'erreur | ⬜ à faire |
+
+**Il ne reste que M3c.** Toute la coque et toutes les leçons sont en arabe.
+Ce qui reste en français : le *sens* des mots dans les exercices (~1 270
+gloses) et les explications d'erreur générées par gabarit. Ces deux-là
+demandent de modifier les fichiers de données eux-mêmes — la table de
+phrases ne peut rien pour un texte qui interpole un mot.
 
 ### Comment traduire une leçon
 

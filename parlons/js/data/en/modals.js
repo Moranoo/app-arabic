@@ -172,6 +172,102 @@ export const lesson = {
   ],
 };
 
+/**
+ * Version arabe. Le registre est ici le vrai contenu, et le point d'appui
+ * change : le français marque la politesse par la terminaison du verbe, l'arabe
+ * par des formules (لو سمحت, من فضلك) posées à côté de la phrase. L'anglais la
+ * met dans le modal lui-même — un endroit qu'aucune des deux langues n'utilise.
+ */
+export const lessonAr = {
+  intro:
+    'الأفعال الناقصة كلمات صغيرة تغيّر كل شيء: تقول إن كان الأمر ممكناً أو ' +
+    'واجباً أو مستحسناً — وقبل ذلك، إلى أي حدّ أنت مهذّب. وهنا يمكن لعربيّ ' +
+    'سليم الإنجليزية أن يبدو جافّاً دون أن يدري.',
+  blocks: [
+    {
+      kind: 'text',
+      title: 'ما يجب معرفته فوراً',
+      body: [
+        'الأفعال الناقصة لا تُصرَّف: لا s في الغائب المفرد، ولا to بعدها. نقول ' +
+          'she can swim، ولا نقول أبداً she cans ولا she can to swim.',
+        'وليس لها مستقبل ولا مصدر خاصّ: لهذه الصيغ نمرّ بمقابل — will be able ' +
+          'to، had to، will have to.',
+      ],
+    },
+    {
+      kind: 'rules',
+      title: 'الإلزام: must أم have to؟',
+      intro: 'كلاهما يترجم «يجب»، لكن مصدر الإلزام مختلف.',
+      rows: [
+        { when: 'must', then: 'الإلزام يأتي منك', ex: 'I must stop smoking.', gloss: 'يجب أن أُقلع عن التدخين.' },
+        { when: 'have to', then: 'الإلزام يأتي من الخارج', ex: 'I have to work on Saturday.', gloss: 'عليّ أن أعمل السبت.' },
+        { when: 'mustn’t', then: 'ممنوع', ex: 'You mustn’t park here.', gloss: 'ممنوع الوقوف هنا.' },
+        { when: 'don’t have to', then: 'غير ضروري', ex: 'You don’t have to pay.', gloss: 'لست مضطراً للدفع.' },
+      ],
+      note:
+        'mustn’t وdon’t have to متضادّان، لا مترادفان. «You mustn’t come» تعني ' +
+        '«لا تأتِ أبداً»؛ و«you don’t have to come» تعني «تعال إن شئت». الخلط ' +
+        'بينهما يقلب الرسالة رأساً على عقب.',
+    },
+    {
+      kind: 'text',
+      title: 'التأدّب يمرّ عبر الفعل الناقص',
+      body: [
+        'بالعربية نضيف صيغة إلى جانب الجملة: «من فضلك»، «لو سمحت». وبالإنجليزية ' +
+          'يقوم الفعل الناقص بالعمل كلّه: I want / can I have / could I have / ' +
+          'I would like.',
+        'I want a coffee ليست خاطئة، لكنها تبدو كطفل يطلب. وعلى الطاولة، ' +
+          'الصيغة المعتادة هي I would like أو can I have.',
+      ],
+    },
+    {
+      kind: 'table',
+      title: 'الطلب نفسه، من الأجفّ إلى الألطف',
+      head: ['الصيغة', 'المستوى'],
+      rows: POLITENESS.map(([phrase, , level]) => [
+        phrase,
+        '●'.repeat(level) + '○'.repeat(4 - level),
+      ]),
+    },
+    {
+      kind: 'rules',
+      title: 'الإمكان والنصح',
+      intro: 'ثلاثة فروق تؤدّيها العربية بـ«ربّما» و«ينبغي».',
+      rows: [
+        { when: 'may', then: 'ممكن، وأرجح', ex: 'It may rain.', gloss: 'قد تمطر.' },
+        { when: 'might', then: 'ممكن، وأقلّ يقيناً', ex: 'She might come.', gloss: 'ربّما تأتي.' },
+        { when: 'should', then: 'نصح', ex: 'You should sleep.', gloss: 'ينبغي أن تنام.' },
+        { when: 'had better', then: 'نصح ملحّ، أقرب إلى التحذير', ex: 'You had better leave.', gloss: 'الأفضل أن تغادر.' },
+      ],
+    },
+    {
+      kind: 'table',
+      title: 'الشروط الأربعة',
+      intro: 'العربية تبني الشرط بـ«إنْ» و«لو»، والتقسيم قريب: الممكن مقابل المستحيل.',
+      head: ['النوع', 'البناء', 'متى', 'مثال'],
+      rows: CONDITIONALS.map(([type, form, when, example]) => [type, form, when, example]),
+    },
+    {
+      kind: 'text',
+      title: 'فخّان في الشروط',
+      body: [
+        'الأول: لا will بعد if أبداً. نقول If it rains, I will stay — ولا نقول ' +
+          'If it will rain. والعربية تفعل الشيء نفسه: نقول «إنْ أمطرت» لا ' +
+          '«إنْ ستمطر». فالحدس سليم؛ يكفي ألّا تنساه.',
+        'الثاني: الشرط الثالث يتطلّب would have + اسم المفعول، ولا يصحّ أبداً ' +
+          'would of — وهو خطأ يقع فيه حتى الناطقون بالإنجليزية، لأن would have ' +
+          'تُنطق «would’ve».',
+      ],
+    },
+    {
+      kind: 'note',
+      body:
+        'انعكاس يكفي في تسعين بالمئة من الحالات: في متجر أو قطار أو مكتب، ابدأ ' +
+        'بـ Could you أو I would like. لن تكون مفرط التأدّب في الإنجليزية أبداً.',
+    },
+  ],
+};
+
 /* -------------------------------------------------------------- sentences */
 
 const GAPS = [

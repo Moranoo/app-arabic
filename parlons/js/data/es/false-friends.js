@@ -151,6 +151,77 @@ export const lesson = {
   ],
 };
 
+/**
+ * Version arabe. Le niveau reste un niveau de faux-amis francais-espagnol —
+ * c'est ce qui a été décidé, et c'est utile à un Marocain scolarisé en
+ * français. La version arabe explique donc en arabe un piège qui vient du
+ * français, ce qui demande de dire d'où vient le piège au lieu de le supposer.
+ */
+export const lessonAr = {
+  intro:
+    'إن كنت متمدرساً بالفرنسية، فقرب الفرنسية من الإسبانية ميزة هائلة… إلا في ' +
+    'حفنة من الكلمات ينقلب فيها القرب عليك. الكلمة معروفة، فلا يُتحقّق منها ' +
+    'أبداً: ولهذا بالضبط تمرّ.',
+  blocks: [
+    {
+      kind: 'text',
+      title: 'لماذا تؤذي هذه الكلمات تحديداً',
+      body: [
+        'الكلمة المجهولة تُسأل عنها. أما الكلمة التي تشبه الفرنسية فتُستعمل ' +
+          'بثقة — فتقول غير ما تقصد، دون أن تنتبه أبداً.',
+        'وهي ليست بالمئات. نحو ثلاثين كلمة تجمع معظم سوء الفهم. ومعرفتها تلغي ' +
+          'الخطر كلّه تقريباً.',
+        'ملاحظة مفيدة: إن لم تكن تعرف الفرنسية، فمعظم هذه الفخاخ لا تعنيك — ' +
+          'يكفيك أن تحفظ العمود الثاني، أي المعنى الحقيقي.',
+      ],
+    },
+    {
+      kind: 'table',
+      title: 'الأصدقاء الكاذبون',
+      intro:
+        'العمود الثالث: الكلمة التي يجب استعمالها للمعنى الذي أوهمتك به ' +
+        'الفرنسية.',
+      head: ['الكلمة الإسبانية', 'تعني', 'وللمعنى الفرنسي، قل'],
+      rows: FRIENDS.map(([es, meaning, looksLike, actually]) => [
+        es,
+        meaning,
+        `${looksLike} ← ${actually}`,
+      ]),
+    },
+    {
+      kind: 'examples',
+      title: 'الخمسة الأغلى ثمناً',
+      intro: 'هذه تُحدث سوء فهم حقيقياً، لا مجرّد ركاكة.',
+      items: [
+        { target: 'embarazada', gloss: 'حامل — لا «محرَجة»', note: 'avergonzada' },
+        { target: 'constipado', gloss: 'مزكوم — لا «ممسك»', note: 'estreñido' },
+        { target: 'entender', gloss: 'يفهم — لا «يسمع»', note: 'oír' },
+        { target: 'quitar', gloss: 'ينزع — لا «يغادر»', note: 'dejar' },
+        { target: 'largo', gloss: 'طويل — لا «عريض»', note: 'ancho' },
+      ],
+    },
+    {
+      kind: 'rules',
+      title: 'ثلاثة فخاخ في الأفعال، شائعة جداً',
+      intro: 'خطورتها أنها تظهر في جمل عادية تماماً.',
+      rows: [
+        { when: 'entender', then: 'يفهم — وللسماع قل oír', ex: 'No te oigo.', gloss: 'لا أسمعك.' },
+        { when: 'esperar', then: 'ينتظر ويأمل معاً — السياق يحسم', ex: 'Espero el tren.', gloss: 'أنتظر القطار.' },
+        { when: 'atender', then: 'يعتني بـ — وليس «ينتظر»', ex: 'Atiende a los clientes.', gloss: 'يعتني بالزبائن.' },
+      ],
+      note:
+        'esperar وatender أشيع فخّ متقاطع: الكلمة التي تشبه «attendre» لا تعني ' +
+        'الانتظار، والتي تعني الانتظار تشبه «espérer».',
+    },
+    {
+      kind: 'note',
+      body:
+        'العادة التي يجب اكتسابها: حين تبدو لك كلمة إسبانية بديهية، فتلك هي ' +
+        'اللحظة المناسبة للتحقّق. السهولة هي الإشارة.',
+    },
+  ],
+};
+
 /* --------------------------------------------------------------- builders */
 
 export function buildQuestions() {
