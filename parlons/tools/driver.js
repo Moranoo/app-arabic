@@ -129,6 +129,8 @@ async function play(hash, { label, wrongOnce = true }) {
 
   let madeWrong = !wrongOnce;
   let steps = 0;
+  /** Categories deja essayees pour un item dont la reponse n'est pas connue. */
+  const triedCats = new Map();
 
   while (steps++ < 600) {
     await wait(35);
@@ -270,15 +272,24 @@ async function play(hash, { label, wrongOnce = true }) {
       const candidates = sortKey.get(word) || [];
       // The same word can belong to different categories in different levels;
       // the labels actually on screen disambiguate.
-      const right = cats.find((c) =>
+      let right = cats.find((c) =>
         candidates.some((candidate) => candidate.label && txt(c).startsWith(candidate.label))
       );
       if (!right) {
-        fail(
-          `${label}: pas de catégorie connue pour "${word}" ` +
-            `(attendu parmi ${candidates.map((c) => c.label).join('/') || '—'})`
-        );
-        return null;
+        // Les questions de tri echantillonnent leurs items : meme sur quarante
+        // tirages, un mot rare peut ne jamais sortir, et la cle reste
+        // incomplete. Plutot que d'echouer sur du contenu correct, on essaie
+        // les categories une par une — le moteur propose de reessayer, donc le
+        // parcours aboutit, et le chemin d'erreur est exerce au passage.
+        const already = triedCats.get(word) || new Set();
+        right = cats.find((c) => !already.has(txt(c)));
+        if (!right) {
+          fail(`${label}: toutes les catégories essayées pour "${word}"`);
+          return null;
+        }
+        already.add(txt(right));
+        triedCats.set(word, already);
+        madeWrong = true; // on ne sait pas si c'est juste : pas de faute volontaire en plus
       }
       const wrong = cats.find((c) => c !== right);
       if (!madeWrong && wrong) {

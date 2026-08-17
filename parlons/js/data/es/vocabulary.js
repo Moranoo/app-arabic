@@ -15,6 +15,123 @@ import { pickDistractors } from '../../engine/distractors.js';
 
 const LANG = 'es';
 
+/**
+ * Version arabe. La leçon française vend la proximité français/espagnol ;
+ * celle-ci vend la proximité arabe/espagnol, qui est réelle et plus rentable,
+ * et renvoie au niveau 3 pour l'exploiter à fond.
+ */
+export const lessonAr = {
+  intro:
+    'من يعرف الفرنسية يبدأ الإسبانية بأفضلية كبيرة: آلاف الكلمات متشابهة، ' +
+    'والفروق تتبع قواعد منتظمة. ومن يعرف العربية يملك أفضلية ثانية، أقلّ ' +
+    'شهرة وأشدّ نفعاً — لكن الأهمّ أولاً: تعلّم الكلمات الصحيحة قبل غيرها.',
+  blocks: [
+    {
+      kind: 'text',
+      title: 'لماذا التواتر أولاً',
+      body: [
+        'الكلمات ليست متساوية في الفائدة. حفنة من الأفعال وأدوات الربط تعود في ' +
+          'كل جملة تقريباً، بينما معظم القاموس لا يظهر في الكلام أبداً.',
+        'تعلّم ثلاثمائة كلمة مختارة بالتواتر يتيح متابعة محادثة عادية أسرع ' +
+          'بكثير من ثلاثمائة كلمة مختارة بالموضوع. والمواضيع تأتي بعد ذلك، لأن ' +
+          'هكذا تُستعاد الكلمة عند الحاجة: في السوق، في المحطة، على المائدة.',
+      ],
+    },
+    {
+      kind: 'rules',
+      title: 'التقابلات المنتظمة مع الفرنسية',
+      intro:
+        'إن كنت متمدرساً بالفرنسية، هذه النهايات تتجاوب دائماً تقريباً، وهي ' +
+        'أسرع اختصار نحو الإسبانية.',
+      rows: [
+        { when: 'tion- ← ción-', then: 'station, nation, attention', ex: 'estación', gloss: 'محطة' },
+        { when: 'té- ← dad-', then: 'liberté, université', ex: 'ciudad', gloss: 'مدينة' },
+        { when: 'ment- ← mente-', then: 'الظروف، بلا استثناء', ex: 'rápidamente', gloss: 'بسرعة' },
+        { when: 'eur- ← or-', then: 'professeur, docteur', ex: 'profesor', gloss: 'أستاذ' },
+        { when: 'ique- ← ico-', then: 'musique, politique', ex: 'música', gloss: 'موسيقى' },
+        {
+          when: 's + ساكن ← es-',
+          then: 'الإسبانية لا تبدأ أبداً بـ s متبوعة بساكن',
+          ex: 'especial',
+          gloss: 'خاصّ',
+        },
+      ],
+      note:
+        'انتباه: التشابه ليس ضماناً. بضع كلمات شائعة جداً تشبه الفرنسية وتعني ' +
+        'شيئاً آخر — وهي موضوع المستوى الثالث.',
+    },
+    {
+      kind: 'text',
+      title: 'وأفضليتك أنت',
+      body: [
+        'العربية هي المصدر الثاني لمفردات الإسبانية بعد اللاتينية. azúcar من ' +
+          '«السكر»، aceite من «الزيت»، arroz من «الرز»، almacén من «المخزن». ' +
+          'أنت تعرف هذه الكلمات سلفاً دون أن تكون تعلّمتها.',
+        'مستوى كامل مخصّص لهذا في المستوى الثالث: «كلمات إسبانية من أصل عربي». ' +
+          'ابدأ به مبكراً، فهو أسرع مردود في المسار.',
+      ],
+    },
+    {
+      kind: 'examples',
+      title: 'الأفعال العشرة قبل كل شيء',
+      intro: 'بهذه وحدها تمسك محادثة. استمع إلى كل واحد.',
+      items: [
+        { target: 'ser', gloss: 'كان (الهويّة)' },
+        { target: 'estar', gloss: 'كان (المكان والحال)' },
+        { target: 'tener', gloss: 'يملك' },
+        { target: 'hacer', gloss: 'يفعل' },
+        { target: 'ir', gloss: 'يذهب' },
+        { target: 'poder', gloss: 'يستطيع' },
+        { target: 'querer', gloss: 'يريد، يحبّ' },
+        { target: 'saber', gloss: 'يعرف' },
+        { target: 'decir', gloss: 'يقول' },
+        { target: 'ver', gloss: 'يرى' },
+      ],
+    },
+    {
+      kind: 'examples',
+      title: 'ما يُقال كل يوم',
+      intro: 'عبارات جاهزة تُستعمل كما هي.',
+      items: [
+        { target: 'hola', gloss: 'مرحباً' },
+        { target: 'buenos días', gloss: 'صباح الخير' },
+        { target: 'por favor', gloss: 'من فضلك' },
+        { target: 'gracias', gloss: 'شكراً' },
+        { target: 'de nada', gloss: 'عفواً' },
+        { target: 'perdón', gloss: 'المعذرة' },
+        { target: '¿cómo estás?', gloss: 'كيف حالك؟' },
+        { target: 'no entiendo', gloss: 'لا أفهم' },
+        { target: 'hasta luego', gloss: 'إلى اللقاء' },
+      ],
+    },
+    {
+      kind: 'table',
+      title: 'المواضيع التي تغطّيها التمارين',
+      intro: 'بعد ترسيخ الكلمات الشائعة، تُرتَّب المفردات حسب الموقف.',
+      head: ['الموضوع', 'أمثلة'],
+      rows: [
+        ['التحيّات', 'hola, gracias, por favor, perdón'],
+        ['الأعداد', 'uno, dos, tres… diez, veinte, cien'],
+        ['الألوان', 'rojo, azul, verde, amarillo, negro'],
+        ['العائلة', 'padre, madre, hermano, hija, abuela'],
+        ['الطعام', 'pan, agua, queso, pollo, manzana'],
+        ['البيت', 'puerta, ventana, mesa, cama, llave'],
+        ['في المدينة', 'calle, tienda, estación, hotel, coche'],
+        ['الزمن', 'lunes, hoy, mañana, ayer, semana'],
+        ['الصفات', 'grande, pequeño, caro, fácil, frío'],
+        ['الجسم', 'cabeza, ojo, mano, pie, brazo'],
+      ],
+    },
+    {
+      kind: 'note',
+      body:
+        'كيف تحفظ: بحزم من سبع كلمات، دائماً داخل جملة، ولا تحفظ قائمة معزولة ' +
+        'أبداً. كلمة تُصادَف خمس مرّات في خمسة سياقات مختلفة تُكتسب؛ والكلمة ' +
+        'نفسها تُقرأ عشرين مرّة في عمود لا تُكتسب.',
+    },
+  ],
+};
+
 /* ------------------------------------------------------------------ words */
 
 /** [es, fr, group, emoji?] */

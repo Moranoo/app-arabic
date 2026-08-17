@@ -10,7 +10,7 @@
  *
  * Do not edit it by hand: `bump.mjs` (and the pre-commit hook) own it.
  */
-const CACHE_VERSION = 'v4';
+const CACHE_VERSION = 'v5';
 
 const CACHE_NAME = `parlons-${CACHE_VERSION}`;
 

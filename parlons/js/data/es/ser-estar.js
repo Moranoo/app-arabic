@@ -175,6 +175,115 @@ export const lesson = {
   ],
 };
 
+/**
+ * Version arabe. Le point de départ n'est pas le même : un francophone a un
+ * verbe et doit en choisir deux ; un arabophone n'en a aucun au présent et doit
+ * d'abord apprendre à en mettre un. La leçon ouvre donc sur l'omission.
+ */
+export const lessonAr = {
+  intro:
+    'العربية تستغني عن الفعل في الحاضر: «أنا مغربي». والإسبانية تفرض فعلاً — ' +
+    'ثم تسألك أيّ الفعلين. درجتان دفعة واحدة، والأولى هي التي تُنسى.',
+  blocks: [
+    {
+      kind: 'text',
+      title: 'أولاً: الفعل لا يُحذف',
+      body: [
+        'في العربية، الجملة الاسمية لا رابطة فيها في الحاضر: «أنا مغربي». هذا ' +
+          'صحيح تماماً بالعربية، وهو بالضبط ما يُنتج الخطأ الأكثر شيوعاً لدى ' +
+          'العربي في الإسبانية.',
+        'نقول Soy marroquí، ولا نقول أبداً «Yo marroquí». وانتبه إلى فخّ أخفى: ' +
+          '«La casa grande» ليست جملة خاطئة، بل تركيب يعني «البيت الكبير». ' +
+          'ولقول «البيت كبير» يلزم La casa es grande.',
+        'قبل الاختيار بين ser وestar، خذ عادة وضع أحدهما. هذا نصف العمل.',
+      ],
+    },
+    {
+      kind: 'rules',
+      title: 'حيث لا تضع العربية شيئاً، تضع الإسبانية فعلاً',
+      rows: [
+        { when: 'أنا مغربي', then: 'Soy marroquí', ex: 'Soy marroquí.', gloss: 'أنا مغربي.' },
+        { when: 'البيت كبير', then: 'La casa es grande', ex: 'La casa es grande.', gloss: 'البيت كبير.' },
+        { when: 'أنا في البيت', then: 'Estoy en casa', ex: 'Estoy en casa.', gloss: 'أنا في البيت.' },
+        { when: 'هو تعبان', then: 'Está cansado', ex: 'Está cansado.', gloss: 'هو متعب.' },
+      ],
+      note:
+        'السطران الأخيران يأخذان estar، والأولان ser. وهذا هو الاختيار الثاني، ' +
+        'موضوع بقيّة الدرس.',
+    },
+    {
+      kind: 'text',
+      title: 'انسَ قاعدة «دائم مقابل مؤقّت»',
+      body: [
+        'هي القاعدة التي تُدرَّس في كل مكان، وهي ستخذلك. نقول está muerto ' +
+          'لـ«هو ميت»، وهذا نهائي؛ ونقول es joven لـ«هو شابّ»، وهذا ليس نهائياً.',
+        'خطّ الفصل الحقيقي في مكان آخر: ser يقول ما الشيء، وestar يقول كيف هو ' +
+          'أو أين هو. الهويّة من جهة، والحال من جهة أخرى.',
+      ],
+    },
+    {
+      kind: 'rules',
+      title: 'SER — الهويّة',
+      intro: 'ما يعرّف: إن كنت تجيب عن «ما هذا؟» أو «من هذا؟» فهو ser.',
+      rows: [
+        { when: 'الجنسية والأصل', then: 'ما تكونه', ex: 'Soy marroquí.', gloss: 'أنا مغربي.' },
+        { when: 'المهنة', then: 'ما تكونه', ex: 'Es médica.', gloss: 'هي طبيبة.' },
+        { when: 'الهويّة', then: 'من يكون', ex: 'Es mi hermano.', gloss: 'هو أخي.' },
+        { when: 'الملكية', then: 'لمن هو', ex: 'Es de Ana.', gloss: 'هو لآنا.' },
+        { when: 'المادّة', then: 'ممّ صُنع', ex: 'Es de madera.', gloss: 'هو من خشب.' },
+        { when: 'الساعة والتاريخ', then: 'دائماً ser', ex: 'Son las dos.', gloss: 'الساعة الثانية.' },
+        { when: 'مكان انعقاد حدث', then: 'ser لا estar', ex: 'La fiesta es aquí.', gloss: 'الحفل هنا.' },
+      ],
+    },
+    {
+      kind: 'rules',
+      title: 'ESTAR — الحال',
+      intro: 'ما يُعايَن: إن كنت تجيب عن «أين؟» أو «كيف الحال؟» فهو estar.',
+      rows: [
+        { when: 'المكان والموضع', then: 'دائماً estar', ex: 'Estoy en casa.', gloss: 'أنا في البيت.' },
+        { when: 'مكان ثابت لا يتغيّر', then: 'دائماً estar', ex: 'Madrid está en España.', gloss: 'مدريد في إسبانيا.' },
+        { when: 'حال جسدية أو نفسية', then: 'كيف حالك', ex: 'Estoy cansado.', gloss: 'أنا متعب.' },
+        { when: 'نتيجة فعل', then: 'estar', ex: 'Está abierto.', gloss: 'إنه مفتوح.' },
+        { when: 'فعل جارٍ', then: 'estar + اسم الفاعل', ex: 'Está comiendo.', gloss: 'هو يأكل الآن.' },
+        { when: 'حيّ أو ميت', then: 'estar، خلافاً للمنطق', ex: 'Está vivo.', gloss: 'هو حيّ.' },
+      ],
+      note:
+        'اختبار ينجح دائماً تقريباً: «الحفل في بيتي» (ينعقد) يأخذ ser؛ ' +
+        '«الطاولة في بيتي» (توجد) تأخذ estar.',
+    },
+    {
+      kind: 'table',
+      title: 'تصريف الفعلين في الحاضر',
+      intro: 'كلاهما شاذّ. لا اختصار هنا، لا بدّ من حفظهما.',
+      head: ['', 'ser', 'estar'],
+      rows: PRONOUNS.map((pronoun, i) => [pronoun, CONJUGATION.ser[i], CONJUGATION.estar[i]]),
+    },
+    {
+      kind: 'text',
+      title: 'حين يصحّ الفعلان، يتغيّر المعنى',
+      body: [
+        'مع بعض الصفات، اختيار الفعل ليس مسألة صواب وخطأ: الجملتان صحيحتان ' +
+          'وتعنيان شيئين مختلفين.',
+        'Es aburrido تعني «هو مملّ» — المشكلة فيه هو. وEstá aburrido تعني «هو ' +
+          'يشعر بالملل». الخطأ هنا ليس خطأً نحوياً: إنه قول شيء غير الذي تقصده.',
+      ],
+    },
+    {
+      kind: 'table',
+      title: 'الصفات ذات المعنيين',
+      intro: 'اعرفها: تعود باستمرار في المحادثة.',
+      head: ['الصفة', 'مع SER', 'مع ESTAR'],
+      rows: SHIFTS.map(([adj, withSer, withEstar]) => [adj, withSer, withEstar]),
+    },
+    {
+      kind: 'note',
+      body:
+        'وسيلة تحقّق سريعة: استبدل «كان» ذهنياً بـ«يوجد» أو «حاله». إن استقامت ' +
+        'الجملة فهو estar.',
+    },
+  ],
+};
+
 /* -------------------------------------------------------------- sentences */
 
 /** [before, after, answer, translation, why] — the blank is the verb. */
