@@ -64,8 +64,8 @@ export function render(question, ctx) {
         el(
           'button.sort-cat',
           { type: 'button', onclick: () => choose(category) },
-          el('span', category.label),
-          category.hint && el('span.sort-cat__hint', category.hint)
+          el('span', tc(category.label)),
+          category.hint && el('span.sort-cat__hint', tc(category.hint))
         )
       )
     );

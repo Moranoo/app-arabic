@@ -119,10 +119,38 @@ Une seule entrée sert les deux langues : « chien » glose `perro` **et** `dog`
 C'est pourquoi 272 entrées couvrent 99 % des gloses du vocabulaire et des
 activités enfants.
 
-**Reste** : les gloses des niveaux spécialisés (faux-amis, phrasal verbs,
-ser/estar, genre…) et les explications d'erreur. Ces dernières sont générées
-par gabarit (« « azúcar » = sucre »), donc la table de phrases ne peut rien
-pour elles : il faudra modifier les fichiers de données.
+La table couvre maintenant **495 entrées** : vocabulaire, enfants, genre,
+arabismes, faux-amis, phrasal verbs, modaux, ser/estar, et tous les libellés
+de catégories de tri.
+
+### Ce qui reste, et pourquoi c'est différent
+
+**1. Les traductions de phrases** — environ 292 lignes, du type « La porte est
+ouverte. » Ce sont des chaînes statiques, donc la table peut les prendre ; il
+n'y a pas d'obstacle technique, seulement du volume.
+
+**2. Les explications d'erreur** — celles-là sont générées par gabarit :
+
+```js
+explain: `« ${word.es} » = ${word.fr}.`
+```
+
+Une table indexée par texte ne peut rien pour elles : la chaîne finale n'existe
+qu'à l'exécution. Deux voies possibles, à trancher :
+
+- faire porter la traduction par le **gabarit** — remplacer la chaîne par
+  `t('explain.wordMeans', { word, meaning })` dans chaque fichier de données ;
+- ou traduire seulement les **morceaux interpolés** (`word.fr` passe déjà par
+  la table) et accepter que les connecteurs restent français.
+
+La première est propre et demande de toucher les dix-sept fichiers ; la
+seconde est gratuite mais laisse un résultat bilingue.
+
+### Ce qui doit rester en français ou en langue étudiée
+
+Certaines chaînes ne sont pas des oublis : `SER`, `ESTAR`, `get`, `go`, `turn`
+sont des mots de la langue enseignée servant de libellés de catégorie, et
+« 🇫🇷 Français » est le nom natif d'une langue. Ne pas les traduire.
 
 ### Comment traduire une leçon
 

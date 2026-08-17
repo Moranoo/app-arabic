@@ -40,7 +40,7 @@ export function render(question, ctx) {
         { 'aria-hidden': 'true' },
         art(question.back.art),
         el('p.flashcard__word', { lang: question.back.lang || undefined }, gloss(question.back)),
-        question.note && el('p.flashcard__hint', question.note)
+        question.note && el('p.flashcard__hint', tc(question.note))
       )
     )
   );
