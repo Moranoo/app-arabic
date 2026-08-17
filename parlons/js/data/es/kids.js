@@ -12,6 +12,7 @@
  */
 
 import { shuffle, sample } from '../../engine/random.js';
+import { t } from '../../i18n.js';
 
 const LANG = 'es';
 
@@ -155,10 +156,10 @@ function pointing(theme) {
         ...others.map((other) => ({
           text: other.fr,
           art: other.art,
-          why: `Ça, c’est ${other.fr} — « ${other.es} ». Réécoute !`,
+          why: t('explain.kidWrong', { a: other.fr, b: other.es }),
         })),
       ]),
-      explain: `« ${word.es} », c’est ${word.fr}.`,
+      explain: t('explain.thatIs', { a: word.es, b: word.fr }),
       reviewLabel: word.es,
       reviewLang: LANG,
     };

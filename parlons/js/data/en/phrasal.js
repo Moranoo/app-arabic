@@ -12,6 +12,7 @@
  */
 
 import { shuffle, sample } from '../../engine/random.js';
+import { t } from '../../i18n.js';
 
 const LANG = 'en';
 
@@ -341,7 +342,7 @@ function reverseQuestions() {
         ...sample(pool, 3).map((other) => ({
           text: other.phrasal,
           lang: LANG,
-          why: `« ${other.phrasal} » veut dire « ${other.meaning} ».`,
+          why: t('explain.thatIs', { a: other.phrasal, b: other.meaning }),
         })),
       ]),
       explain: `« ${entry.meaning} » = ${entry.phrasal}.`,
@@ -393,7 +394,7 @@ function baseSorting() {
           id: entry.id,
           text: entry.meaning,
           cat: base,
-          why: `« ${entry.meaning} » se dit « ${entry.phrasal} ».`,
+          why: t('explain.isSaid', { a: entry.meaning, b: entry.phrasal }),
         }))
       ),
       explain: 'Regrouper par verbe de base est ce qui les rend mémorisables.',

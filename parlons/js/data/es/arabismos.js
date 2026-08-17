@@ -23,6 +23,7 @@
  */
 
 import { shuffle, sample } from '../../engine/random.js';
+import { t } from '../../i18n.js';
 
 const LANG = 'es';
 
@@ -306,7 +307,7 @@ function originQuestions() {
         2
       ).map((other) => ({
         text: `${other.ar} — ${other.translit}`,
-        why: `${other.ar} a donné « ${other.es} » (${other.fr}).`,
+        why: t('explain.isSaid', { a: other.fr, b: other.es }),
       })),
     ]),
     explain: `${word.es} ← ${word.ar} (${word.translit}) — ${word.fr}.`,
@@ -330,7 +331,7 @@ function meaningQuestions() {
         2
       ).map((other) => ({
         text: other.fr,
-        why: `« ${other.fr} » se dit « ${other.es} », de ${other.ar}.`,
+        why: t('explain.isSaid', { a: other.fr, b: other.es }),
       })),
     ]),
     explain: `${word.es} = ${word.fr}, de ${word.ar} (${word.translit}).`,

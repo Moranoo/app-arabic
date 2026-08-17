@@ -14,6 +14,7 @@
 
 import { shuffle, sample } from '../../engine/random.js';
 import { pickDistractors } from '../../engine/distractors.js';
+import { t } from '../../i18n.js';
 
 const LANG = 'en';
 
@@ -587,12 +588,12 @@ function translationQuestions() {
             { text: word.fr, correct: true },
             ...distractors.map((other) => ({
               text: other.fr,
-              why: `« ${other.fr} » se dit « ${other.en} ». « ${word.en} » veut dire « ${word.fr} ».`,
+              why: t('explain.saidThenMeans', { a: other.fr, b: other.en, c: word.en, d: word.fr }),
             })),
           ],
           (option) => option.text
         ),
-        explain: `« ${word.en} » = ${word.fr}.`,
+        explain: t('explain.equals', { a: word.en, b: word.fr }),
         reviewLabel: word.en,
         reviewLang: LANG,
       },
@@ -607,12 +608,12 @@ function translationQuestions() {
             ...distractors.map((other) => ({
               text: other.en,
               lang: LANG,
-              why: `« ${other.en} » veut dire « ${other.fr} ». Pour « ${word.fr} », c’est « ${word.en} ».`,
+              why: t('explain.meansForSay', { a: other.en, b: other.fr, c: word.fr, d: word.en }),
             })),
           ],
           (option) => option.text
         ),
-        explain: `« ${word.fr} » = ${word.en}.`,
+        explain: t('explain.equals', { a: word.fr, b: word.en }),
         reviewLabel: word.en,
         reviewLang: LANG,
       },
@@ -639,10 +640,10 @@ function listeningQuestions() {
         ...distractors.map((other) => ({
           text: other.en,
           lang: LANG,
-          why: `« ${other.en} » veut dire « ${other.fr} ». Ce n’est pas ce qui est prononcé.`,
+          why: t('explain.notPronounced', { a: other.en, b: other.fr }),
         })),
       ]),
-      explain: `« ${word.en} » = ${word.fr}.`,
+      explain: t('explain.equals', { a: word.en, b: word.fr }),
       reviewLabel: word.en,
       reviewLang: LANG,
     };
@@ -667,7 +668,7 @@ function matchQuestions(pool = words, size = 5) {
           a: visual ? { text: word.fr, art: word.art } : { text: word.fr },
           b: { text: word.en, lang: LANG },
         })),
-        explain: `Thème : ${GROUP_LABELS[group] || group}.`,
+        explain: t('explain.theme', { a: GROUP_LABELS[group] || group }),
         reviewLabel: GROUP_LABELS[group] || group,
       });
     }

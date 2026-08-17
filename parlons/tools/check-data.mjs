@@ -15,13 +15,27 @@ rmSync(SHADOW, { recursive: true, force: true });
     const src = join(from, name);
     if (statSync(src).isDirectory()) mirror(src, join(to, name));
     else if (name.endsWith('.js')) {
-      const code = readFileSync(src, 'utf8').replace(/(['"])(\.[^'"]+)\.js\1/g, '$1$2.mjs$1');
+      const code = readFileSync(src, 'utf8')
+        .replace(/(['"])(\.[^'"]+)\.js\1/g, '$1$2.mjs$1')
+        // Imports construits par gabarit : import(`./locales/${id}.js`). La
+        // regex ci-dessus ne voit que les chaines litterales, et un import
+        // dynamique manque ne se voit qu'a l'execution.
+        .replace(/(`\.[^`]*\$\{[^}]*\}[^`]*)\.js`/g, '$1.mjs`');
       writeFileSync(join(to, name.replace(/\.js$/, '.mjs')), code);
     }
   }
 })(join(ROOT, 'js'), join(SHADOW, 'js'));
 
 const load = (p) => import(pathToFileURL(join(SHADOW, p)));
+
+/**
+ * Les explications sont assemblées par `t()` depuis les fichiers de données.
+ * Sans table chargée, `t()` renvoie la clé brute — et toutes les vérifications
+ * « explication manquante » passeraient sur des `explain.equals` au lieu de
+ * texte. On charge donc le français avant de valider quoi que ce soit.
+ */
+const i18n = await load('js/i18n.mjs');
+await i18n.loadLocale('fr');
 
 let bad = 0;
 const fail = (msg) => {
@@ -109,6 +123,12 @@ function validatePool(label, qs) {
     }
 
     if (!q.explain && q.type !== 'flashcard') fail(`${label}/${q.id}: pas d'explication`);
+    // Une explication qui ressemble a une cle brute signale une table non
+    // chargee. Sans ce garde, tout ce fichier validerait des 'explain.equals'
+    // en croyant valider du texte.
+    if (typeof q.explain === 'string' && /^[a-z]+\.[a-zA-Z]+$/.test(q.explain)) {
+      fail(`${label}/${q.id}: explication non résolue « ${q.explain} »`);
+    }
   }
   if (firstPass) console.log(`${label}: ${qs.length} questions`, byType);
 }

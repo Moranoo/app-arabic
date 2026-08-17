@@ -106,6 +106,28 @@ export const strings = {
   'exercise.goodBase': 'Bonne base. Un deuxième passage et ce sera solide.',
   'exercise.comingAlong': 'Ça vient. Relisez la leçon, puis refaites l’exercice.',
 
+  /* --- gabarits d'explication ---------------------------------------------
+   * Assembles a l'execution, donc intraduisibles par la table de phrases :
+   * la chaine finale n'existe jamais telle quelle dans le code. */
+  'explain.equals': '« {a} » = {b}.',
+  'explain.isSaid': '« {a} » se dit « {b} ».',
+  'explain.meansNot': '« {a} » veut dire « {b} », pas « {c} ».',
+  'explain.meansForSay': '« {a} » veut dire « {b} ». Pour « {c} », c’est « {d} ».',
+  'explain.saidThenMeans': '« {a} » se dit « {b} ». « {c} » veut dire « {d} ».',
+  'explain.notPronounced': '« {a} » veut dire « {b} ». Ce n’est pas ce qui est prononcé.',
+  'explain.trueFriend': '« {a} » veut bien dire « {b} » : celui-ci ne trompe pas.',
+  'explain.formOf': '« {a} » est la forme de « {b} ».',
+  'explain.situation': '« {a} » — on dit ça dans la situation « {b} ».',
+  'explain.keyPhrases': 'Les phrases clés de la situation « {a} ».',
+  'explain.reply': '« {a} » → « {b} »',
+  'explain.thatIs': '« {a} », c’est {b}.',
+  'explain.kidWrong': 'Ça, c’est {a} — « {b} ». Réécoute !',
+  'explain.theme': 'Thème : {a}.',
+  'explain.lookAlike': 'Attention : ce mot ressemble à « {a} ».',
+  'explain.dash': '« {a} » — {b}',
+  'explain.gap': '{sentence} — {why}',
+  'explain.serEstar': 'ser {adj} = {ser} · estar {adj} = {estar}.',
+  'explain.tenseShift': '{verb} : imperfecto = {imp} · indefinido = {ind}.',
   'gap.kicker': 'Complétez la phrase',
   'gap.missingWord': 'mot manquant',
   'gap.rereadRetry': 'Relisez la phrase et réessayez.',

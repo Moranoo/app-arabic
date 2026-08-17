@@ -11,6 +11,7 @@
  */
 
 import { shuffle, sample } from '../../engine/random.js';
+import { t } from '../../i18n.js';
 
 const LANG = 'en';
 
@@ -318,7 +319,7 @@ function meaningQuestions() {
         1
       ).map((other) => ({
         text: other.meaning,
-        why: `« ${other.meaning} » se dit « ${other.en} ».`,
+        why: t('explain.isSaid', { a: other.meaning, b: other.en }),
       })),
     ]),
     explain: `${friend.en} = ${friend.meaning}. « ${friend.looksLike} » se dit « ${friend.actually} ».`,
@@ -338,7 +339,7 @@ function reverseQuestions() {
       {
         text: friend.en,
         lang: LANG,
-        why: `« ${friend.en} » veut dire « ${friend.meaning} », pas « ${friend.looksLike} ».`,
+        why: t('explain.meansNot', { a: friend.en, b: friend.meaning, c: friend.looksLike }),
       },
     ]),
     explain: `« ${friend.looksLike} » = ${friend.actually}. « ${friend.en} » veut dire « ${friend.meaning} ».`,
@@ -362,7 +363,7 @@ function trapSorting() {
         text: friend.en,
         lang: LANG,
         cat: 'faux',
-        why: `« ${friend.en} » veut dire « ${friend.meaning} », pas « ${friend.looksLike} ».`,
+        why: t('explain.meansNot', { a: friend.en, b: friend.meaning, c: friend.looksLike }),
       })),
       ...sample(TRUE_FRIENDS, 4).map(([en, meaning]) => ({
         id: `tf-${en}`,
@@ -391,7 +392,7 @@ function matchQuestions() {
       pairs: slice.map((friend) => ({
         a: { text: friend.meaning },
         b: { text: friend.en, lang: LANG },
-        why: `Attention : ce mot ressemble à « ${friend.looksLike} ».`,
+        why: t('explain.lookAlike', { a: friend.looksLike }),
       })),
       explain: 'Le sens réel, pas celui que le français suggère.',
       reviewLabel: 'faux-amis',
