@@ -16,7 +16,7 @@ import { art } from '../ui/art.js';
 import { shuffle } from './random.js';
 import { speak } from '../audio/speech.js';
 import { feedbackPanel, continueButton } from './feedback.js';
-import { t, tc } from '../i18n.js';
+import { t, tc, gloss } from '../i18n.js';
 
 export const type = 'match';
 
@@ -50,7 +50,7 @@ export function render(question, ctx) {
         onclick: () => choose(item, button, columnName),
       },
       art(item.art),
-      el('span', { lang: item.lang || undefined }, item.text)
+      el('span', { lang: item.lang || undefined }, gloss(item))
     );
     button._item = item;
     tiles[columnName].push(button);

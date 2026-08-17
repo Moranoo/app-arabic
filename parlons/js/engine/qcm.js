@@ -16,7 +16,7 @@ import { art } from '../ui/art.js';
 import { speakButton } from '../ui/controls.js';
 import { shuffle } from './random.js';
 import { feedbackPanel, retryButton, continueButton } from './feedback.js';
-import { t, tc } from '../i18n.js';
+import { t, tc, gloss } from '../i18n.js';
 
 const orderCache = new WeakMap();
 
@@ -105,7 +105,7 @@ export function render(question, ctx) {
         },
         el('span.option__key', { 'aria-hidden': 'true' }, String(i + 1)),
         art(option.art),
-        el('span', { lang: option.lang || undefined }, option.text),
+        el('span', { lang: option.lang || undefined }, gloss(option)),
         el('span.option__mark', { 'aria-hidden': 'true' })
       );
       button._option = option;

@@ -20,7 +20,7 @@ import { speak, hasVoice } from '../audio/speech.js';
 import { shuffle } from './random.js';
 import { gradeText } from './text.js';
 import { feedbackPanel, retryButton, continueButton } from './feedback.js';
-import { t, tc } from '../i18n.js';
+import { t, tc, gloss } from '../i18n.js';
 
 export const type = 'listen';
 
@@ -112,7 +112,7 @@ export function render(question, ctx) {
           { type: 'button', onclick: () => choose(option, button) },
           el('span.option__key', { 'aria-hidden': 'true' }, String(i + 1)),
           art(option.art),
-          el('span', { lang: option.lang || undefined }, option.text)
+          el('span', { lang: option.lang || undefined }, gloss(option))
         );
         button._option = option;
         buttons.push(button);

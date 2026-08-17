@@ -103,13 +103,26 @@ deux niveaux arabes seront **ajoutés** (16 → 18).
 | M2c | EN · Pièges de l'arabe vers l'anglais (18ᵉ niveau) | ⬜ à faire |
 | M3a | Coque : consignes des exercices, titres de niveaux, changelog | ✅ fait, vérifié |
 | M3b | Leçons : **17 sur 17** traduites | ✅ fait, vérifié |
-| M3c | Gloses des mots et explications d'erreur | ⬜ à faire |
+| M3c | Gloses des mots : **99 %** dans les niveaux de vocabulaire et enfants | 🟡 en cours |
+| M3d | Gloses des niveaux spécialisés + explications d'erreur | ⬜ à faire |
 
-**Il ne reste que M3c.** Toute la coque et toutes les leçons sont en arabe.
-Ce qui reste en français : le *sens* des mots dans les exercices (~1 270
-gloses) et les explications d'erreur générées par gabarit. Ces deux-là
-demandent de modifier les fichiers de données eux-mêmes — la table de
-phrases ne peut rien pour un texte qui interpole un mot.
+### Les gloses passent par la même table de phrases
+
+Pas par les fichiers de données : `gloss()` dans `i18n.js` traduit une chaîne
+**uniquement si elle ne porte pas d'attribut `lang`**. La règle était déjà dans
+les données — `lang` marque la langue enseignée — et elle évite le piège des
+homographes : « orange » est une glose française ici, et reste le mot anglais
+« orange » là où il porte `lang="en"`. Vérifié : **0 mot de la langue étudiée
+traduit par erreur**.
+
+Une seule entrée sert les deux langues : « chien » glose `perro` **et** `dog`.
+C'est pourquoi 272 entrées couvrent 99 % des gloses du vocabulaire et des
+activités enfants.
+
+**Reste** : les gloses des niveaux spécialisés (faux-amis, phrasal verbs,
+ser/estar, genre…) et les explications d'erreur. Ces dernières sont générées
+par gabarit (« « azúcar » = sucre »), donc la table de phrases ne peut rien
+pour elles : il faudra modifier les fichiers de données.
 
 ### Comment traduire une leçon
 

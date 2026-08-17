@@ -123,6 +123,24 @@ export function t(key, vars) {
 }
 
 /**
+ * Translates the *gloss* of an item, and only the gloss.
+ *
+ * The rule is already encoded in the data and costs nothing to apply: a string
+ * carrying `lang` is in the language being taught and must never be touched;
+ * a string without it is French explanation, and can be translated.
+ *
+ * That distinction matters more than it looks. "orange" is a French gloss and
+ * an English word; translating by text alone would turn the English option
+ * "orange" into Arabic and break the question.
+ *
+ * @param {{text: string, lang?: string}} item
+ */
+export function gloss(item) {
+  if (!item) return '';
+  return item.lang ? item.text : tc(item.text);
+}
+
+/**
  * Like `t()`, but falls back to a caller-supplied string instead of to the key.
  *
  * Needed wherever the French text is the source of truth and the translation is

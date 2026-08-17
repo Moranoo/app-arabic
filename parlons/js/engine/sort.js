@@ -55,7 +55,7 @@ export function render(question, ctx) {
     itemSlot.replaceChildren(
       el('p.prompt__kicker', tc(question.kicker) || t('sort.kicker')),
       el('p.sort-item', { lang: item.lang || lang }, item.text),
-      item.gloss && el('p.prompt__sub', item.gloss),
+      item.gloss && el('p.prompt__sub', tc(item.gloss)),
       speakButton(item.text, item.lang || lang, { label: t('exercise.listen') })
     );
 
