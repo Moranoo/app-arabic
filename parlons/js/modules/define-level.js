@@ -12,7 +12,7 @@ import { startSession } from '../engine/session.js';
 import { levelTitle } from '../data/curriculum.js';
 import { markLessonDone } from '../progress.js';
 import { isKid } from '../profile.js';
-import { t } from '../i18n.js';
+import { t, getLocale } from '../i18n.js';
 
 /** Lesson ↔ exercise toggle, present on both screens so switching is one tap. */
 function modeSwitch(level, active) {
@@ -36,9 +36,25 @@ function modeSwitch(level, active) {
 }
 
 /**
+ * Picks the lesson written in the reader's language.
+ *
+ * A data file may export `lessonAr` beside `lesson`; when it does not, the
+ * French lesson is shown. That fallback is what makes the translation
+ * shippable one level at a time instead of all seventeen at once — a level
+ * without an Arabic lesson stays perfectly usable.
+ *
+ * The Arabic version lives in the same data file rather than in a separate
+ * one: everything is precached anyway, so splitting would buy no download and
+ * would cost a second file to keep in sync with every content change.
+ */
+function lessonFor(data) {
+  return (getLocale() === 'ar' && data.lessonAr) || data.lesson;
+}
+
+/**
  * @param {'es'|'en'} lang
  * @param {object} data  Module exporting `lesson`, `buildQuestions`,
- *   and optionally `buildKidQuestions`.
+ *   optionally `lessonAr` and `buildKidQuestions`.
  */
 export function defineLevel(lang, data) {
   return {
@@ -53,7 +69,7 @@ export function defineLevel(lang, data) {
           backLink('/', t('nav.allLevels')),
           pageHeading(levelTitle(level), { kicker: t('home.level', { n: level.level }) }),
           modeSwitch(level, 'lesson'),
-          lessonView(data.lesson, { lang }),
+          lessonView(lessonFor(data), { lang }),
           el('hr.divider'),
           el(
             'div.card.stack',

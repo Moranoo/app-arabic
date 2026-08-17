@@ -184,6 +184,99 @@ export const lesson = {
   ],
 };
 
+/**
+ * Version arabe de la leçon. Même structure de blocs, pas une traduction mot à
+ * mot : la version française explique l'arabe à qui ne le parle pas, celle-ci
+ * s'adresse à quelqu'un qui le parle. Les exemples partent donc du mot arabe
+ * connu, pas du mot espagnol.
+ */
+export const lessonAr = {
+  intro:
+    'أنت تعرف سلفاً آلاف الكلمات الإسبانية دون أن تتعلّمها: العربية هي المصدر ' +
+    'الثاني لمفردات الإسبانية بعد اللاتينية. هذه أنفع ميزة في هذا المسار كلّه، ' +
+    'ولا يملكها من يتعلّم انطلاقاً من الفرنسية.',
+  blocks: [
+    {
+      kind: 'text',
+      title: 'قاعدة الـ al-',
+      body: [
+        'الإسبانية لم تستعر «سكر» بل «السكر»: أداة التعريف العربية بقيت ملتصقة ' +
+          'بالكلمة. لهذا تبدأ كلمات إسبانية كثيرة بـ al-، وهذه قاعدة منتجة لا ' +
+          'قائمة تُحفظ.',
+        'أمام كلمة إسبانية تبدأ بـ al-، انزع الأداة وابحث عن الجذر: ' +
+          'almohada ← مخدة، almacén ← مخزن، alquiler ← كراء. في تسع حالات من ' +
+          'عشر تكون الكلمة معروفة لديك أصلاً.',
+      ],
+    },
+    {
+      kind: 'rules',
+      title: 'الأداة الملتصقة، وإدغامها',
+      intro:
+        'أمام س، ز، د، ر، ت تُنطق أداة التعريف مثل الحرف الذي يليها. وقد حافظت ' +
+        'الإسبانية على هذا النطق — ومن هنا كلمات لا تبدأ بـ al-.',
+      rows: [
+        { when: 'السكر', then: 'as-sukkar', ex: 'azúcar', gloss: 'سكر' },
+        { when: 'الزيت', then: 'az-zayt', ex: 'aceite', gloss: 'زيت' },
+        { when: 'الرز', then: 'ar-ruzz', ex: 'arroz', gloss: 'أرز' },
+        { when: 'المخدة', then: 'al-mukhadda', ex: 'almohada', gloss: 'مخدّة' },
+        { when: 'المخزن', then: 'al-makhzan', ex: 'almacén', gloss: 'مخزن' },
+        { when: 'القصر', then: 'al-qaṣr', ex: 'alcázar', gloss: 'قصر محصّن' },
+      ],
+      note:
+        'azúcar وaceite لا تبدآن بـ al- بسبب هذا الإدغام تحديداً: ذابت الأداة ' +
+        'في السين والزاي.',
+    },
+    {
+      kind: 'text',
+      title: 'كلمات ستخاطبك أكثر من غيرك',
+      body: [
+        'بعضها من اليومي المغربي أكثر منه من العربية الفصحى. almacén من ' +
+          '«المخزن»، وهي الكلمة التي ما زال المغرب يستعملها. وalquiler من ' +
+          '«الكراء»، وهي كلمة الدارجة بعينها. أما fulano فهي ببساطة «فلان».',
+        'ومفاجأة أخرى: hasta، أحد أكثر أدوات الربط تداولاً في الإسبانية، من ' +
+          '«حتى». أنت تستعملها كل يوم.',
+      ],
+    },
+    {
+      kind: 'examples',
+      title: 'عشر كلمات تتعرّف عليها فوراً',
+      items: [
+        { target: 'azúcar', gloss: 'سكر', note: 'السكر' },
+        { target: 'aceite', gloss: 'زيت', note: 'الزيت' },
+        { target: 'arroz', gloss: 'أرز', note: 'الرز' },
+        { target: 'almohada', gloss: 'مخدّة', note: 'المخدة' },
+        { target: 'alquiler', gloss: 'كراء', note: 'الكراء' },
+        { target: 'almacén', gloss: 'مخزن', note: 'المخزن' },
+        { target: 'aduana', gloss: 'جمرك', note: 'الديوان' },
+        { target: 'limón', gloss: 'ليمون', note: 'ليمون' },
+        { target: 'naranja', gloss: 'برتقال', note: 'نارنج' },
+        { target: 'hasta', gloss: 'حتى', note: 'حتى' },
+      ],
+    },
+    {
+      kind: 'table',
+      title: 'أين تتجمّع هذه الكلمات',
+      intro:
+        'ليست موزّعة اعتباطاً: تتجمّع حول المطبخ والبيت والعمل والأرقام. وهي ' +
+        'مجالات ستنطلق فيها بخطوة سابقة.',
+      head: ['المجال', 'أمثلة'],
+      rows: [
+        ['المطبخ والزراعة', 'aceite, azúcar, arroz, naranja, azafrán'],
+        ['البيت والمدينة', 'almohada, alfombra, azotea, alberca, barrio'],
+        ['العمل والإدارة', 'almacén, alquiler, aduana, alcalde, tarea'],
+        ['العلوم والأرقام', 'álgebra, cifra, alcohol, ajedrez'],
+      ],
+    },
+    {
+      kind: 'note',
+      body:
+        'تحذير ضروري: ليست كل كلمة تبدأ بـ al- من أصل عربي. alto من اللاتينية ' +
+        'altus، وalgo من aliquod، وalma من anima. القاعدة حدس ممتاز، لا دليل ' +
+        'قاطع.',
+    },
+  ],
+};
+
 /* --------------------------------------------------------------- builders */
 
 export function buildQuestions() {
