@@ -16,7 +16,7 @@ import { art } from '../ui/art.js';
 import { shuffle } from './random.js';
 import { speak } from '../audio/speech.js';
 import { feedbackPanel, continueButton } from './feedback.js';
-import { t } from '../i18n.js';
+import { t, tc } from '../i18n.js';
 
 export const type = 'match';
 
@@ -139,7 +139,7 @@ export function render(question, ctx) {
     el(
       'div.prompt',
       { 'data-autofocus': '' },
-      el('p.prompt__kicker', question.kicker || 'Reliez chaque paire'),
+      el('p.prompt__kicker', tc(question.kicker) || t('match.pairUp')),
       el('p.prompt__sub', t('match.hint'))
     ),
     el(

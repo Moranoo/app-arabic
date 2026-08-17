@@ -16,7 +16,7 @@ import { art } from '../ui/art.js';
 import { speakButton } from '../ui/controls.js';
 import { shuffle } from './random.js';
 import { feedbackPanel, retryButton, continueButton } from './feedback.js';
-import { t } from '../i18n.js';
+import { t, tc } from '../i18n.js';
 
 const orderCache = new WeakMap();
 
@@ -94,7 +94,7 @@ export function render(question, ctx) {
     {
       class: options.length <= 4 && options.every((o) => o.text.length < 18) ? 'options--two' : '',
       role: 'group',
-      'aria-label': question.kicker || t('exercise.chooseLabel'),
+      'aria-label': tc(question.kicker) || t('exercise.chooseLabel'),
     },
     options.map((option, i) => {
       const button = el(
@@ -129,7 +129,7 @@ export function render(question, ctx) {
     el(
       'div.prompt',
       { 'data-autofocus': '' },
-      question.kicker && el('p.prompt__kicker', question.kicker),
+      question.kicker && el('p.prompt__kicker', tc(question.kicker)),
       question.audio &&
         speakButton(question.audio.text, question.audio.lang || ctx.lang, {
           label: t('exercise.listen'),

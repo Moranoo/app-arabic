@@ -133,6 +133,12 @@ export const strings = {
   'sort.notIn': ' لا تنتمي إلى « {category} ».',
   'exercise.kidDone': 'أنهيت كل شيء. نعيد من جديد؟',
 
+  'match.pairUp': 'صِل كل زوج',
+  'build.yourSentence': 'جملتك',
+  'build.wordBank': 'الكلمات المتاحة',
+  'build.removeWord': '{word}. أزلها من الجملة.',
+  'build.addWord': '{word}. أضفها إلى الجملة.',
+  'build.sentenceIs': 'الجملة هي: ',
   'sort.kicker': 'إلى أي فئة تنتمي؟',
 
   'build.tooMany': 'هناك كلمة زائدة: ليست كل الكلمات المقترحة مستعملة.',

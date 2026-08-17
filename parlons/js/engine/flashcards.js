@@ -16,7 +16,7 @@ import { el } from '../ui/renderer.js';
 import { speakButton, slowButton } from '../ui/controls.js';
 import { art } from '../ui/art.js';
 import { speak } from '../audio/speech.js';
-import { t } from '../i18n.js';
+import { t, tc } from '../i18n.js';
 
 export const type = 'flashcard';
 
@@ -33,7 +33,7 @@ export function render(question, ctx) {
         'div.flashcard__face',
         art(question.front.art),
         el('p.flashcard__word', { lang: question.front.lang || undefined }, question.front.text),
-        question.hint && el('p.flashcard__hint', question.hint)
+        tc(question.hint) && el('p.flashcard__hint', tc(question.hint))
       ),
       el(
         'div.flashcard__face.flashcard__face--back',

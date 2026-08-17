@@ -10,7 +10,7 @@
  *
  * Do not edit it by hand: `bump.mjs` (and the pre-commit hook) own it.
  */
-const CACHE_VERSION = 'v2';
+const CACHE_VERSION = 'v3';
 
 const CACHE_NAME = `parlons-${CACHE_VERSION}`;
 
@@ -47,6 +47,7 @@ const PRECACHE = [
   'js/i18n.js',
   'js/locales/fr.js',
   'js/locales/ar.js',
+  'js/locales/ar-content.js',
   'js/update.js',
 
   'js/ui/renderer.js',

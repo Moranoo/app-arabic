@@ -19,7 +19,7 @@ import { speakButton } from '../ui/controls.js';
 import { shuffle } from './random.js';
 import { normalize } from './text.js';
 import { feedbackPanel, retryButton, continueButton } from './feedback.js';
-import { t } from '../i18n.js';
+import { t, tc } from '../i18n.js';
 
 export const type = 'build';
 
@@ -49,7 +49,7 @@ export function render(question, ctx) {
     // group, not list: a role=listitem on a <button> would strip its button
     // semantics and stop assistive tech announcing it as activatable.
     role: 'group',
-    'aria-label': 'Votre phrase',
+    'aria-label': t('build.yourSentence'),
     ondragover: (event) => {
       if (!dragged) return;
       event.preventDefault();
@@ -64,7 +64,7 @@ export function render(question, ctx) {
       dragged = null;
     },
   });
-  const bankZone = el('div.chips', { role: 'group', 'aria-label': 'Mots disponibles' });
+  const bankZone = el('div.chips', { role: 'group', 'aria-label': t('build.wordBank') });
   const checkButton = el(
     'button.btn.btn--primary',
     { type: 'button', disabled: true, onclick: check },
@@ -108,8 +108,8 @@ export function render(question, ctx) {
         draggable: 'true',
         lang,
         'aria-label': inSentence
-          ? `${token.word}. Retirer de la phrase.`
-          : `${token.word}. Ajouter à la phrase.`,
+          ? t('build.removeWord', { word: token.word })
+          : t('build.addWord', { word: token.word }),
         ondragstart: (event) => {
           dragged = token;
           event.currentTarget.dataset.dragging = 'true';
@@ -191,7 +191,7 @@ export function render(question, ctx) {
     el(
       'div.prompt',
       { 'data-autofocus': '' },
-      el('p.prompt__kicker', question.kicker || t('build.kicker')),
+      el('p.prompt__kicker', tc(question.kicker) || t('build.kicker')),
       el('p.prompt__text', question.translation),
       question.hint && el('p.prompt__sub', question.hint)
     ),
@@ -218,7 +218,7 @@ function diagnose(given, target, question) {
 function reveal(target, lang, question) {
   return el(
     'span',
-    'La phrase est : ',
+    t('build.sentenceIs'),
     el('strong', { lang }, target.join(' ')),
     '. ',
     question.explain || ''

@@ -131,6 +131,12 @@ export const strings = {
   'sort.notIn': ' ne va pas dans « {category} ».',
   'exercise.kidDone': 'Tu as tout fait. On recommence ?',
 
+  'match.pairUp': 'Reliez chaque paire',
+  'build.yourSentence': 'Votre phrase',
+  'build.wordBank': 'Mots disponibles',
+  'build.removeWord': '{word}. Retirer de la phrase.',
+  'build.addWord': '{word}. Ajouter à la phrase.',
+  'build.sentenceIs': 'La phrase est : ',
   'sort.kicker': 'Dans quelle catégorie ?',
 
   'build.tooMany': 'Il y a un mot en trop : tous les mots proposés ne servent pas.',

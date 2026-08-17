@@ -20,7 +20,7 @@ import { speak, hasVoice } from '../audio/speech.js';
 import { shuffle } from './random.js';
 import { gradeText } from './text.js';
 import { feedbackPanel, retryButton, continueButton } from './feedback.js';
-import { t } from '../i18n.js';
+import { t, tc } from '../i18n.js';
 
 export const type = 'listen';
 
@@ -34,7 +34,7 @@ export function render(question, ctx) {
   const player = el(
     'div.prompt',
     { 'data-autofocus': '' },
-    el('p.prompt__kicker', question.kicker || t('listen.kicker')),
+    el('p.prompt__kicker', tc(question.kicker) || t('listen.kicker')),
     hasVoice(lang)
       ? el(
           'div.row',

@@ -515,7 +515,7 @@ function matchQuestions(pool = words, size = 5) {
       chunks.push({
         type: 'match',
         id: `match-${group}-${i}`,
-        kicker: visual ? 'Reliez chaque image à son mot' : `Reliez : ${GROUP_LABELS[group] || group}`,
+        kicker: visual ? 'Reliez chaque image à son mot' : 'Reliez chaque mot à sa traduction',
         pairs: slice.map((word) => ({
           a: visual
             ? { text: word.fr, art: word.art }

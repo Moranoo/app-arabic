@@ -69,12 +69,40 @@ export function applyDocumentLocale() {
   root.dataset.locale = info.id;
 }
 
+/** Content phrase tables, keyed by the French source text. See locales/ar-content.js. */
+const contentTables = {};
+
 /** String tables are fetched on demand so a French user never downloads Arabic. */
 export async function loadLocale(id = getLocale()) {
   if (tables[id]) return tables[id];
   const module = await import(`./locales/${id}.js`);
   tables[id] = module.strings;
+
+  // French *is* the content, so it needs no phrase table.
+  if (id !== DEFAULT) {
+    try {
+      const extra = await import(`./locales/${id}-content.js`);
+      contentTables[id] = extra.content;
+    } catch {
+      // A locale may ship interface strings before any content is translated.
+      contentTables[id] = {};
+    }
+  }
   return tables[id];
+}
+
+/**
+ * Translates a *content* string — a question prompt, a lesson heading — from
+ * its French source text.
+ *
+ * Unknown phrases come back unchanged, so a partially translated table shows
+ * Arabic where it can and French where it cannot, instead of breaking.
+ *
+ * @param {string} text French source text
+ */
+export function tc(text) {
+  if (!text || typeof text !== 'string') return text;
+  return contentTables[getLocale()]?.[text] ?? text;
 }
 
 /**

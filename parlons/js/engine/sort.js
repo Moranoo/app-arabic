@@ -17,7 +17,7 @@ import { el } from '../ui/renderer.js';
 import { speakButton } from '../ui/controls.js';
 import { shuffle } from './random.js';
 import { feedbackPanel, retryButton, continueButton } from './feedback.js';
-import { t } from '../i18n.js';
+import { t, tc } from '../i18n.js';
 
 export const type = 'sort';
 
@@ -53,7 +53,7 @@ export function render(question, ctx) {
     feedbackSlot.replaceChildren();
 
     itemSlot.replaceChildren(
-      el('p.prompt__kicker', question.kicker || t('sort.kicker')),
+      el('p.prompt__kicker', tc(question.kicker) || t('sort.kicker')),
       el('p.sort-item', { lang: item.lang || lang }, item.text),
       item.gloss && el('p.prompt__sub', item.gloss),
       speakButton(item.text, item.lang || lang, { label: t('exercise.listen') })
