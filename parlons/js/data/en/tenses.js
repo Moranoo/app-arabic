@@ -12,6 +12,7 @@
  */
 
 import { shuffle, sample, sampleBalanced } from '../../engine/random.js';
+import { t } from '../../i18n.js';
 
 const LANG = 'en';
 
@@ -380,7 +381,7 @@ function gapQuestions() {
     translation,
     options: shuffle([{ text: answer }, { text: wrong, why }]),
     hint: why,
-    explain: `${before}${answer}${after} — ${why}`,
+    explain: t('explain.gap', { sentence: `${before}${answer}${after}`, why }),
     reviewLabel: `${before}${answer}${after}`,
     reviewLang: LANG,
   }));
@@ -403,10 +404,10 @@ function irregularQuestions() {
           ).map(([otherBase, otherPast]) => ({
             text: otherPast,
             lang: LANG,
-            why: `« ${otherPast} » est le prétérit de ${otherBase}.`,
+            why: t('explain.preteritOf', { form: otherPast, verb: otherBase }),
           })),
         ]),
-        explain: `${base} → ${past} (prétérit) → ${participle} (participe passé).`,
+        explain: t('explain.threeForms', { base, past, participle }),
         reviewLabel: `${base} → ${past}`,
         reviewLang: LANG,
       },
@@ -425,10 +426,10 @@ function irregularQuestions() {
           {
             text: past,
             lang: LANG,
-            why: `« ${past} » est le prétérit. Après have, il faut le participe passé : ${participle}.`,
+            why: t('explain.needParticiple', { past, participle }),
           },
         ]),
-        explain: `have + ${participle}, jamais have + ${past}.`,
+        explain: t('explain.haveNot', { participle, past }),
         reviewLabel: `have ${participle}`,
         reviewLang: LANG,
       });

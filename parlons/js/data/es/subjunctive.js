@@ -10,6 +10,7 @@
  */
 
 import { shuffle, sample, sampleBalanced } from '../../engine/random.js';
+import { t } from '../../i18n.js';
 
 const LANG = 'es';
 
@@ -391,7 +392,7 @@ function gapQuestions() {
     translation,
     options: shuffle([{ text: answer }, { text: wrong, why }]),
     hint: why,
-    explain: `${before}${answer}${after} — ${why}`,
+    explain: t('explain.gap', { sentence: `${before}${answer}${after}`, why }),
     reviewLabel: `${before}${answer}${after}`,
     reviewLang: LANG,
   }));
@@ -419,11 +420,11 @@ function futureQuestions() {
                 {
                   text: infinitive + FUTURE_ENDINGS[person],
                   lang: LANG,
-                  why: `${infinitive} a un radical raccourci au futur : ${stem}-.`,
+                  why: t('explain.shortStem', { verb: infinitive, stem }),
                 },
               ]),
         ]),
-        explain: `${PRONOUNS[person]} ${right}.`,
+        explain: t('explain.conjugated', { pronoun: PRONOUNS[person], form: right }),
         reviewLabel: right,
         reviewLang: LANG,
       };
@@ -448,7 +449,7 @@ function conditionalQuestions() {
             why: 'C’est le futur : « je ferai », pas « je ferais ».',
           },
         ]),
-        explain: `${PRONOUNS[person]} ${right}. Même radical que le futur.`,
+        explain: t('explain.sameStem', { pronoun: PRONOUNS[person], form: right }),
         reviewLabel: right,
         reviewLang: LANG,
       };
@@ -474,10 +475,10 @@ function subjunctiveQuestions() {
           ...sample(distractors, 2).map((form) => ({
             text: form,
             lang: LANG,
-            why: `« ${form} » est la forme de « ${personsOf(forms, form)} ».`,
+            why: t('explain.formOf', { a: form, b: personsOf(forms, form) }),
           })),
         ]),
-        explain: `que ${PRONOUNS[person]} ${forms[person]}.`,
+        explain: t('explain.thatPronoun', { pronoun: PRONOUNS[person], form: forms[person] }),
         reviewLabel: forms[person],
         reviewLang: LANG,
       };

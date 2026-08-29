@@ -13,6 +13,7 @@
  */
 
 import { shuffle, sample } from '../../engine/random.js';
+import { t } from '../../i18n.js';
 
 const LANG = 'en';
 
@@ -353,7 +354,7 @@ function useSorting() {
           lang: LANG,
           gloss: translation,
           cat: use,
-          why: `« ${example} » — ${exampleFr}. C’est ${USE_LABELS[use].toLowerCase()}.`,
+          why: t('explain.exampleIs', { example, meaning: exampleFr, use: USE_LABELS[use].toLowerCase() }),
         }))
       ),
       explain: 'Chaque modal a un rôle. Les confondre change le sens de la phrase.',
@@ -378,7 +379,7 @@ function politenessQuestions() {
         { text: 'Oui, elle passe partout', correct: true },
         { text: 'Non, elle sonne brutale', why },
       ]),
-      explain: `« ${phrase} » — ${translation}. ${why}`,
+      explain: t('explain.phraseWhy', { phrase, translation, why }),
       reviewLabel: phrase,
       reviewLang: LANG,
     })),
@@ -392,7 +393,7 @@ function politenessQuestions() {
         { text: 'Non, elle sonne brutale', correct: true },
         { text: 'Oui, elle passe partout', why },
       ]),
-      explain: `« ${phrase} » — ${translation}. ${why} Préférez « I would like » ou « Could I have ».`,
+      explain: t('explain.preferPolite', { phrase, translation, why }),
       reviewLabel: phrase,
       reviewLang: LANG,
     })),
@@ -436,10 +437,10 @@ function conditionalQuestions() {
         2
       ).map(([otherType, otherForm, otherWhen]) => ({
         text: otherForm,
-        why: `Cette construction est le conditionnel ${otherType} : ${otherWhen}.`,
+        why: t('explain.otherConditional', { type: otherType, when: otherWhen }),
       })),
     ]),
-    explain: `Conditionnel ${type} : ${form}. Il exprime ${when}.`,
+    explain: t('explain.conditionalIs', { type, form, when }),
     reviewLabel: example,
     reviewLang: LANG,
   }));
@@ -457,7 +458,7 @@ function gapQuestions() {
     translation,
     options: shuffle([{ text: answer }, { text: wrong, why }]),
     hint: why,
-    explain: `${before}${answer}${after} — ${why}`,
+    explain: t('explain.gap', { sentence: `${before}${answer}${after}`, why }),
     reviewLabel: `${before}${answer}${after}`,
     reviewLang: LANG,
   }));
@@ -477,10 +478,10 @@ function modalMeaningQuestions() {
         2
       ).map(([otherModal, , , , otherFr]) => ({
         text: otherFr,
-        why: `Ça, c’est « ${otherModal} ».`,
+        why: t('explain.thatIsModal', { modal: otherModal }),
       })),
     ]),
-    explain: `${modal} — ${translation}. « ${example} » = ${exampleFr}`,
+    explain: t('explain.modalFull', { modal, translation, example, meaning: exampleFr }),
     reviewLabel: example,
     reviewLang: LANG,
   }));

@@ -9,6 +9,7 @@
  */
 
 import { shuffle, sample } from '../../engine/random.js';
+import { t, tc } from '../../i18n.js';
 
 const LANG = 'es';
 
@@ -584,22 +585,30 @@ const RULES = {
     id: 'vowel',
     label: 'voyelle, -n ou -s → avant-dernière',
     explain: (word, syllables, tonic) =>
-      `« ${word} » se termine par ${endingLabel(word)} : sans accent écrit, l’accent tombe ` +
-      `sur l’avant-dernière syllabe — ${emphasise(syllables, tonic)}.`,
+      t('explain.stressVowel', {
+        word,
+        ending: endingLabel(word),
+        syllables: emphasise(syllables, tonic),
+      }),
   },
   consonant: {
     id: 'consonant',
     label: 'autre consonne → dernière',
     explain: (word, syllables, tonic) =>
-      `« ${word} » se termine par « -${word.slice(-1)} », une consonne autre que n ou s : ` +
-      `l’accent tombe sur la dernière syllabe — ${emphasise(syllables, tonic)}.`,
+      t('explain.stressConsonant', {
+        word,
+        last: word.slice(-1),
+        syllables: emphasise(syllables, tonic),
+      }),
   },
   written: {
     id: 'written',
     label: 'accent écrit → il gagne',
     explain: (word, syllables, tonic) =>
-      `« ${word} » porte un accent écrit : il désigne lui-même la syllabe forte et ` +
-      `l’emporte sur toute règle — ${emphasise(syllables, tonic)}.`,
+      t('explain.stressWritten', {
+        word,
+        syllables: emphasise(syllables, tonic),
+      }),
   },
 };
 
@@ -607,7 +616,7 @@ function endingLabel(word) {
   const last = word.slice(-1);
   if (last === 'n') return '« -n »';
   if (last === 's') return '« -s »';
-  return 'une voyelle';
+  return t('explain.aVowel');
 }
 
 function emphasise(syllables, tonic) {
@@ -719,9 +728,9 @@ function stressQuestions() {
 function wrongStressWhy(word, syllables, tonic, chosen, rule) {
   const french =
     chosen === syllables.length - 1 && tonic !== syllables.length - 1
-      ? 'C’est le réflexe français, qui appuie sur la fin du mot. '
+      ? t('explain.frenchReflex')
       : '';
-  return `${french}${rule.explain(word, syllables, tonic)}`;
+  return [french, rule.explain(word, syllables, tonic)].filter(Boolean).join(' ');
 }
 
 function soundQuestions() {
@@ -735,7 +744,11 @@ function soundQuestions() {
       { text: sound.correct, correct: true },
       ...sound.wrong.map((w) => ({ text: w.text, why: w.why })),
     ],
-    explain: `${sound.correct}. Exemple : « ${sound.example.target} » (${sound.example.gloss}).`,
+    explain: t('explain.soundExample', {
+      answer: tc(sound.correct),
+      word: sound.example.target,
+      meaning: tc(sound.example.gloss),
+    }),
     reviewLabel: sound.letter,
     reviewLang: LANG,
   }));
@@ -758,10 +771,10 @@ function minimalPairQuestions() {
         {
           text: `${other} (${otherGloss})`,
           lang: LANG,
-          why: `Non : ${why} Ici on entend « ${target} », qui veut dire « ${targetGloss} ».`,
+          why: t('explain.noHear', { why: tc(why), word: target, meaning: tc(targetGloss) }),
         },
       ],
-      explain: `« ${target} » = ${targetGloss}. ${why}`,
+      explain: t('explain.wordIs', { word: target, meaning: tc(targetGloss), why: tc(why) }),
       reviewLabel: `${a} / ${b}`,
       reviewLang: LANG,
     }))
@@ -778,7 +791,7 @@ function spellingQuestions() {
     kicker: 'Écrivez le mot que vous entendez',
     audio: { text: word, lang: LANG },
     answer: word,
-    explain: `« ${word} » — ${gloss}.`,
+    explain: t('explain.dash', { a: word, b: `${tc(gloss)}.` }),
     reviewLabel: word,
     reviewLang: LANG,
   }));

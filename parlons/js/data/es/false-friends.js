@@ -12,7 +12,7 @@
  */
 
 import { shuffle, sample } from '../../engine/random.js';
-import { t } from '../../i18n.js';
+import { t, tc } from '../../i18n.js';
 
 const LANG = 'es';
 
@@ -261,7 +261,12 @@ function meaningQuestions() {
         why: t('explain.isSaid', { a: other.meaning, b: other.es }),
       })),
     ]),
-    explain: `${friend.es} = ${friend.meaning}. « ${friend.looksLike} » se dit « ${friend.actually} ».`,
+    explain: t('explain.falseFriend', {
+      word: friend.es,
+      meaning: tc(friend.meaning),
+      looksLike: friend.looksLike,
+      actually: friend.actually,
+    }),
     reviewLabel: friend.es,
     reviewLang: LANG,
   }));
@@ -284,7 +289,12 @@ function reverseQuestions() {
           why: t('explain.meansNot', { a: friend.es, b: friend.meaning, c: friend.looksLike }),
         },
       ]),
-      explain: `« ${friend.looksLike} » = ${friend.actually}. « ${friend.es} » veut dire « ${friend.meaning} ».`,
+      explain: t('explain.falseFriendBack', {
+      looksLike: friend.looksLike,
+      actually: friend.actually,
+      word: friend.es,
+      meaning: tc(friend.meaning),
+    }),
       reviewLabel: friend.actually,
       reviewLang: LANG,
     }));
@@ -333,7 +343,7 @@ function trapSorting() {
         text: es,
         lang: LANG,
         cat: 'vrai',
-        why: `« ${es} » veut bien dire « ${meaning} » : celui-ci ne trompe pas.`,
+        why: t('explain.trueFriend', { a: es, b: tc(meaning) }),
       })),
     ]),
     explain:
@@ -429,7 +439,7 @@ function gapQuestions() {
     translation,
     options: shuffle([{ text: answer }, { text: wrong, why }]),
     hint: 'Méfiez-vous du mot qui ressemble au français.',
-    explain: `${before}${answer}${after} — ${why}`,
+    explain: t('explain.gap', { sentence: `${before}${answer}${after}`, why: tc(why) }),
     reviewLabel: answer,
     reviewLang: LANG,
   }));

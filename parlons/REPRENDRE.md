@@ -40,7 +40,28 @@ Les chemins de cette application sont tous relatifs (`css/…`, `js/app.js`,
 `sw.js` avec `scope: './'`), c'est ce qui la rend déployable en sous-dossier.
 Ne les rendez pas absolus.
 
-Dernière mise à jour : 10/08/2026, fin de l'étape 4.
+Dernière mise à jour : 18/08/2026, fin de la conversion des gabarits (M3d).
+
+## ⚠️ À faire en tout premier en reprenant : commiter et publier
+
+Le travail décrit en « M3d — fait » est **dans le disque, pas dans Git**. Dix-sept
+fichiers de données et les deux fichiers de langue sont modifiés et non commités
+(`git status` le montre depuis `app-arabic/`). La dernière version en ligne est
+**v10**, qui ne contient pas ces changements.
+
+Séquence :
+
+```sh
+cd <depot>/app-arabic
+node parlons/tools/check.mjs parlons .tmp/shadow
+node parlons/tools/check-data.mjs parlons .tmp/mirror 30
+git add parlons/js
+git commit    # le hook pre-commit bumpe CACHE_VERSION tout seul
+git push
+```
+
+Ne pas bumper `CACHE_VERSION` à la main : le hook s'en charge, et un double bump
+est justement ce que sa garde anti-double-bump empêche.
 
 ## État
 
@@ -61,6 +82,15 @@ conditions réelles.
 
 Les 7 moteurs sont livrés et testés : `qcm`, `flashcard`, `listen`
 (choisir/écrire), `match`, `gap`, `sort`, `build`.
+
+## Par quoi reprendre, dans l'ordre
+
+1. **Commiter et publier** ce qui est sur le disque (voir tout en haut). Rien
+   d'autre ne devrait passer avant : le travail n'existe nulle part ailleurs.
+2. **M3e** — remplir `ar-content.js` avec les ~290 traductions de phrases. Pur
+   volume, aucun fichier de données à toucher.
+3. **M2c** — le 18ᵉ niveau, *EN · Pièges de l'arabe vers l'anglais*.
+4. **Étape 5** — la vérification en vrai navigateur, qui n'a jamais été faite.
 
 ## Reprendre : la seule commande qui compte
 
@@ -103,8 +133,9 @@ deux niveaux arabes seront **ajoutés** (16 → 18).
 | M2c | EN · Pièges de l'arabe vers l'anglais (18ᵉ niveau) | ⬜ à faire |
 | M3a | Coque : consignes des exercices, titres de niveaux, changelog | ✅ fait, vérifié |
 | M3b | Leçons : **17 sur 17** traduites | ✅ fait, vérifié |
-| M3c | Gloses des mots : **99 %** dans les niveaux de vocabulaire et enfants | 🟡 en cours |
-| M3d | Gloses des niveaux spécialisés + explications d'erreur | ⬜ à faire |
+| M3c | Gloses des mots : **99 %** dans les niveaux de vocabulaire et enfants | ✅ fait, vérifié |
+| M3d | Explications d'erreur : **86 gabarits sur 86** passés par `t()` | ✅ fait, **non commité** |
+| M3e | Traductions de phrases (≈290 chaînes statiques) dans `ar-content.js` | ⬜ à faire |
 
 ### Les gloses passent par la même table de phrases
 
@@ -123,28 +154,71 @@ La table couvre maintenant **495 entrées** : vocabulaire, enfants, genre,
 arabismes, faux-amis, phrasal verbs, modaux, ser/estar, et tous les libellés
 de catégories de tri.
 
-### Ce qui reste, et pourquoi c'est différent
+### M3d — les explications d'erreur : ce qui a été fait
 
-**1. Les traductions de phrases** — environ 292 lignes, du type « La porte est
-ouverte. » Ce sont des chaînes statiques, donc la table peut les prendre ; il
-n'y a pas d'obstacle technique, seulement du volume.
+Les explications sont générées par gabarit, donc une table indexée par texte ne
+peut rien pour elles : la chaîne finale n'existe qu'à l'exécution.
 
-**2. Les explications d'erreur** — celles-là sont générées par gabarit :
+Voie retenue (la propre) : **la traduction est portée par le gabarit**. Chaque
 
 ```js
 explain: `« ${word.es} » = ${word.fr}.`
 ```
 
-Une table indexée par texte ne peut rien pour elles : la chaîne finale n'existe
-qu'à l'exécution. Deux voies possibles, à trancher :
+est devenu
 
-- faire porter la traduction par le **gabarit** — remplacer la chaîne par
-  `t('explain.wordMeans', { word, meaning })` dans chaque fichier de données ;
-- ou traduire seulement les **morceaux interpolés** (`word.fr` passe déjà par
-  la table) et accepter que les connecteurs restent français.
+```js
+explain: t('explain.equals', { a: word.es, b: tc(word.fr) }),
+```
 
-La première est propre et demande de toucher les dix-sept fichiers ; la
-seconde est gratuite mais laisse un résultat bilingue.
+avec la clé définie dans `fr.js` **et** `ar.js`. Les **86 gabarits** des dix-sept
+fichiers de données y sont passés ; il n'en reste aucun. Vérification :
+
+```sh
+# doit renvoyer 0 resultat
+grep -rnE "(explain|why):\s*\`" js/data
+```
+
+Deux règles qui font que ça tient :
+
+- les **morceaux interpolés** qui sont du français (gloses, `why` des tables de
+  données, libellés de catégorie) sont enveloppés dans `tc()` au moment de
+  l'appel, pas dans le gabarit. Le gabarit ne connaît que des trous ;
+- les morceaux qui sont de la **langue enseignée** (`word.es`, `entry.en`) ne
+  passent **pas** par `tc()` — même raison que pour `gloss()` : « orange » ne
+  doit pas être traduit quand c'est le mot anglais.
+
+**Piège vécu, à ne pas réintroduire** : sous Node, `t()` renvoie la clé brute
+tant qu'aucune table n'est chargée. `check-data.mjs` aurait donc validé
+`explain.equals` comme s'il s'agissait d'un texte. Il charge maintenant le
+français avant toute validation, et refuse une explication qui ressemble à une
+clé non résolue (motif `^[a-z]+\.[a-zA-Z]+$`). Ne retirez ni l'un ni l'autre.
+
+Second piège : le miroir `.mjs` de `check-data.mjs` ne réécrivait que les
+imports **littéraux**. L'import construit par gabarit
+`` import(`./locales/${id}.js`) `` lui échappait, et l'absence ne se voyait qu'à
+l'exécution. La deuxième regex du miroir est là pour ça.
+
+### Ce qui reste (M3e)
+
+**Les traductions de phrases** — environ 290 lignes, du type « La porte est
+ouverte. » : les champs `translation` des exercices à trous, les gloses `USES`
+de ser/estar, les `rhyme` de la prononciation anglaise. Ce sont des chaînes
+statiques, donc `ar-content.js` peut les prendre telles quelles ; il n'y a pas
+d'obstacle technique, seulement du volume. Elles sont déjà **enveloppées de
+`tc()` aux points d'appel** : il suffit d'ajouter les entrées dans la table, sans
+retoucher un seul fichier de données.
+
+### Mesure faite : `lesson-view.js` n'a pas besoin de `tc()`
+
+Une note antérieure annonçait qu'appliquer `tc()` aux cellules de tableau de
+`js/ui/lesson-view.js` récupérerait « plusieurs dizaines de gloses déjà
+traduites ». **C'est faux, mesuré** : sur les **2 713** chaînes de leçon
+(cellules et en-têtes de tableaux, `when`/`then`/`gloss` des règles, `gloss`/`note`
+des exemples), **0** est présente dans `ar-content.js`. Les leçons arabes passent
+déjà par `lessonAr`, qui est complet pour les 17 niveaux. Le changement ne
+gagnerait rien et exposerait au piège des homographes, puisqu'une cellule de
+tableau ne porte aucun `lang`. Ne le faites pas sans nouvelle mesure.
 
 ### Ce qui doit rester en français ou en langue étudiée
 
@@ -164,8 +238,12 @@ l'arabe à qui ne le parle pas, la version arabe s'adresse à quelqu'un qui le
 parle. Elle part donc du mot arabe connu et nomme directement les sons
 partagés (خ, ر, ث) au lieu de les décrire.
 
-**Reste à faire, par ordre de valeur** : es-1-vocab, es-2-serestar,
-en-1-pron, en-2-articles, puis les autres.
+**Les 17 leçons sont traduites.** Un nouveau niveau devra fournir son `lessonAr`,
+sans quoi il s'affichera en français — ce qui reste jouable, mais se voit.
+
+Un détail qui a coûté une erreur : dans `lessonAr`, un `const` déclaré **après**
+l'objet mais utilisé dedans lève une erreur de zone morte temporelle
+(vécu sur `ser-estar.js`). Placez `lessonAr` après ses dépendances.
 
 ### Les consignes d'exercices : table de phrases
 
@@ -331,3 +409,11 @@ Chaque niveau espagnol illustre un usage typique d'un moteur :
 - Un `Edit` en `replace_all` sur `ready: false` touche aussi les niveaux
   anglais. Vérifier le fichier après coup — `check-data.mjs` attrape le cas
   (« niveau prêt sans vue »), mais seulement si la vue manque.
+- Une clé en double dans `ar-content.js` écrase silencieusement la première
+  (vécu sur « revenir »). Aucun outil ne le signale : cherchez le doublon avant
+  d'ajouter une entrée qui semble manquer alors qu'elle est là.
+- Un commentaire contenant `*/` au milieu d'un mot (`*français*/anglais`) ferme
+  le bloc de commentaire. Le fichier casse à l'import, pas à la lecture.
+- `tools/check.mjs` et `tools/check-data.mjs` prennent la racine et le dossier
+  temporaire **en arguments** (`process.argv[2]` et `[3]`). Lancés sans, ils
+  échouent sur `rmSync(undefined)` — ce n'est pas une régression du projet.

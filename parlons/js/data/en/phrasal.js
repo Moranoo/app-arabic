@@ -12,7 +12,7 @@
  */
 
 import { shuffle, sample } from '../../engine/random.js';
-import { t } from '../../i18n.js';
+import { t, tc } from '../../i18n.js';
 
 const LANG = 'en';
 
@@ -315,10 +315,14 @@ function meaningQuestions() {
         { text: entry.meaning, correct: true },
         ...sample(pool, 3).map((other) => ({
           text: other.meaning,
-          why: `« ${other.meaning} », c’est ${other.phrasal}. Seule la particule change le sens.`,
+          why: t('explain.particleChanges', { meaning: tc(other.meaning), phrasal: other.phrasal }),
         })),
       ]),
-      explain: `${entry.phrasal} = ${entry.meaning}. « ${entry.example} »`,
+      explain: t('explain.phrasalIs', {
+      phrasal: entry.phrasal,
+      meaning: tc(entry.meaning),
+      example: entry.example,
+    }),
       reviewLabel: entry.phrasal,
       reviewLang: LANG,
     };
@@ -345,7 +349,7 @@ function reverseQuestions() {
           why: t('explain.thatIs', { a: other.phrasal, b: other.meaning }),
         })),
       ]),
-      explain: `« ${entry.meaning} » = ${entry.phrasal}.`,
+      explain: t('explain.equals', { a: tc(entry.meaning), b: entry.phrasal }),
       reviewLabel: entry.phrasal,
       reviewLang: LANG,
     };
@@ -365,7 +369,7 @@ function matchQuestions() {
           a: { text: entry.meaning },
           b: { text: entry.phrasal, lang: LANG },
         })),
-        explain: `Même verbe de base, quatre sens différents selon la particule.`,
+        explain: 'Même verbe de base, quatre sens différents selon la particule.',
         reviewLabel: `${base} …`,
       };
     })
@@ -415,7 +419,7 @@ function gapQuestions() {
     translation,
     options: shuffle([{ text: answer }, { text: wrong, why }]),
     hint: 'La particule change tout.',
-    explain: `${before}${answer}${after} — ${why}`,
+    explain: t('explain.gap', { sentence: `${before}${answer}${after}`, why: tc(why) }),
     reviewLabel: answer,
     reviewLang: LANG,
   }));

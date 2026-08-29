@@ -10,6 +10,7 @@
  */
 
 import { shuffle, sample, sampleBalanced } from '../../engine/random.js';
+import { t } from '../../i18n.js';
 
 const LANG = 'es';
 
@@ -389,7 +390,7 @@ function gapQuestions() {
     translation,
     options: [{ text: answer }, { text: distractor, why }],
     hint: why,
-    explain: `${before}${answer}${after} — ${why}`,
+    explain: t('explain.gap', { sentence: `${before}${answer}${after}`, why }),
     reviewLabel: `${before}${answer}${after}`,
     reviewLang: LANG,
   }));
@@ -420,11 +421,11 @@ function conjugationQuestions() {
               ...others.map((form) => ({
                 text: form,
                 lang: LANG,
-                why: `« ${form} » existe, mais ce n’est pas ${label}.`,
+                why: t('explain.existsButNot', { form, label }),
               })),
             ].filter((o, i, all) => all.findIndex((x) => x.text === o.text) === i)
           ),
-          explain: `${PRONOUNS[person]} ${right}.`,
+          explain: t('explain.conjugated', { pronoun: PRONOUNS[person], form: right }),
           reviewLabel: right,
           reviewLang: LANG,
         };
@@ -448,10 +449,10 @@ function irregularQuestions() {
       ).map(([otherInf, otherForm, otherFr]) => ({
         text: otherForm,
         lang: LANG,
-        why: `« ${otherForm} » est le passé simple de ${otherInf} (${otherFr}).`,
+        why: t('explain.preteriteOf', { form: otherForm, verb: otherInf, meaning: otherFr }),
       })),
     ]),
-    explain: `${infinitive} → ${form}. ${note}`,
+    explain: t('explain.withNote', { a: infinitive, b: `← ${form}`, note }),
     reviewLabel: `${infinitive} → ${form}`,
     reviewLang: LANG,
   }));
@@ -467,11 +468,11 @@ function irregularQuestions() {
         ([otherInf, otherForm]) => ({
           text: otherForm,
           lang: LANG,
-          why: `« ${otherForm} » est l’imparfait de ${otherInf}.`,
+          why: t('explain.imperfectOf', { form: otherForm, verb: otherInf }),
         })
       ),
     ]),
-    explain: `Seuls ser, ir et ver sont irréguliers à l’imperfecto. ${infinitive} → ${form}.`,
+    explain: t('explain.onlyThree', { verb: infinitive, form }),
     reviewLabel: `${infinitive} → ${form}`,
     reviewLang: LANG,
   }));
@@ -489,9 +490,9 @@ function shiftQuestions() {
       prompt: { text: verb, lang: LANG },
       options: shuffle([
         { text: 'imperfecto', correct: true },
-        { text: 'indefinido', why: `À l’indefinido, ${verb} veut dire « ${preterite} ».` },
+        { text: 'indefinido', why: t('explain.atIndefinido', { verb, meaning: preterite }) },
       ]),
-      explain: `${verb} : imperfecto = ${imperfect} · indefinido = ${preterite}.`,
+      explain: t('explain.tenseShift', { verb, imp: imperfect, ind: preterite }),
       reviewLabel: verb,
       reviewLang: LANG,
     },
@@ -502,9 +503,9 @@ function shiftQuestions() {
       prompt: { text: verb, lang: LANG },
       options: shuffle([
         { text: 'indefinido', correct: true },
-        { text: 'imperfecto', why: `À l’imperfecto, ${verb} veut dire « ${imperfect} ».` },
+        { text: 'imperfecto', why: t('explain.atImperfecto', { verb, meaning: imperfect }) },
       ]),
-      explain: `${verb} : imperfecto = ${imperfect} · indefinido = ${preterite}.`,
+      explain: t('explain.tenseShift', { verb, imp: imperfect, ind: preterite }),
       reviewLabel: verb,
       reviewLang: LANG,
     },

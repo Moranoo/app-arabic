@@ -10,6 +10,7 @@
  */
 
 import { shuffle, sample, sampleBalanced } from '../../engine/random.js';
+import { t, tc } from '../../i18n.js';
 
 const LANG = 'es';
 
@@ -348,7 +349,7 @@ function sortingQuestions() {
         lang: LANG,
         gloss: translation,
         cat: verb,
-        why: `${reason} On dit : « ${phrase} »`,
+        why: t('explain.reasonSay', { reason, phrase }),
       })),
       explain: 'Identité d’un côté, situation de l’autre. Le reste en découle.',
       reviewLabel: 'ser ou estar',
@@ -379,10 +380,10 @@ function useQuestions() {
         {
           text: capitalizeLike(found, swapped),
           lang: LANG,
-          why: `Ici c’est ${verb}. ${reason}`,
+          why: t('explain.hereItIs', { verb, reason }),
         },
       ]),
-      explain: `« ${phrase} » — ${reason}`,
+      explain: t('explain.dash', { a: phrase, b: reason }),
       reviewLabel: phrase,
       reviewLang: LANG,
     };
@@ -406,10 +407,10 @@ function shiftQuestions() {
         {
           text: `estar ${adj}`,
           lang: LANG,
-          why: `« estar ${adj} » veut dire « ${withEstar} ». Ce n’est pas la même chose.`,
+          why: t('explain.notSameThing', { a: 'estar', adj, meaning: withEstar }),
         },
       ]),
-      explain: `ser ${adj} = ${withSer} · estar ${adj} = ${withEstar}.`,
+      explain: t('explain.serEstar', { adj, ser: tc(withSer), estar: tc(withEstar) }),
       reviewLabel: `ser ${adj}`,
       reviewLang: LANG,
     },
@@ -423,10 +424,10 @@ function shiftQuestions() {
         {
           text: `ser ${adj}`,
           lang: LANG,
-          why: `« ser ${adj} » veut dire « ${withSer} ». Ce n’est pas la même chose.`,
+          why: t('explain.notSameThing', { a: 'ser', adj, meaning: withSer }),
         },
       ]),
-      explain: `ser ${adj} = ${withSer} · estar ${adj} = ${withEstar}.`,
+      explain: t('explain.serEstar', { adj, ser: tc(withSer), estar: tc(withEstar) }),
       reviewLabel: `estar ${adj}`,
       reviewLang: LANG,
     },
@@ -449,10 +450,10 @@ function conjugationQuestions() {
         ).map((form) => ({
           text: form,
           lang: LANG,
-          why: `« ${form} » est la forme de « ${PRONOUNS[CONJUGATION[verb].indexOf(form)]} ».`,
+          why: t('explain.formOf', { a: form, b: PRONOUNS[CONJUGATION[verb].indexOf(form)] }),
         })),
       ]),
-      explain: `${pronoun} ${CONJUGATION[verb][i]}.`,
+      explain: t('explain.conjugated', { pronoun, form: CONJUGATION[verb][i] }),
       reviewLabel: `${pronoun} ${CONJUGATION[verb][i]}`,
       reviewLang: LANG,
     }))
@@ -478,7 +479,7 @@ function gapQuestions() {
         { text: swapped, why },
       ],
       hint: why,
-      explain: `${before}${answer}${after} — ${why}`,
+      explain: t('explain.gap', { sentence: `${before}${answer}${after}`, why }),
       reviewLabel: `${before}${answer}${after}`,
       reviewLang: LANG,
     };

@@ -22,6 +22,7 @@
  */
 
 import { shuffle, sample, sampleBalanced } from '../../engine/random.js';
+import { t, tc } from '../../i18n.js';
 
 const LANG = 'en';
 
@@ -499,7 +500,7 @@ function minimalPairListening() {
         { text: `${heard} — ${heardGloss}`, lang: LANG, correct: true },
         { text: `${other} — ${otherGloss}`, lang: LANG, why },
       ]),
-      explain: `${heard} = ${heardGloss}. ${why}`,
+      explain: t('explain.heardIs', { heard, meaning: tc(heardGloss), why: tc(why) }),
       reviewLabel: `${heard} / ${other}`,
       reviewLang: LANG,
     }))
@@ -516,9 +517,9 @@ function minimalPairMeaning() {
     audio: { text: a, lang: LANG },
     options: shuffle([
       { text: a, lang: LANG, correct: true },
-      { text: b, lang: LANG, why: `« ${b} » veut dire « ${glossB} ». ${why}` },
+      { text: b, lang: LANG, why: t('explain.otherMeansWhy', { other: b, meaning: tc(glossB), why: tc(why) }) },
     ]),
-    explain: `${a} = ${glossA} · ${b} = ${glossB}. ${why}`,
+    explain: t('explain.pairIs', { a, glossA: tc(glossA), b, glossB: tc(glossB), why: tc(why) }),
     reviewLabel: `${a} / ${b}`,
     reviewLang: LANG,
   }));
@@ -542,8 +543,8 @@ function thSorting() {
         cat: family,
         why:
           family === 'sonore'
-            ? `Dans « ${word} », la gorge vibre — comme dans this, that, mother.`
-            : `Dans « ${word} », c’est un simple souffle — comme dans think, three, month.`,
+            ? t('explain.thVoiced', { word })
+            : t('explain.thVoiceless', { word }),
       })
     ),
     explain:
@@ -566,7 +567,7 @@ function edSorting() {
         lang: LANG,
         gloss,
         cat: sound,
-        why: `${ED_WHY[sound]} (${verb} → ${past})`,
+        why: t('explain.edSound', { why: tc(ED_WHY[sound]), verb, past }),
       })
     ),
     explain: 'La règle est mécanique : elle dépend uniquement du son qui précède le -ed.',
@@ -591,7 +592,7 @@ function edQuestions() {
         why: ED_WHY[sound],
       },
     ]),
-    explain: `${past} : ${ED_WHY[sound]}`,
+    explain: t('explain.edIs', { past, why: tc(ED_WHY[sound]) }),
     reviewLabel: past,
     reviewLang: LANG,
   }));
@@ -609,10 +610,10 @@ function stressQuestions() {
         { text: 'Sur la première syllabe', correct: true },
         {
           text: 'Sur la seconde syllabe',
-          why: `Accentué sur la seconde, « ${word} » devient le verbe : ${verbGloss}.`,
+          why: t('explain.stressSecond', { word, meaning: tc(verbGloss) }),
         },
       ]),
-      explain: `Le nom accentue la première syllabe ; le verbe (${verbGloss}) accentue la seconde.`,
+      explain: t('explain.nounFirstVerbSecond', { meaning: tc(verbGloss) }),
       reviewLabel: word,
       reviewLang: LANG,
     },
@@ -625,10 +626,10 @@ function stressQuestions() {
         { text: 'Sur la seconde syllabe', correct: true },
         {
           text: 'Sur la première syllabe',
-          why: `Accentué sur la première, « ${word} » devient le nom : ${nounGloss}.`,
+          why: t('explain.stressFirst', { word, meaning: tc(nounGloss) }),
         },
       ]),
-      explain: `Le verbe accentue la seconde syllabe ; le nom (${nounGloss}) accentue la première.`,
+      explain: t('explain.verbSecondNounFirst', { meaning: tc(nounGloss) }),
       reviewLabel: `to ${word}`,
       reviewLang: LANG,
     },
@@ -651,10 +652,10 @@ function silentQuestions() {
         2
       ).map((letter) => ({
         text: letter,
-        why: `Le « ${letter} » s’entend bien. C’est le « ${silent} » qui est muet.`,
+        why: t('explain.letterHeard', { letter, silent }),
       })),
     ]),
-    explain: `${word} : le « ${silent} » ne se prononce pas.`,
+    explain: t('explain.silentLetter', { word, silent }),
     reviewLabel: word,
     reviewLang: LANG,
   }));
@@ -676,10 +677,10 @@ function oughQuestions() {
       ).map(([other, otherGloss, otherRhyme]) => ({
         text: `${other} — ${otherGloss}`,
         lang: LANG,
-        why: `« ${other} » ${otherRhyme}.`,
+        why: t('explain.rhymes', { word: other, rhyme: tc(otherRhyme) }),
       })),
     ]),
-    explain: `${word} ${rhyme}. Même orthographe, sons différents : il faut les apprendre un par un.`,
+    explain: t('explain.oughLearn', { word, rhyme: tc(rhyme) }),
     reviewLabel: word,
     reviewLang: LANG,
   }));

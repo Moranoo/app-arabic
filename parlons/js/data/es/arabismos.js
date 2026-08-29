@@ -23,7 +23,7 @@
  */
 
 import { shuffle, sample } from '../../engine/random.js';
-import { t } from '../../i18n.js';
+import { t, tc } from '../../i18n.js';
 
 const LANG = 'es';
 
@@ -310,7 +310,12 @@ function originQuestions() {
         why: t('explain.isSaid', { a: other.fr, b: other.es }),
       })),
     ]),
-    explain: `${word.es} ← ${word.ar} (${word.translit}) — ${word.fr}.`,
+    explain: t('explain.fromArabic', {
+      word: word.es,
+      arabic: word.ar,
+      translit: word.translit,
+      meaning: tc(word.fr),
+    }),
     reviewLabel: word.es,
     reviewLang: LANG,
   }));
@@ -334,7 +339,12 @@ function meaningQuestions() {
         why: t('explain.isSaid', { a: other.fr, b: other.es }),
       })),
     ]),
-    explain: `${word.es} = ${word.fr}, de ${word.ar} (${word.translit}).`,
+    explain: t('explain.equalsFrom', {
+      word: word.es,
+      meaning: tc(word.fr),
+      arabic: word.ar,
+      translit: word.translit,
+    }),
     reviewLabel: word.es,
     reviewLang: LANG,
   }));
@@ -352,9 +362,9 @@ function matchQuestions() {
         pairs: sample(list, Math.min(5, list.length)).map((word) => ({
           a: { text: word.ar },
           b: { text: word.es, lang: LANG },
-          why: `${word.ar} a donné « ${word.es} » — ${word.fr}.`,
+          why: t('explain.gaveWord', { arabic: word.ar, word: word.es, meaning: tc(word.fr) }),
         })),
-        explain: `${FIELD_LABELS[field]} : un domaine où les emprunts se concentrent.`,
+        explain: t('explain.fieldConcentration', { field: tc(FIELD_LABELS[field]) }),
         reviewLabel: FIELD_LABELS[field],
       };
     })
@@ -378,7 +388,7 @@ function originSorting() {
         lang: LANG,
         gloss: word.fr,
         cat: 'ar',
-        why: `« ${word.es} » vient de ${word.ar} (${word.translit}).`,
+        why: t('explain.comesFrom', { word: word.es, arabic: word.ar, translit: word.translit }),
       })),
       ...sample(LATIN_TRAPS, 4).map(([es, fr, origin]) => ({
         id: `lt-${es}`,
@@ -386,7 +396,7 @@ function originSorting() {
         lang: LANG,
         gloss: fr,
         cat: 'la',
-        why: `Piège : « ${es} » ressemble à un mot en al-, mais il vient ${origin}.`,
+        why: t('explain.alTrap', { word: es, origin: tc(origin) }),
       })),
     ]),
     explain:
@@ -414,7 +424,11 @@ function fieldSorting() {
           lang: LANG,
           gloss: word.fr,
           cat: field,
-          why: `« ${word.es} » (${word.fr}) relève de « ${FIELD_LABELS[field].toLowerCase()} ».`,
+          why: t('explain.belongsTo', {
+            word: word.es,
+            meaning: tc(word.fr),
+            field: tc(FIELD_LABELS[field]).toLowerCase(),
+          }),
         }))
       ),
       explain:
@@ -461,7 +475,7 @@ function gapQuestions() {
     translation,
     options: shuffle([{ text: answer }, { text: wrong, why }]),
     hint: why,
-    explain: `${before}${answer}${after} — ${why}`,
+    explain: t('explain.gap', { sentence: `${before}${answer}${after}`, why: tc(why) }),
     reviewLabel: answer,
     reviewLang: LANG,
   }));

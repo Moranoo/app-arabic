@@ -9,6 +9,7 @@
  */
 
 import { shuffle, sample } from '../../engine/random.js';
+import { t, tc } from '../../i18n.js';
 
 const LANG = 'es';
 
@@ -286,7 +287,7 @@ function responseQuestions() {
         { text: right, lang: LANG, correct: true },
         { text: wrong, lang: LANG, why },
       ]),
-      explain: `« ${heard} » → « ${right} »`,
+      explain: t('explain.reply', { a: heard, b: right }),
       reviewLabel: heard,
       reviewLang: LANG,
     }))
@@ -311,10 +312,10 @@ function listeningQuestions() {
         3
       ).map((other) => ({
         text: other.fr,
-        why: `« ${other.fr} » se dit « ${other.es} ».`,
+        why: t('explain.isSaid', { a: tc(other.fr), b: other.es }),
       })),
     ]),
-    explain: `« ${entry.es} » — ${entry.fr}`,
+    explain: t('explain.dash', { a: entry.es, b: tc(entry.fr) }),
     reviewLabel: entry.es,
     reviewLang: LANG,
   }));
@@ -329,7 +330,7 @@ function matchQuestions() {
       a: { text: fr },
       b: { text: es, lang: LANG },
     })),
-    explain: `Les phrases clés de la situation « ${scene.title.toLowerCase()} ».`,
+    explain: t('explain.keyPhrases', { a: tc(scene.title).toLowerCase() }),
     reviewLabel: scene.title,
   }));
 }
@@ -372,7 +373,7 @@ function gapQuestions() {
       lang: LANG,
       translation,
       options: shuffle([{ text: answer }, { text: wrong, why }]),
-      explain: `${before}${answer}${after} — ${why}`,
+      explain: t('explain.gap', { sentence: `${before}${answer}${after}`, why: tc(why) }),
       reviewLabel: `${before}${answer}${after}`,
       reviewLang: LANG,
     };
@@ -420,7 +421,7 @@ function sceneSorting() {
           lang: LANG,
           gloss: fr,
           cat: scene.id,
-          why: `« ${fr} » — on dit ça dans la situation « ${scene.title.toLowerCase()} ».`,
+          why: t('explain.situation', { a: tc(fr), b: tc(scene.title).toLowerCase() }),
         }))
       ),
       explain: 'Ranger une phrase par situation, c’est ce qui permet de la retrouver à temps.',

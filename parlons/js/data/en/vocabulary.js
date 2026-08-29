@@ -14,7 +14,7 @@
 
 import { shuffle, sample } from '../../engine/random.js';
 import { pickDistractors } from '../../engine/distractors.js';
-import { t } from '../../i18n.js';
+import { t, tc } from '../../i18n.js';
 
 const LANG = 'en';
 
@@ -687,7 +687,7 @@ function gapQuestions() {
     lang: LANG,
     translation,
     options: options.map((text) => ({ text })),
-    explain: `« ${before}${answer}${after} » — ${translation}`,
+    explain: t('explain.dash', { a: `${before}${answer}${after}`, b: tc(translation) }),
     reviewLabel: answer,
     reviewLang: LANG,
   }));

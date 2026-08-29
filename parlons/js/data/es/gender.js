@@ -9,6 +9,7 @@
  */
 
 import { shuffle, sample, sampleBalanced } from '../../engine/random.js';
+import { t } from '../../i18n.js';
 
 const LANG = 'es';
 
@@ -411,7 +412,7 @@ function articleQuestions() {
           why: 'Celle-ci est au pluriel ; la question porte sur le singulier.',
         },
       ]),
-      explain: `${right} ${noun.es} — ${noun.fr}.`,
+      explain: t('explain.genderIs', { article: right, word: noun.es, meaning: noun.fr }),
       reviewLabel: `${right} ${noun.es}`,
       reviewLang: LANG,
     };
@@ -432,10 +433,10 @@ function mismatchQuestions() {
         {
           text: `${article(noun) === 'el' ? 'la' : 'el'} ${noun.es}`,
           lang: LANG,
-          why: `C’est le genre français qui parle ici. ${noun.note}`,
+          why: t('explain.frenchGender', { note: noun.note }),
         },
       ]),
-      explain: `${article(noun)} ${noun.es}. ${noun.note}`,
+      explain: t('explain.withNote', { a: article(noun), b: noun.es, note: noun.note }),
       reviewLabel: `${article(noun)} ${noun.es}`,
       reviewLang: LANG,
     }));
@@ -460,16 +461,16 @@ function pluralQuestions() {
           {
             text: `${article(noun, { plural: true })} ${noun.es}s`,
             lang: LANG,
-            why: `Après une consonne, le pluriel est en -es : ${pluralOf(noun.es)}.`,
+            why: t('explain.pluralInEs', { plural: pluralOf(noun.es) }),
           },
           {
             text: `${noun.gender === 'm' ? 'las' : 'los'} ${pluralOf(noun.es)}`,
             lang: LANG,
-            why: `L’article doit rester ${noun.gender === 'm' ? 'masculin' : 'féminin'} au pluriel.`,
+            why: t('explain.articleStays', { gender: t(noun.gender === 'm' ? 'explain.masc' : 'explain.fem') }),
           },
         ].filter((option, index, all) => all.findIndex((o) => o.text === option.text) === index)
       ),
-      explain: `${singular} → ${plural}.`,
+      explain: t('explain.becomes', { a: singular, b: plural }),
       reviewLabel: plural,
       reviewLang: LANG,
     };
@@ -487,7 +488,7 @@ function gapQuestions() {
     lang: LANG,
     translation,
     options: options.map((text) => ({ text })),
-    explain: `${before}${answer}${after} — ${translation}`,
+    explain: t('explain.gap', { sentence: `${before}${answer}${after}`, why: translation }),
     reviewLabel: answer,
     reviewLang: LANG,
   }));

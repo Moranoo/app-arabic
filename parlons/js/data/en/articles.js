@@ -12,6 +12,7 @@
  */
 
 import { shuffle, sample, sampleBalanced } from '../../engine/random.js';
+import { t, tc } from '../../i18n.js';
 
 const LANG = 'en';
 
@@ -316,7 +317,10 @@ function articleChoice() {
         { text: shown, correct: true },
         { text: wrongShown, why },
       ]),
-      explain: `${phrase.replace('___', shown === '—' ? '' : shown).replace('  ', ' ')} — ${why}`,
+      explain: t('explain.gap', {
+        sentence: phrase.replace('___', shown === '—' ? '' : shown).replace('  ', ' '),
+        why: tc(why),
+      }),
       reviewLabel: phrase,
       reviewLang: LANG,
     };
@@ -339,7 +343,7 @@ function soundQuestions() {
         why,
       },
     ]),
-    explain: `${article} ${word} — ${why}`,
+    explain: t('explain.dash', { a: `${article} ${word}`, b: why }),
     reviewLabel: `${article} ${word}`,
     reviewLang: LANG,
   }));
@@ -388,7 +392,7 @@ function gapQuestions() {
     translation,
     options: shuffle([{ text: answer }, { text: wrong, why }]),
     hint: why,
-    explain: `${before}${answer}${after} — ${why}`,
+    explain: t('explain.gap', { sentence: `${before}${answer}${after}`, why }),
     reviewLabel: `${before}${answer}${after}`,
     reviewLang: LANG,
   }));
