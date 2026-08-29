@@ -40,16 +40,9 @@ Les chemins de cette application sont tous relatifs (`css/…`, `js/app.js`,
 `sw.js` avec `scope: './'`), c'est ce qui la rend déployable en sous-dossier.
 Ne les rendez pas absolus.
 
-Dernière mise à jour : 18/08/2026, fin de la conversion des gabarits (M3d).
+Dernière mise à jour : 30/08/2026, M3d publié en v12.
 
-## ⚠️ À faire en tout premier en reprenant : commiter et publier
-
-Le travail décrit en « M3d — fait » est **dans le disque, pas dans Git**. Dix-sept
-fichiers de données et les deux fichiers de langue sont modifiés et non commités
-(`git status` le montre depuis `app-arabic/`). La dernière version en ligne est
-**v10**, qui ne contient pas ces changements.
-
-Séquence :
+## Publier
 
 ```sh
 cd <depot>/app-arabic
@@ -62,6 +55,16 @@ git push
 
 Ne pas bumper `CACHE_VERSION` à la main : le hook s'en charge, et un double bump
 est justement ce que sa garde anti-double-bump empêche.
+
+## ⚠️ Le harnais navigateur ne rend plus de rapport
+
+`tools/serve.mjs` injecte bien `<script src="__driver.js">` dans `/__test.html`
+— un `curl` le montre — mais la page que Chrome headless rend n'en contient pas
+la balise, donc aucun rapport n'est produit et le parcours complet n'est plus
+vérifié. Reproduit sur un port neuf et sur un profil Chrome neuf ; ce n'est
+donc ni un service worker en cache ni un profil sale. Non élucidé, à reprendre
+avec l'étape 5. Les deux vérifications Node (`check.mjs`, `check-data.mjs`)
+sont intactes.
 
 ## État
 
@@ -85,8 +88,8 @@ Les 7 moteurs sont livrés et testés : `qcm`, `flashcard`, `listen`
 
 ## Par quoi reprendre, dans l'ordre
 
-1. **Commiter et publier** ce qui est sur le disque (voir tout en haut). Rien
-   d'autre ne devrait passer avant : le travail n'existe nulle part ailleurs.
+1. **Le harnais navigateur** (voir plus haut) : tant qu'il ne rend pas de
+   rapport, plus rien n'est vérifié de bout en bout.
 2. **M3e** — remplir `ar-content.js` avec les ~290 traductions de phrases. Pur
    volume, aucun fichier de données à toucher.
 3. **M2c** — le 18ᵉ niveau, *EN · Pièges de l'arabe vers l'anglais*.
