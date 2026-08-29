@@ -21,6 +21,8 @@ export const strings = {
   'nav.news': 'الجديد',
   'nav.back': 'رجوع',
   'nav.allLevels': 'كل المستويات',
+  'nav.arabic': 'تعلّم العربية',
+  'nav.arabicAria': 'تعلّم العربية — العودة إلى التطبيق الآخر',
   'nav.loading': 'جارٍ التحميل…',
 
   'welcome.title': 'أهلاً بك',

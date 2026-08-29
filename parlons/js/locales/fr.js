@@ -18,6 +18,8 @@ export const strings = {
   'nav.news': 'Nouveautés',
   'nav.back': 'Retour',
   'nav.allLevels': 'Tous les niveaux',
+  'nav.arabic': 'Apprendre l’arabe',
+  'nav.arabicAria': 'Apprendre l’arabe — retour à l’autre application',
   'nav.loading': 'Chargement…',
 
   'welcome.title': 'Bienvenue',
