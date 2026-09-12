@@ -15,6 +15,7 @@ import { renderPrayerLevel } from './modules/prayer.js';
 import { renderHistoryQuizLevel } from './modules/history-quiz.js';
 import { renderConjugationLevel } from './modules/conjugation.js';
 import { renderDictionaryPage } from './modules/dictionary.js';
+import { renderPrayerTimesScreen } from './modules/prayer-times.js';
 import { renderProfilePicker } from './modules/profile-picker.js';
 import { renderKidsHome } from './modules/kids-home.js';
 import { renderKidsGarden, renderKidsLetterView } from './modules/kids-alphabet.js';
@@ -58,6 +59,9 @@ router
   })
   .add('/dictionary', () => {
     renderDictionaryPage(app, router);
+  })
+  .add('/prayer-times', () => {
+    renderPrayerTimesScreen(app);
   })
   .add('/kids', () => {
     renderKidsHome(app, router);

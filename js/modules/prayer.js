@@ -167,7 +167,12 @@ function renderLesson(container, level) {
       el('div', { className: 'section' },
         el('p', { style: { color: 'var(--color-text-light)', textAlign: 'center', marginBottom: 'var(--space-lg)' } },
           "Apprenez les paroles prononcées pendant la prière, des sourates du Coran et des invocations (Du'a) essentielles."
-        )
+        ),
+        el('button', {
+          className: 'btn btn--outline btn--large',
+          style: { width: '100%' },
+          onClick: () => { window.location.hash = '#/prayer-times'; }
+        }, '🕌 Voir les horaires de prière')
       ),
 
       el('h2', { style: { marginBottom: 'var(--space-md)' } }, 'Dans la Prière (Salat)'),

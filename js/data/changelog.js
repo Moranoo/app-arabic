@@ -3,6 +3,14 @@
 
 export const CHANGELOG = [
   {
+    version: '1.7',
+    date: '2026-09-12',
+    changes: [
+      'Nouveau : les horaires de prière (Fajr, Dhuhr, Asr, Maghrib, Isha) selon votre position, accessibles depuis « Prière & Invocations ». Calculés directement sur votre appareil, sans connexion, méthode Ligue Islamique Mondiale.',
+      'Sur mobile, l\'application propose maintenant de s\'installer sur l\'écran d\'accueil dès la page d\'accueil, avec les instructions adaptées à votre téléphone.'
+    ]
+  },
+  {
     version: '1.6',
     date: '2026-09-12',
     changes: [
