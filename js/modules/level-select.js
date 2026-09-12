@@ -4,6 +4,7 @@ import { toggleTheme, isDark } from '../theme.js';
 import { getLevelProgress } from '../progress.js';
 import { CHANGELOG, CURRENT_VERSION, CURRENT_VERSION_DATE } from '../data/changelog.js';
 import { clearProfile } from '../profile.js';
+import { renderInstallCard } from './install-card.js';
 
 const SEEN_VERSION_KEY = 'changelog-seen-version';
 const MONTHS_FR = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
@@ -233,7 +234,7 @@ function renderMentionsLegales() {
 
 export function renderLevelSelect(container, levels, router) {
   const stages = CURRICULUM.stages || [];
-  const contentChildren = [];
+  const contentChildren = [renderInstallCard()];
 
   stages.forEach(stage => {
     const stageLevels = levels.filter(l => l.stage === stage.id);

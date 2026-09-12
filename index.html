@@ -53,6 +53,18 @@
       if (p) document.documentElement.setAttribute('data-profile', p);
     })();
   </script>
+
+  <!--
+    Capture l'invite d'installation Chrome/Android le plus tôt possible : le
+    navigateur peut la déclencher avant que le module app.js n'ait fini de
+    charger, et un événement manqué ne se represente pas de lui-même.
+  -->
+  <script>
+    window.addEventListener('beforeinstallprompt', function(e) {
+      e.preventDefault();
+      window.__installPromptEvent = e;
+    });
+  </script>
 </head>
 <body>
   <div id="app"></div>

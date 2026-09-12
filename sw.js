@@ -4,7 +4,7 @@
 // client drop its old caches and re-fetch everything (see the activate handler).
 // Run `node bump.mjs` before each deploy rather than editing it by hand — the
 // imports carry no `?v=` query, so forgetting this line ships stale JS.
-const CACHE_VERSION = 'v20';
+const CACHE_VERSION = 'v21';
 const CACHE_NAME = `arabic-app-${CACHE_VERSION}`;
 
 const APP_SHELL = [
