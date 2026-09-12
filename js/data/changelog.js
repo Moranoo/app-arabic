@@ -3,6 +3,17 @@
 
 export const CHANGELOG = [
   {
+    version: '1.6',
+    date: '2026-09-12',
+    changes: [
+      'Correction : dans « Les formes des lettres » et « Prière & Invocations », certains textes devenaient invisibles selon le thème clair/sombre choisi.',
+      'Le tableau de conjugaison des verbes est maintenant correctement mis en forme (police arabe, espacement des cellules).',
+      'Accessibilité : toute l\'application peut désormais se parcourir au clavier (cartes de niveaux, dictionnaire, exercices d\'association, retournement des cartes-mémoire...).',
+      'Coin des enfants : le tracé des lettres ne se déforme plus si l\'écran tourne pendant le dessin.',
+      'L\'application démarre normalement même quand le navigateur restreint le stockage local (navigation privée stricte).'
+    ]
+  },
+  {
     version: '1.5',
     date: '2026-07-19',
     changes: [
