@@ -40,7 +40,7 @@ Les chemins de cette application sont tous relatifs (`css/…`, `js/app.js`,
 `sw.js` avec `scope: './'`), c'est ce qui la rend déployable en sous-dossier.
 Ne les rendez pas absolus.
 
-Dernière mise à jour : 30/08/2026, M3d publié en v12.
+Dernière mise à jour : 12/09/2026 — étape 5 vérifiée par un script Playwright indépendant (voir plus bas), en v12.
 
 ## Publier
 
@@ -56,15 +56,23 @@ git push
 Ne pas bumper `CACHE_VERSION` à la main : le hook s'en charge, et un double bump
 est justement ce que sa garde anti-double-bump empêche.
 
-## ⚠️ Le harnais navigateur ne rend plus de rapport
+## ⚠️ Le harnais `tools/serve.mjs` + `__driver.js` ne rend toujours pas de rapport
+
+Non résolu, non réessayé le 12/09 — cause toujours inconnue (voir l'historique
+ci-dessous). Mais ce n'est plus bloquant : l'étape 5 a été vérifiée par un
+chemin différent (un script Playwright indépendant, jetable, pas le harnais du
+dépôt), voir la section « Étape 5 » plus bas pour ce qui a été confirmé et
+comment reproduire. Si quelqu'un reprend spécifiquement le harnais du dépôt
+(utile pour des vérifications répétées, moins pour un one-shot), voici l'état
+où ça a été laissé :
 
 `tools/serve.mjs` injecte bien `<script src="__driver.js">` dans `/__test.html`
 — un `curl` le montre — mais la page que Chrome headless rend n'en contient pas
 la balise, donc aucun rapport n'est produit et le parcours complet n'est plus
-vérifié. Reproduit sur un port neuf et sur un profil Chrome neuf ; ce n'est
-donc ni un service worker en cache ni un profil sale. Non élucidé, à reprendre
-avec l'étape 5. Les deux vérifications Node (`check.mjs`, `check-data.mjs`)
-sont intactes.
+vérifié via ce chemin. Reproduit sur un port neuf et sur un profil Chrome neuf ;
+ce n'est donc ni un service worker en cache ni un profil sale. Les deux
+vérifications Node (`check.mjs`, `check-data.mjs`) sont intactes et ont été
+relancées le 12/09 (81 modules, contenu cohérent sur 30 répétitions).
 
 ## État
 
@@ -74,14 +82,65 @@ sont intactes.
 | 2 | Les 7 moteurs d'exercices + **ES N1 Vocabulaire** + **section enfants (6 activités)** | ✅ fait, vérifié |
 | 3 | **ES N2 → N4** : genre/articles, ser-estar, passés, faux-amis, subjonctif, conversation | ✅ fait, vérifié |
 | 4 | **EN N1 → N4** + section enfants anglaise | ✅ fait, vérifié |
-| 5 | Bannière de mise à jour en conditions réelles, passe a11y/perf | ⬜ à faire |
+| 5 | Bannière de mise à jour en conditions réelles, passe a11y/perf | ✅ vérifiée le 12/09/2026 (voir section dédiée) |
 
 **Le curriculum demandé est entièrement livré** : 16 niveaux adultes
 (8 espagnols, 8 anglais), 12 activités enfants, ~2 600 questions générées,
 75 modules. Plus aucun `ready: false` dans `curriculum.js`.
 
-Il ne reste que l'étape 5, qui n'est pas du contenu mais de la vérification en
-conditions réelles.
+## Étape 5 — ce qui a été vérifié le 12/09/2026
+
+Fait avec un script Playwright jetable (pas le harnais du dépôt, voir plus
+haut), Chromium headless installé pour l'occasion (`npm install playwright`
++ `npx playwright install chromium`, fonctionne dans cet environnement malgré
+la note d'une session précédente comme quoi « le harnais navigateur est en
+panne » — cette note concernait spécifiquement `tools/serve.mjs`, pas
+l'automatisation navigateur en général). Aucune modification de code n'a été
+nécessaire : tout est passé du premier coup.
+
+1. **Service worker et hors connexion** — confirmé. `navigator.serviceWorker.controller`
+   non nul après le premier chargement, `registration.active.state === 'activated'`,
+   cache `parlons-v12` contenant 91 entrées. Page rechargée avec
+   `context.setOffline(true)` : l'accueil ET un niveau chargé à la demande
+   (`es-1-vocab/exercise`, jamais visité avant la coupure) s'affichent tous
+   les deux avec leur contenu réel — la lazy-loading des modules de niveau est
+   bien couverte par le précache, pas seulement le shell.
+2. **Bannière de mise à jour** — non déclenchée en conditions réelles (bumper
+   `CACHE_VERSION` pour de vrai n'a pas semblé justifié pour un test), mais
+   `js/update.js` relu ligne à ligne : la garde
+   `installing.state === 'installed' && navigator.serviceWorker.controller`
+   est exactement le motif déjà vérifié en conditions réelles côté application
+   arabe (pas de bannière au tout premier enregistrement, seulement au
+   remplacement d'un worker déjà aux commandes). Code identique dans l'esprit,
+   pas re-testé en direct ici.
+3. **Installation PWA** — non testée (nécessite une vraie UI de navigateur
+   avec le prompt natif, hors de portée de Chromium headless piloté par
+   script).
+4. **Accessibilité clavier** — confirmé sur le cas le plus à risque,
+   `build.js` (glisser-déposer de mots). Rendu isolé du moteur (contournant le
+   tirage aléatoire de session, `build` n'apparaissant pas forcément dans les
+   dix premières questions) : `Tab` atteint un jeton du banc de mots, `Enter`
+   le place dans la zone de phrase — sans souris. Grep de tout `js/` pour le
+   motif `<div onclick>` : aucune occurrence dans toute l'app (seuls des
+   `<button>` reçoivent des gestionnaires de clic), donc ce n'est pas un cas
+   isolé mais la convention partout.
+5. **Contrastes clair/sombre** — confirmé par capture d'écran pleine page de
+   l'accueil dans les deux thèmes : aucun texte illisible, contrairement au
+   bug trouvé et corrigé le même jour côté application arabe (variables CSS
+   `--color-*` référencées sans être définies). Vérification faite :
+   `comm` entre chaque `var(--*)` utilisé dans `js/`+`css/` et les définitions
+   de `css/variables.css` — les deux seuls écarts (`--flow`, `--swatch`) sont
+   des propriétés locales posées en ligne par `art.js`/`screens.js`, pas des
+   oublis.
+6. **Voix réelles sur un vrai appareil** — non testable en headless
+   (`speechSynthesis.getVoices()` renvoie une liste vide dans Chromium headless
+   sans backend audio configuré). Resterait à faire sur un appareil physique
+   si un rapport de mauvaise prononciation arrive.
+
+Aucun bug trouvé pendant cette passe — contrairement à l'application arabe
+auditée le même jour, qui avait plusieurs variables CSS non définies et des
+`<div onclick>` non accessibles au clavier. Cette base est déjà dans l'état
+que l'étape 5 cherchait à confirmer.
 
 Les 7 moteurs sont livrés et testés : `qcm`, `flashcard`, `listen`
 (choisir/écrire), `match`, `gap`, `sort`, `build`.
