@@ -36,7 +36,7 @@ function renderLesson(container, level) {
     el('tbody', {},
       ...LETTERS.map(letter => {
         const isNonConnecting = NON_CONNECTING.includes(letter.id);
-        return el('tr', { style: isNonConnecting ? { background: '#FFF8E1' } : {} },
+        return el('tr', { className: isNonConnecting ? 'forms-table__row--highlight' : '' },
           el('td', {}, letter.name),
           el('td', {}, letter.forms.isolated),
           el('td', {}, letter.forms.initial),

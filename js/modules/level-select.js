@@ -82,8 +82,24 @@ function renderChangelogModal() {
   return overlay;
 }
 
+function getSeenVersion() {
+  try {
+    return localStorage.getItem(SEEN_VERSION_KEY);
+  } catch {
+    return CURRENT_VERSION; // Storage blocked — don't show a permanent false "unseen update" dot.
+  }
+}
+
+function markVersionSeen() {
+  try {
+    localStorage.setItem(SEEN_VERSION_KEY, CURRENT_VERSION);
+  } catch {
+    // Storage blocked — the "new" dot will just reappear next visit.
+  }
+}
+
 function renderChangelogButton() {
-  const hasUnseenUpdate = localStorage.getItem(SEEN_VERSION_KEY) !== CURRENT_VERSION;
+  const hasUnseenUpdate = getSeenVersion() !== CURRENT_VERSION;
 
   const dot = hasUnseenUpdate
     ? el('span', {
@@ -103,7 +119,7 @@ function renderChangelogButton() {
   }, dot);
 
   btn.addEventListener('click', () => {
-    localStorage.setItem(SEEN_VERSION_KEY, CURRENT_VERSION);
+    markVersionSeen();
     if (dot) dot.remove();
     document.body.appendChild(renderChangelogModal());
   });
@@ -232,9 +248,10 @@ export function renderLevelSelect(container, levels, router) {
 
       const levelCards = stageLevels.map((level) => {
         const starsBadge = renderStarsBadge(level.id);
-        return el('div', {
+        return el('button', {
           className: 'card card--interactive level-card',
-          style: { '--level-color': level.color, '--level-color-light': level.color + '18' },
+          type: 'button',
+          style: { '--level-color': level.color, '--level-color-light': level.color + '18', textAlign: 'inherit' },
           onClick: () => router.navigate(`/level/${level.id}`)
         },
           el('div', { className: 'level-card__icon' }, level.emoji),
@@ -280,7 +297,7 @@ export function renderLevelSelect(container, levels, router) {
           padding: '0'
         },
         onClick: () => {
-          localStorage.setItem(SEEN_VERSION_KEY, CURRENT_VERSION);
+          markVersionSeen();
           document.body.appendChild(renderChangelogModal());
         }
       }, 'Nouveautés'),

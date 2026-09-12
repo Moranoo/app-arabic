@@ -29,8 +29,22 @@ function buildVerbTable(verb) {
     return el('tr', {},
       el('td', { className: 'arabic', style: { fontWeight: '600' } }, pronoun.ar),
       el('td', { style: { fontSize: 'var(--font-size-xs)', color: 'var(--color-text-light)' } }, pronoun.fr),
-      el('td', { className: 'arabic', onClick: () => playArabicSound(verb.madi[key]), style: { cursor: 'pointer' } }, verb.madi[key]),
-      el('td', { className: 'arabic', onClick: () => playArabicSound(verb.mudari[key]), style: { cursor: 'pointer' } }, verb.mudari[key]),
+      el('td', { className: 'arabic' },
+        el('button', {
+          className: 'conjugation-table__cell',
+          type: 'button',
+          'aria-label': `Écouter "${verb.madi[key]}"`,
+          onClick: () => playArabicSound(verb.madi[key])
+        }, verb.madi[key])
+      ),
+      el('td', { className: 'arabic' },
+        el('button', {
+          className: 'conjugation-table__cell',
+          type: 'button',
+          'aria-label': `Écouter "${verb.mudari[key]}"`,
+          onClick: () => playArabicSound(verb.mudari[key])
+        }, verb.mudari[key])
+      ),
       el('td', { className: 'arabic' }, amrValue || '—')
     );
   });
@@ -47,7 +61,7 @@ function buildVerbTable(verb) {
     );
   }
 
-  return el('table', { className: 'conjugation-table', style: { width: '100%', borderCollapse: 'collapse', fontSize: 'var(--font-size-sm)' } },
+  return el('table', { className: 'conjugation-table', style: { width: '100%', fontSize: 'var(--font-size-sm)' } },
     el('thead', {},
       el('tr', {},
         el('th', {}, ''), el('th', {}, ''),
@@ -63,8 +77,10 @@ function buildVerbCard(verb) {
   const table = buildVerbTable(verb);
   table.style.display = 'none';
 
-  const header = el('div', {
-    style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', cursor: 'pointer' }
+  const header = el('button', {
+    type: 'button',
+    'aria-expanded': 'false',
+    style: { display: 'flex', width: '100%', textAlign: 'inherit', justifyContent: 'space-between', alignItems: 'center', cursor: 'pointer' }
   },
     el('div', {},
       el('div', { className: 'arabic', style: { fontSize: 'var(--arabic-exercise-size)', lineHeight: '1.8' } }, verb.madi.huwa),
@@ -76,6 +92,7 @@ function buildVerbCard(verb) {
   header.addEventListener('click', () => {
     expanded = !expanded;
     table.style.display = expanded ? 'table' : 'none';
+    header.setAttribute('aria-expanded', String(expanded));
   });
 
   const noteEl = verb.note
@@ -85,7 +102,13 @@ function buildVerbCard(verb) {
   const exampleEl = el('div', {
     style: { marginTop: 'var(--space-sm)', padding: 'var(--space-sm)', background: 'var(--color-bg-elevated, var(--color-bg))', borderRadius: 'var(--radius-sm, 4px)' }
   },
-    el('div', { className: 'arabic', style: { fontSize: 'var(--font-size-md)', lineHeight: '1.8', textAlign: 'center' }, onClick: () => playArabicSound(verb.example.text) }, verb.example.text),
+    el('button', {
+      className: 'arabic',
+      type: 'button',
+      'aria-label': `Écouter "${verb.example.text}"`,
+      style: { display: 'block', width: '100%', fontSize: 'var(--font-size-md)', lineHeight: '1.8', textAlign: 'center', cursor: 'pointer' },
+      onClick: () => playArabicSound(verb.example.text)
+    }, verb.example.text),
     el('div', { style: { fontSize: 'var(--font-size-xs)', color: 'var(--color-text-light)', textAlign: 'center', marginTop: '4px' } }, verb.example.meaning)
   );
 
@@ -103,8 +126,10 @@ function buildVerbFormsSection() {
       ),
       el('div', { style: { fontSize: 'var(--font-size-xs)', color: 'var(--color-text-light)', marginBottom: 'var(--space-xs)' } }, vf.pattern),
       el('p', { style: { fontSize: 'var(--font-size-sm)', marginBottom: 'var(--space-sm)' } }, vf.meaning),
-      el('div', {
-        style: { display: 'flex', alignItems: 'center', gap: 'var(--space-sm)', padding: 'var(--space-xs) var(--space-sm)', background: 'var(--color-bg-elevated, var(--color-bg))', borderRadius: 'var(--radius-sm, 4px)' },
+      el('button', {
+        type: 'button',
+        'aria-label': `Écouter "${vf.example.madi}"`,
+        style: { display: 'flex', width: '100%', textAlign: 'inherit', alignItems: 'center', gap: 'var(--space-sm)', padding: 'var(--space-xs) var(--space-sm)', background: 'var(--color-bg-elevated, var(--color-bg))', borderRadius: 'var(--radius-sm, 4px)', cursor: 'pointer' },
         onClick: () => playArabicSound(vf.example.madi)
       },
         el('span', { className: 'arabic', style: { fontSize: 'var(--font-size-md)' } }, `${vf.example.madi} / ${vf.example.mudari}`),
@@ -121,9 +146,11 @@ function buildVerbFormsSection() {
 
 function buildPhrasesSection() {
   const cards = USEFUL_PHRASES.map(p =>
-    el('div', {
+    el('button', {
       className: 'card',
-      style: { padding: 'var(--space-sm) var(--space-md)', marginBottom: 'var(--space-xs)', cursor: 'pointer', display: 'flex', justifyContent: 'space-between', alignItems: 'center' },
+      type: 'button',
+      'aria-label': `Écouter "${p.ar}"`,
+      style: { padding: 'var(--space-sm) var(--space-md)', marginBottom: 'var(--space-xs)', cursor: 'pointer', display: 'flex', width: '100%', textAlign: 'inherit', justifyContent: 'space-between', alignItems: 'center' },
       onClick: () => playArabicSound(p.ar)
     },
       el('span', { style: { fontSize: 'var(--font-size-sm)' } }, p.fr),

@@ -202,8 +202,10 @@ function renderLesson(container, level) {
             style: { display: 'flex', flexWrap: 'wrap', gap: 'var(--space-sm)', justifyContent: 'center' }
           },
             ...wordsByTheme[theme].map(w =>
-              el('div', {
+              el('button', {
                 className: 'card',
+                type: 'button',
+                'aria-label': `Écouter "${w.arabic}" et voir le détail`,
                 style: {
                   padding: 'var(--space-sm) var(--space-md)',
                   textAlign: 'center',

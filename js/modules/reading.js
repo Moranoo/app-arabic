@@ -33,8 +33,10 @@ function renderLesson(container, level) {
         el('h3', { className: 'section__title' }, 'Syllabes'),
         el('div', { style: { display: 'flex', flexWrap: 'wrap', gap: 'var(--space-sm)', justifyContent: 'center' } },
           ...syllableExamples.map(s =>
-            el('div', {
+            el('button', {
               className: 'card',
+              type: 'button',
+              'aria-label': `Écouter "${s.text}"`,
               style: { padding: 'var(--space-sm) var(--space-md)', textAlign: 'center', cursor: 'pointer' },
               onClick: () => playArabicSound(s.text)
             },
@@ -49,8 +51,10 @@ function renderLesson(container, level) {
         el('h3', { className: 'section__title' }, 'Mots'),
         el('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-sm)' } },
           ...wordExamples.map(w =>
-            el('div', {
+            el('button', {
               className: 'card',
+              type: 'button',
+              'aria-label': `Écouter "${w.text}"`,
               style: { padding: 'var(--space-md)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', cursor: 'pointer' },
               onClick: () => playArabicSound(w.text)
             },
@@ -68,8 +72,10 @@ function renderLesson(container, level) {
         el('h3', { className: 'section__title' }, 'Phrases'),
         el('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-sm)' } },
           ...pickRandom(SENTENCES, 4).map(s =>
-            el('div', {
+            el('button', {
               className: 'card',
+              type: 'button',
+              'aria-label': `Écouter "${s.text}"`,
               style: { padding: 'var(--space-md)', cursor: 'pointer' },
               onClick: () => playArabicSound(s.text)
             },

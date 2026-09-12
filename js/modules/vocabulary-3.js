@@ -157,7 +157,9 @@ function renderLesson(container, level) {
               style: { display: 'flex', flexWrap: 'wrap', gap: 'var(--space-xs)', justifyContent: 'center' }
             },
               ...family.words.map(w =>
-                el('div', {
+                el('button', {
+                  type: 'button',
+                  'aria-label': `Écouter "${w.arabic}"`,
                   style: {
                     padding: 'var(--space-xs) var(--space-sm)',
                     background: 'var(--color-bg-elevated, var(--color-bg))',

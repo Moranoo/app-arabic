@@ -108,7 +108,9 @@ export function renderSentenceReader(container, config, onAnswer) {
     );
 
     // Word card
-    const card = el('div', {
+    const card = el('button', {
+      type: 'button',
+      'aria-label': 'Afficher le sens de ce mot',
       style: {
         background: 'var(--color-surface, #fff)',
         border: '2px solid #E0E0E0',

@@ -15,7 +15,11 @@ function load() {
 }
 
 function save(data) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  } catch {
+    // Storage blocked or full — progress just won't persist this session.
+  }
 }
 
 export function getProgress() {
@@ -50,5 +54,9 @@ export function saveLevelProgress(levelId, score, total) {
 }
 
 export function clearProgress() {
-  localStorage.removeItem(STORAGE_KEY);
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+  } catch {
+    // Nothing to clean up if storage was never reachable.
+  }
 }

@@ -19,8 +19,10 @@ function renderLesson(container, level) {
   const groupSections = LETTER_GROUPS.map(group => {
     const groupLetters = group.letters.map(id => LETTERS.find(l => l.id === id)).filter(Boolean);
     const cells = groupLetters.map(letter =>
-      el('div', {
+      el('button', {
         className: 'letter-cell',
+        type: 'button',
+        'aria-label': `Écouter "${letter.letter}" (${letter.name})`,
         onClick: () => playArabicSound(letter.letter)
       },
         el('div', { className: 'letter-cell__arabic' }, letter.letter),

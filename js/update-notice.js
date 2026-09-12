@@ -42,7 +42,9 @@
     dismissBtn.setAttribute('aria-label', 'Ne plus afficher');
     dismissBtn.textContent = '✕';
     dismissBtn.addEventListener('click', function () {
-      if (version) localStorage.setItem(DISMISS_KEY, version);
+      if (version) {
+        try { localStorage.setItem(DISMISS_KEY, version); } catch (e) {}
+      }
       banner.remove();
     });
 
@@ -54,7 +56,9 @@
 
   function maybePromptUpdate(worker) {
     getVersion(worker).then(function (version) {
-      if (version && localStorage.getItem(DISMISS_KEY) === version) return;
+      var dismissed = null;
+      try { dismissed = localStorage.getItem(DISMISS_KEY); } catch (e) {}
+      if (version && dismissed === version) return;
       showBanner(worker, version);
     });
   }

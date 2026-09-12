@@ -203,8 +203,11 @@
   line-height: 1.8;
 }
 
-/* Flashcard */
+/* Flashcard — a <button> (for keyboard/screen-reader access), so `display`
+   needs to be set explicitly: buttons default to inline-block, and the
+   margin:auto centering trick below only takes effect on block boxes. */
 .flashcard {
+  display: block;
   width: 100%;
   max-width: 320px;
   aspect-ratio: 3/4;
@@ -437,11 +440,15 @@
 .forms-table td {
   padding: var(--space-sm);
   text-align: center;
-  border-bottom: 1px solid #F0F0F0;
+  border-bottom: 1px solid var(--color-border);
   font-family: var(--font-arabic-exercise);
   font-size: var(--arabic-table-size);
   direction: rtl;
   line-height: 1.8;
+}
+
+.forms-table__row--highlight td {
+  background: var(--color-highlight-row);
 }
 
 .forms-table tr:last-child td {
@@ -453,6 +460,49 @@
   font-size: var(--font-size-sm);
   color: var(--color-text-light);
   direction: ltr;
+}
+
+/* Conjugation table (lesson view) — same card look as .forms-table, plus a
+   reset for the play-sound buttons nested in the Madi/Mudari' cells. */
+.conjugation-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  margin-top: var(--space-sm);
+}
+
+.conjugation-table th {
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  padding: var(--space-xs) var(--space-sm);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+}
+
+.conjugation-table td {
+  padding: var(--space-xs) var(--space-sm);
+  text-align: center;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.conjugation-table tr:last-child td {
+  border-bottom: none;
+}
+
+.conjugation-table td.arabic {
+  font-family: var(--font-arabic-exercise);
+  font-size: var(--arabic-table-size);
+  direction: rtl;
+  line-height: 1.8;
+}
+
+.conjugation-table__cell {
+  width: 100%;
+  font-family: inherit;
+  font-size: inherit;
 }
 
 /* Classification exercise (solar/lunar) */

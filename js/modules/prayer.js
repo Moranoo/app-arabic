@@ -142,7 +142,7 @@ function renderLesson(container, level) {
     },
       el('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 'var(--space-xs)' } },
         el('h4', { style: { margin: '0' } }, verse.title),
-        el('span', { className: 'badge', style: { background: 'var(--color-warning-light)', color: '#fff' } }, verse.tag)
+        el('span', { className: 'badge', style: { background: 'var(--color-warning)', color: '#fff' } }, verse.tag)
       ),
       el('div', { style: { fontSize: 'var(--font-size-sm)', fontStyle: 'italic', color: 'var(--color-text-light)' } }, verse.subtitle),
       el('div', { 

@@ -13,7 +13,7 @@ export function renderHistoryQuizLevel(container, level, mode, router) {
       themeId = urlParams.get('theme');
     }
     if (!themeId) {
-      themeId = sessionStorage.getItem('historyQuizTheme');
+      try { themeId = sessionStorage.getItem('historyQuizTheme'); } catch (e) {}
     }
     
     // Check if we want the lesson view first instead of direct exercise
@@ -43,7 +43,7 @@ function renderLessonItem(item) {
     );
   }
   if (item.highlight) {
-    return el('div', { style: { background: 'var(--color-surface, #f0f4ff)', border: '1px solid var(--color-primary-light, #c5d5ff)', borderRadius: '8px', padding: 'var(--space-md)', marginBottom: 'var(--space-md)', fontStyle: 'italic', lineHeight: '1.7' } }, item.highlight);
+    return el('div', { style: { background: 'var(--color-surface)', border: '1px solid var(--color-primary-light)', borderRadius: '8px', padding: 'var(--space-md)', marginBottom: 'var(--space-md)', fontStyle: 'italic', lineHeight: '1.7' } }, item.highlight);
   }
   if (item.quote) {
     return el('blockquote', { style: { borderInlineStart: '4px solid var(--color-primary)', paddingInlineStart: 'var(--space-md)', margin: 'var(--space-sm) 0 var(--space-md)', fontStyle: 'italic', color: 'var(--color-text-light)', lineHeight: '1.7' } }, item.quote);
@@ -74,7 +74,7 @@ function renderLesson(container, level, themeId) {
         className: 'btn btn--primary btn--large',
         style: { width: '100%', maxWidth: '300px', margin: '0 auto', display: 'block' },
         onClick: () => {
-          sessionStorage.setItem('historyQuizTheme', theme.id);
+          try { sessionStorage.setItem('historyQuizTheme', theme.id); } catch (e) {}
           window.location.hash = `#/level/history-quiz/exercise`;
         }
       }, 'Passer au Quiz !')
@@ -96,11 +96,12 @@ function renderThemesSelector(container, level) {
       ),
       el('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-md)' } },
         ...HISTORY_THEMES.map(theme =>
-          el('div', {
+          el('button', {
             className: 'card',
-            style: { padding: 'var(--space-lg)', cursor: 'pointer', borderLeft: '4px solid var(--color-primary)' },
+            type: 'button',
+            style: { padding: 'var(--space-lg)', textAlign: 'left', cursor: 'pointer', borderLeft: '4px solid var(--color-primary)' },
             onClick: () => {
-              sessionStorage.setItem('historyQuizTheme', theme.id);
+              try { sessionStorage.setItem('historyQuizTheme', theme.id); } catch (e) {}
               window.location.hash = `#/level/history-quiz/exercise?theme=${theme.id}&lesson=true`;
             }
           },
@@ -109,11 +110,12 @@ function renderThemesSelector(container, level) {
           )
         ),
         // Optional "All themes" mixed
-        el('div', {
+        el('button', {
           className: 'card',
-          style: { padding: 'var(--space-lg)', cursor: 'pointer', borderLeft: '4px solid var(--color-secondary)' },
+          type: 'button',
+          style: { padding: 'var(--space-lg)', textAlign: 'left', cursor: 'pointer', borderLeft: '4px solid var(--color-warning)' },
           onClick: () => {
-            sessionStorage.removeItem('historyQuizTheme');
+            try { sessionStorage.removeItem('historyQuizTheme'); } catch (e) {}
             window.location.hash = `#/level/history-quiz/exercise`;
           }
         },
@@ -164,7 +166,7 @@ function renderExercises(container, level, themeId) {
     count: exercises.length,
     levelId: 'history-quiz',
     levelTitle: level.title,
-    levelColor: level.color || 'var(--color-secondary)'
+    levelColor: level.color || 'var(--color-warning)'
   });
 
   engine.start();

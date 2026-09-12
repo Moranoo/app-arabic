@@ -63,8 +63,10 @@ function renderLesson(container, level) {
   const attachedPronouns = PRONOUNS.filter(p => p.type === 'attached');
 
   function renderWordCard(item, minW = '70px') {
-    return el('div', {
+    return el('button', {
       className: 'card',
+      type: 'button',
+      'aria-label': `Écouter "${item.arabic}"`,
       style: {
         padding: 'var(--space-sm) var(--space-md)',
         textAlign: 'center',
@@ -95,8 +97,13 @@ function renderLesson(container, level) {
 
   function renderExampleBox(item) {
     if (!item.example) return null;
-    return el('div', {
+    return el('button', {
+      type: 'button',
+      'aria-label': `Écouter l'exemple "${item.example.text}"`,
       style: {
+        display: 'block',
+        width: '100%',
+        textAlign: 'inherit',
         background: 'var(--color-bg-elevated, #f5f5f5)',
         borderRadius: 'var(--radius-sm)',
         padding: 'var(--space-sm) var(--space-md)',

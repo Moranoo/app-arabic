@@ -10,6 +10,7 @@
   --color-text-inverse: #FFFFFF;
   --color-primary: #4A90D9;
   --color-primary-dark: #3A78B8;
+  --color-primary-light: #C5D5FF;
   --color-success: #4CAF50;
   --color-success-light: #C8E6C9;
   --color-error: #E53935;
@@ -18,6 +19,9 @@
   --color-gold: #FFD700;
   --color-silver: #C0C0C0;
   --color-bronze: #CD7F32;
+
+  /* Highlight used for the non-connecting-letter rows in the forms table */
+  --color-highlight-row: #FFF8E1;
 
   /* Level accent colors */
   --color-level-1: #4CAF50;
@@ -94,11 +98,13 @@
   --color-text-inverse: #1A1A2E;
   --color-primary: #6BA8E5;
   --color-primary-dark: #4A90D9;
+  --color-primary-light: #2A3F66;
   --color-success: #5DBF61;
   --color-success-light: #1E3A20;
   --color-error: #EF5350;
   --color-error-light: #3A1515;
   --color-warning: #FFB74D;
+  --color-highlight-row: #3A3320;
   --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
   --shadow-card: 0 2px 8px rgba(0,0,0,0.4);
   --shadow-elevated: 0 4px 16px rgba(0,0,0,0.5);

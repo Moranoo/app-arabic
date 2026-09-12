@@ -83,9 +83,26 @@ export function createTopBar(title, onBack) {
   return el('div', { className: 'top-bar' },
     el('button', {
       className: 'top-bar__back',
+      type: 'button',
+      'aria-label': 'Retour',
       html: icons.back,
       onClick: onBack || (() => window.location.hash = '#/')
     }),
     el('span', { className: 'top-bar__title' }, title)
   );
+}
+
+/**
+ * Shared "play pronunciation" icon button — the one interaction repeated
+ * across quiz/builder/flashcard exercises, kept in one place so its markup
+ * and accessible name don't drift between them.
+ */
+export function createAudioButton(onPlay, label = 'Écouter la prononciation') {
+  return el('button', {
+    className: 'exercise__audio-btn',
+    type: 'button',
+    'aria-label': label,
+    html: icons.sound,
+    onClick: onPlay
+  });
 }

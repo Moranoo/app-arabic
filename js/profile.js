@@ -8,7 +8,11 @@
 const STORAGE_KEY = 'app-profile';
 
 export function getProfile() {
-  return localStorage.getItem(STORAGE_KEY);
+  try {
+    return localStorage.getItem(STORAGE_KEY);
+  } catch {
+    return null;
+  }
 }
 
 export function hasProfile() {
@@ -16,12 +20,20 @@ export function hasProfile() {
 }
 
 export function setProfile(profile) {
-  localStorage.setItem(STORAGE_KEY, profile);
+  try {
+    localStorage.setItem(STORAGE_KEY, profile);
+  } catch {
+    // Storage blocked — the profile picker will just show again next visit.
+  }
   document.documentElement.setAttribute('data-profile', profile);
 }
 
 export function clearProfile() {
-  localStorage.removeItem(STORAGE_KEY);
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+  } catch {
+    // Nothing to clean up if storage was never reachable.
+  }
   document.documentElement.removeAttribute('data-profile');
 }
 

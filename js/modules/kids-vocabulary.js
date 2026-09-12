@@ -9,8 +9,9 @@ export function renderKidsVocabThemes(container, router) {
   topBar.appendChild(renderProfileSwitchButton());
 
   const cards = KIDS_VOCAB_THEMES.map(theme =>
-    el('div', {
+    el('button', {
       className: 'kid-theme-card',
+      type: 'button',
       onClick: () => router.navigate(`/kids/vocab/${theme.id}`)
     },
       el('div', { className: 'kid-theme-card__emoji' }, theme.emoji),
@@ -41,7 +42,7 @@ export function renderKidsVocabTheme(container, themeId, router) {
   topBar.appendChild(renderProfileSwitchButton());
 
   const cards = theme.words.map(word => {
-    const card = el('div', { className: 'kid-vocab-card' },
+    const card = el('button', { className: 'kid-vocab-card', type: 'button' },
       el('div', { className: 'kid-vocab-card__emoji' }, word.emoji),
       el('div', { className: 'kid-vocab-card__word arabic' }, word.arabic),
       el('div', { className: 'kid-vocab-card__meaning' }, word.meaningFr)

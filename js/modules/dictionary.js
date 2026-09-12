@@ -43,8 +43,10 @@ export function renderDictionaryPage(container, router) {
     countLabel.textContent = `${filtered.length} mot${filtered.length > 1 ? 's' : ''}`;
 
     filtered.forEach(w => {
-      const card = el('div', {
+      const card = el('button', {
         className: 'card',
+        type: 'button',
+        'aria-label': `Écouter "${w.arabic}"`,
         style: {
           padding: 'var(--space-sm)',
           textAlign: 'center',

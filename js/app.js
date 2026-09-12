@@ -66,7 +66,7 @@ router
     renderKidsGarden(app, router);
   })
   .add('/kids/letter/:id', (params) => {
-    renderKidsLetterView(app, params.id, router);
+    return renderKidsLetterView(app, params.id, router);
   })
   .add('/kids/letters/game', () => {
     renderKidsLetterGame(app, router);

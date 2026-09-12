@@ -1,4 +1,4 @@
-import { el } from '../ui/renderer.js';
+import { el, createAudioButton } from '../ui/renderer.js';
 import { shuffle } from './exercise-engine.js';
 import { playArabicSound } from './audio-player.js';
 
@@ -25,13 +25,9 @@ export function renderBuilder(container, config, onAnswer) {
 
   // Audio button (optional)
   if (audioText) {
-    const audioBtn = el('button', {
-      className: 'exercise__audio-btn',
-      html: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>`,
-      onClick: () => playArabicSound(audioText)
-    });
-    
-    const audioContainer = el('div', { style: { display: 'flex', justifyContent: 'center', marginBottom: 'var(--space-md)' } }, audioBtn);
+    const audioContainer = el('div', { style: { display: 'flex', justifyContent: 'center', marginBottom: 'var(--space-md)' } },
+      createAudioButton(() => playArabicSound(audioText))
+    );
     container.appendChild(audioContainer);
   }
 
@@ -77,8 +73,10 @@ export function renderBuilder(container, config, onAnswer) {
     for (let i = 0; i < totalSlots; i++) {
        const slotItem = currentSelection[i];
        if (slotItem) {
-          const slot = el('div', {
+          const slot = el('button', {
             className: 'builder__slot builder__slot--filled',
+            type: 'button',
+            'aria-label': `Retirer "${slotItem.text}" de la position ${i + 1}`,
             onClick: () => handleSlotClick(i)
           }, slotItem.text);
           slotsEl.appendChild(slot);
@@ -87,17 +85,20 @@ export function renderBuilder(container, config, onAnswer) {
           slotsEl.appendChild(slot);
        }
     }
-    
+
     // Render options
     optionsEl.innerHTML = '';
     options.forEach(opt => {
       const isUsed = currentSelection.some(s => s.id === opt.id);
-      const optEl = el('div', {
+      const optEl = el('button', {
         className: `builder__option ${isUsed ? 'builder__option--used' : ''}`,
+        type: 'button',
+        'aria-label': `Ajouter "${opt.text}"`,
         onClick: () => {
           if (!isUsed) handleOptionClick(opt);
         }
       }, opt.text);
+      if (isUsed) optEl.disabled = true;
       optionsEl.appendChild(optEl);
     });
 

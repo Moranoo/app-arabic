@@ -26,8 +26,9 @@ export function renderKidsGarden(container, router) {
 
   const cards = LETTERS.map(letter => {
     const assoc = findAssociation(letter.id);
-    return el('div', {
+    return el('button', {
       className: `kid-letter-card ${assoc.isMadd ? 'kid-letter-card--madd' : ''}`,
+      type: 'button',
       onClick: () => router.navigate(`/kids/letter/${letter.id}`)
     },
       el('div', { className: 'kid-letter-card__letter arabic' }, letter.letter),
@@ -35,8 +36,9 @@ export function renderKidsGarden(container, router) {
     );
   });
 
-  const playBtn = el('div', {
+  const playBtn = el('button', {
     className: 'kid-play-cta',
+    type: 'button',
     onClick: () => router.navigate('/kids/letters/game')
   },
     el('span', { className: 'kid-play-cta__emoji' }, '🎮'),
@@ -83,10 +85,12 @@ export function renderKidsLetterView(container, letterId, router) {
   );
 
   const traceSection = el('div', { className: 'kid-trace-section' });
+  let disposeTrace = null;
 
   function redrawTrace() {
+    if (disposeTrace) disposeTrace();
     traceSection.innerHTML = '';
-    renderTracingCanvas(traceSection, {
+    disposeTrace = renderTracingCanvas(traceSection, {
       letterForm: letter.forms[currentFormKey],
       // Canvas 2D can't resolve CSS custom properties (var(...)) as strokeStyle,
       // so these mirror --color-kid-madd/--color-kid-consonant from variables.css.
@@ -147,4 +151,6 @@ export function renderKidsLetterView(container, letterId, router) {
   redrawTrace();
 
   playArabicSound(assoc.word || letter.letter);
+
+  return () => { if (disposeTrace) disposeTrace(); };
 }

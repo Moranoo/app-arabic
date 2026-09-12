@@ -37,7 +37,8 @@
   <!-- Thème appliqué avant le rendu pour éviter le flash -->
   <script>
     (function() {
-      var t = localStorage.getItem('theme') || 'light';
+      var t = 'light';
+      try { t = localStorage.getItem('theme') || 'light'; } catch (e) {}
       document.documentElement.setAttribute('data-theme', t);
       var mc = document.getElementById('meta-theme-color');
       if (mc) mc.content = t === 'dark' ? '#1A1A2E' : '#F5F0EB';
@@ -47,7 +48,8 @@
   <!-- Profil (adulte/enfant) appliqué avant le rendu pour éviter le flash -->
   <script>
     (function() {
-      var p = localStorage.getItem('app-profile');
+      var p = null;
+      try { p = localStorage.getItem('app-profile'); } catch (e) {}
       if (p) document.documentElement.setAttribute('data-profile', p);
     })();
   </script>

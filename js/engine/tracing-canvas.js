@@ -9,6 +9,8 @@ import { el } from '../ui/renderer.js';
  *
  * @param {HTMLElement} container
  * @param {Object} config - { letterForm: string, color: string (CSS color) }
+ * @returns {Function} cleanup — call when the view is torn down, to stop
+ *   watching for resizes (a screen rotation while tracing, mainly).
  */
 export function renderTracingCanvas(container, { letterForm, color }) {
   const wrapper = el('div', { className: 'tracing-canvas__wrapper' });
@@ -26,11 +28,31 @@ export function renderTracingCanvas(container, { letterForm, color }) {
   function sizeCanvas() {
     const rect = wrapper.getBoundingClientRect();
     const dpr = window.devicePixelRatio || 1;
-    canvas.width = Math.round(rect.width * dpr);
-    canvas.height = Math.round(rect.height * dpr);
+    const newWidth = Math.round(rect.width * dpr);
+    const newHeight = Math.round(rect.height * dpr);
+    if (newWidth === canvas.width && newHeight === canvas.height) return;
+
+    // Keep whatever the child has already drawn — a rotation mid-trace
+    // shouldn't wipe their work — by copying the old pixel buffer onto the
+    // freshly-sized canvas before the resize clears it.
+    let previous = null;
+    if (canvas.width && canvas.height) {
+      previous = document.createElement('canvas');
+      previous.width = canvas.width;
+      previous.height = canvas.height;
+      previous.getContext('2d').drawImage(canvas, 0, 0);
+    }
+
+    canvas.width = newWidth;
+    canvas.height = newHeight;
     canvas.style.width = `${rect.width}px`;
     canvas.style.height = `${rect.height}px`;
     ctx = canvas.getContext('2d');
+
+    if (previous) {
+      ctx.drawImage(previous, 0, 0, previous.width, previous.height, 0, 0, newWidth, newHeight);
+    }
+
     ctx.scale(dpr, dpr);
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
@@ -81,8 +103,13 @@ export function renderTracingCanvas(container, { letterForm, color }) {
   canvas.addEventListener('pointercancel', endDraw);
   canvas.addEventListener('pointerleave', endDraw);
 
-  // The wrapper needs to be laid out (real width/height) before sizing the canvas
-  requestAnimationFrame(sizeCanvas);
+  // ResizeObserver both sizes the canvas once the wrapper is actually laid
+  // out (its first callback fires immediately on observe) and re-sizes it
+  // on later layout changes — an orientation change or the on-screen
+  // keyboard opening/closing — so the drawing surface never drifts out of
+  // sync with the visible box.
+  const resizeObserver = new ResizeObserver(() => sizeCanvas());
+  resizeObserver.observe(wrapper);
 
   const clearBtn = el('button', {
     className: 'btn btn--outline tracing-canvas__clear',
@@ -92,4 +119,6 @@ export function renderTracingCanvas(container, { letterForm, color }) {
 
   container.appendChild(wrapper);
   container.appendChild(clearBtn);
+
+  return () => resizeObserver.disconnect();
 }

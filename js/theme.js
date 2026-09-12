@@ -6,11 +6,20 @@
 const STORAGE_KEY = 'theme';
 
 export function getTheme() {
-  return localStorage.getItem(STORAGE_KEY) || 'light';
+  try {
+    return localStorage.getItem(STORAGE_KEY) || 'light';
+  } catch {
+    return 'light';
+  }
 }
 
 export function setTheme(theme) {
-  localStorage.setItem(STORAGE_KEY, theme);
+  try {
+    localStorage.setItem(STORAGE_KEY, theme);
+  } catch {
+    // Storage blocked (private mode, locked-down browser) — the app still
+    // works for this session, it just won't remember the choice next visit.
+  }
   document.documentElement.setAttribute('data-theme', theme);
   const mc = document.getElementById('meta-theme-color');
   if (mc) mc.content = theme === 'dark' ? '#1A1A2E' : '#F5F0EB';

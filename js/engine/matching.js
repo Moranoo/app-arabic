@@ -32,8 +32,9 @@ export function renderMatching(container, config, onAnswer) {
       ? el('span', { className: 'arabic' }, item.value)
       : document.createTextNode(item.value);
 
-    const itemEl = el('div', {
+    const itemEl = el('button', {
       className: 'matching__item',
+      type: 'button',
       dataset: { id: item.id, side: 'left' }
     }, content);
 
@@ -48,8 +49,9 @@ export function renderMatching(container, config, onAnswer) {
       ? el('span', { className: 'arabic' }, item.value)
       : document.createTextNode(item.value);
 
-    const itemEl = el('div', {
+    const itemEl = el('button', {
       className: 'matching__item',
+      type: 'button',
       dataset: { id: item.id, side: 'right' }
     }, content);
 
@@ -82,6 +84,8 @@ export function renderMatching(container, config, onAnswer) {
       selectedLeft.element.classList.remove('matching__item--selected');
       selectedLeft.element.classList.add('matching__item--matched');
       element.classList.add('matching__item--matched');
+      selectedLeft.element.disabled = true;
+      element.disabled = true;
       matchedCount++;
 
       if (navigator.vibrate) navigator.vibrate(10);
