@@ -1,11 +1,78 @@
 # Où on en est, et par quoi reprendre
 
-Ce fichier suit un seul chantier en pause : rendre l'application disponible
-sur Android/iPhone avec un widget d'écran d'accueil. Pour l'historique de
-l'audit accessibilité/robustesse (commits `ad7fa1e`, `830b5c5`), voir
-`git log` — c'est terminé, rien à reprendre là-dessus.
+Ce fichier suit le chantier en pause — rendre l'application disponible sur
+Android/iPhone avec un widget d'écran d'accueil — précédé de ce qu'il faut
+savoir sur le dépôt et la mise en ligne. Pour l'historique de l'audit
+accessibilité/robustesse (commits `ad7fa1e`, `830b5c5`), voir `git log` :
+c'est terminé, rien à reprendre là-dessus.
 
-Dernière mise à jour : 12/09/2026, étage 1 publié en v1.7 (`3cacfec`).
+Dernière mise à jour : 01/01/2027. Rien en attente, `main` est synchronisé
+avec `origin/main`. Étage 1 publié en v1.7 (`3cacfec`).
+
+## ⚠️ Si le site renvoie 404 : vérifier la visibilité du dépôt AVANT tout
+
+C'est arrivé le 01/01/2027 : **le dépôt avait été passé en privé**, et sur un
+compte GitHub gratuit, Pages ne publie que depuis un dépôt public. Tout le
+site tombe d'un coup, l'app arabe comme `/parlons/`.
+
+Le test qui tranche en une commande, sans être connecté :
+
+```sh
+curl -s -o /dev/null -w "%{http_code}\n" \
+  "https://github.com/Moranoo/app-arabic.git/info/refs?service=git-upload-pack"
+# 200 = public  ·  401 = PRIVÉ  ·  404 = supprimé ou renommé
+```
+
+Un `404` sur la page du dépôt en anonyme alors que `git ls-remote` passe avec
+vos identifiants dit la même chose. Ne commencez pas par fouiller les réglages
+Pages : un réglage Pages ne fait jamais disparaître la page du dépôt.
+
+Remise en ligne : Settings → General → Zone dangereuse → **Modifier la
+visibilité** → Rendre public, puis vérifier dans Settings → Pages que la source
+est restée sur `main` / `/ (root)`. Passer en privé désactive la publication et
+elle ne se réarme pas toujours seule.
+
+Si le dépôt doit rester privé un jour : Pages depuis un privé demande GitHub
+Pro. Sinon Netlify ou Cloudflare Pages acceptent un dépôt privé en gratuit, et
+comme tout est statique sans build, ça marcherait tel quel.
+
+## Ménage du 01/01/2027, et ce qui a été délibérément laissé
+
+Supprimés (`d4dbc7d`) : `texte.txt`, une note de chantier contenant le brief de
+départ, et `docs/CNAME`, qui pointait vers `learnarabe.fr` — un domaine qui ne
+répond plus. `docs/` ne contenait que ce fichier et Pages ne sert pas de là,
+mais il aurait redirigé le site vers un domaine mort le jour où Pages
+repasserait sur `docs/`.
+
+**Pas de réécriture d'historique**, et c'est un choix : aucun secret n'a fuité,
+le dépôt a été public pendant des mois (ce qui a été vu a pu être cloné ou
+indexé), et réécrire change l'identifiant de tous les commits suivants, casse
+les clones et impose un `push --force`. La réécriture sert quand un **secret**
+a fuité — et là, la vraie réponse est de révoquer le secret, pas de nettoyer.
+
+Laissé exprès : **`texte2.txt`** (38 Ko, le cours sur les piliers) est du
+contenu de l'app, pas une note de chantier. Ne pas le supprimer en croyant
+finir le ménage sans vérifier d'abord qu'aucun niveau ne s'en sert.
+
+Adresse d'auteur : les nouveaux commits partent sous
+`92519044+Moranoo@users.noreply.github.com`. Les 48 commits plus anciens gardent
+une adresse `noreply` GitLab qui laisse deviner la partie locale de l'e-mail —
+les changer, c'est la même réécriture d'historique, disproportionné pour ça.
+
+## Audio : provenance consignée
+
+Voir [audio/SOURCES.md](audio/SOURCES.md). En résumé : les trois MP3 viennent
+de Bismirabbika.com, dont les mentions légales annoncent des enregistrements
+« diffusés à des fins éducatives, spirituelles et non commerciales d'accès
+libre » — ce qui couvre cette app. Un signalement éventuel arriverait par mail
+avec environ un jour ouvré pour retirer le contenu soi-même : pas de coupure
+sans préavis.
+
+Détail utile : les fichiers n'ont **aucune métadonnée ID3** (seul reste
+`Lavf60.16.100`, un ré-encodage ffmpeg, attendu puisque les extraits
+« versets 1-5 » ont été découpés dans une sourate complète). C'est pourquoi
+l'app affiche « Récitateur 1 » et « Récitateur 2 » : le nom s'est perdu au
+découpage. À corriger si les fichiers sont un jour retéléchargés.
 
 ## Le projet en un coup d'œil
 
@@ -72,6 +139,8 @@ Décisions déjà validées avec l'utilisateur, à ne pas rejouer :
 
 ## Par quoi reprendre
 
+0. Rien n'est en attente côté dépôt : le site tourne, `main` est synchronisé,
+   le ménage est fait. Le chantier ci-dessous est le seul en pause.
 1. Demander à l'utilisateur s'il a créé les comptes développeur (Google
    25 €, Apple 99 €/an) et s'il a accès à un Mac configuré.
 2. Si oui : commencer l'étage 2 côté Android d'abord (plus simple, moins
